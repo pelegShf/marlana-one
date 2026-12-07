@@ -1,0 +1,292 @@
+{
+  "run_id": "halfcheetah-6x1_b47dce4d",
+  "created_at": "2026-12-06T16:56:30.523478+00:00",
+  "meta": {
+    "method_name": "IPPO-500k",
+    "info_class": "IL",
+    "parameter_sharing": false,
+    "declared_training_steps": 500000,
+    "privileged_obs": "none",
+    "privileged_reward": "centralized",
+    "critic_type": "independent",
+    "communication": "none",
+    "regime": "on_policy",
+    "code_link": "examples/train_ppo.py",
+    "training_logs_link": "",
+    "track": "track1",
+    "notes": "Independent PPO baseline.",
+    "tuning_mode": "fixed_suite",
+    "hyperparams": {
+      "lr": 0.0003,
+      "hidden_dim": 128,
+      "num_envs": 8,
+      "rollout_len": 500,
+      "ppo_epochs": 5,
+      "num_minibatches": 2,
+      "clip_eps": 0.2,
+      "entropy_coef": 0.005,
+      "gamma": 0.99,
+      "gae_lambda": 0.95
+    }
+  },
+  "evaluation": {
+    "task_id": "halfcheetah-6x1",
+    "env_spec_version": "gymnasium-robotics==1.4.2|mujoco==4.1.0|gymnasium==1.4.0",
+    "seeds": [
+      20000,
+      20001,
+      20002,
+      20003,
+      20004,
+      20005,
+      20006,
+      20007,
+      20008,
+      20009,
+      20010,
+      20011,
+      20012,
+      20013,
+      20014,
+      20015
+    ],
+    "max_episode_steps": 1000,
+    "wall_time_seconds": 6.619,
+    "summary": {
+      "iqm": 910.1599617462442,
+      "iqm_ci_low": 100.88047611035104,
+      "iqm_ci_high": 1485.6304455749957,
+      "mean": 785.2310310787852,
+      "mean_ci_low": 211.6250865910335,
+      "mean_ci_high": 1341.992577666129,
+      "median": 893.547801359506,
+      "median_ci_low": -213.13530874156416,
+      "median_ci_high": 1481.9622605201994,
+      "std": 734.8912288492381,
+      "min_return": -872.413649603979,
+      "max_return": 1858.4378943171614,
+      "num_copies": 3,
+      "episodes_per_copy": 16,
+      "total_episodes": 48
+    },
+    "copies": [
+      {
+        "copy_name": "copy_0",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "854408227bccf62b56fb2f61ce0f13e06e18b58043a96d1cdd9fe5fc565d8003",
+          "agent_1": "88bdd8177c4f41b4c852531005d7056a286a348dad5ea8961b436bc939af31a4",
+          "agent_2": "9a2bd0023b3f1639a310af7c4acfe0186ab8f3a587278d512ee0b73a07086b72",
+          "agent_3": "805ff2d1419c0dd8bdde30181f29432840696c8e0c582c5c00a4f9d061a9695e",
+          "agent_4": "fc112b9cedeb7aebdbcdb8b6e9ef29f6a8ae9f23ba182245e6c25fa682e8671c",
+          "agent_5": "8cf1ff32dc82b64217bae69d005347dddf0242aeba33b73bf6080e6347269a72"
+        },
+        "bench_p95_ms": 0.0082,
+        "max_observed_step_ms": 0.2655,
+        "episode_returns": [
+          580.3465953394541,
+          839.733873083071,
+          980.4746417167927,
+          735.7887595342361,
+          931.5334603196409,
+          944.2216985377423,
+          524.0695643870708,
+          641.788342752181,
+          884.7159245711673,
+          879.3414333104814,
+          932.4995571795794,
+          504.8209246008274,
+          665.049876418675,
+          403.3063295711086,
+          1003.3365325900896,
+          389.25521101324256
+        ],
+        "episode_lengths": [
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000
+        ]
+      },
+      {
+        "copy_name": "copy_1",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "0e030c76dbddcb9acb6ce7e43ded2b4d953bfe90ebbc7817cbe9abfa3c8f0c84",
+          "agent_1": "15d2aa2deb66bdb3340f4c961bbdb5cebe0ad2f412961e46844f576bd7e40821",
+          "agent_2": "25dd53a239d0605a3d909bbbedaf10e1e8ba9df468c180c7ba68bca0060d89b2",
+          "agent_3": "4dd30c86dcdffda34182284e04a8064c483aa3228374b03854e81c00906ee0da",
+          "agent_4": "018ad00c32bb653fee24875e0ef83014469f58ce5125bddce953f8b77b79269f",
+          "agent_5": "10efb81c438cb298c6fdf2ede3d145dd7ce68a426ffafe4619eea7589bc245f6"
+        },
+        "bench_p95_ms": 0.0157,
+        "max_observed_step_ms": 0.1713,
+        "episode_returns": [
+          524.5849246213046,
+          1481.9622605201994,
+          1298.398950669139,
+          1456.4964084184594,
+          702.0083385906413,
+          1569.5804288128695,
+          1539.9917124285732,
+          1425.676658773234,
+          1566.6852557226457,
+          1450.2739638316943,
+          1542.3915599766683,
+          1541.7413323559558,
+          1458.5954578057929,
+          1486.1061840647558,
+          1551.8472988302453,
+          1637.5919558915348
+        ],
+        "episode_lengths": [
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000
+        ]
+      },
+      {
+        "copy_name": "copy_2",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "699745fb9cc203e8203e67bd3a095d75b45b06c8834b900c187d46727c6c3fbd",
+          "agent_1": "5db4e8a090997f339b81a0feaa3879c906716c379c6128d777f44b5fadc1fdf6",
+          "agent_2": "540d776e9a50107fa8952f44696a6e3448822575f5a27d04358caf389b04b229",
+          "agent_3": "9ac202dcc8fe05dc62d3c03ba3ca4614cd17de57b000414f8076906673d0a3c8",
+          "agent_4": "63b7d9daf63ce8704a1c8ad4307ae03d789ea094b28f66d29558a29d77fff603",
+          "agent_5": "caeec1a592c2f72999e713541cb18121ad308271ec458db5d365750fde88373c"
+        },
+        "bench_p95_ms": 0.0096,
+        "max_observed_step_ms": 0.1819,
+        "episode_returns": [
+          -791.070470190695,
+          430.4884725657953,
+          -287.0949462682506,
+          -459.059686116571,
+          902.3796781478447,
+          -607.1961247298126,
+          -491.5395413945948,
+          1439.0715410672726,
+          -432.10743332361767,
+          1796.2503697560019,
+          582.5525669696526,
+          1858.4378943171614,
+          -872.413649603979,
+          -253.36415339163466,
+          1014.6748664796062,
+          -213.13530874156416
+        ],
+        "episode_lengths": [
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000
+        ]
+      }
+    ]
+  },
+  "training_curve": {
+    "verified": false,
+    "max_step": 500000,
+    "auc": 663.932,
+    "points": [
+      {
+        "step": 0,
+        "return_mean": 0.006,
+        "return_std": 0.083
+      },
+      {
+        "step": 52000,
+        "return_mean": 105.571,
+        "return_std": 222.571
+      },
+      {
+        "step": 104000,
+        "return_mean": 676.231,
+        "return_std": 330.527
+      },
+      {
+        "step": 156000,
+        "return_mean": 1056.789,
+        "return_std": 205.395
+      },
+      {
+        "step": 208000,
+        "return_mean": 673.063,
+        "return_std": 327.133
+      },
+      {
+        "step": 260000,
+        "return_mean": 797.934,
+        "return_std": 327.18
+      },
+      {
+        "step": 312000,
+        "return_mean": 923.93,
+        "return_std": 352.452
+      },
+      {
+        "step": 364000,
+        "return_mean": 712.34,
+        "return_std": 694.851
+      },
+      {
+        "step": 416000,
+        "return_mean": 471.713,
+        "return_std": 466.022
+      },
+      {
+        "step": 468000,
+        "return_mean": 817.032,
+        "return_std": 595.641
+      },
+      {
+        "step": 500000,
+        "return_mean": 996.064,
+        "return_std": 368.185
+      }
+    ]
+  },
+  "video_relpath": "videos/halfcheetah-6x1_b47dce4d.mp4",
+  "checkpoint_relpath": "checkpoints/halfcheetah-6x1_b47dce4d.zip"
+}

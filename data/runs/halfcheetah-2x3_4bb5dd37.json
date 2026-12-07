@@ -1,0 +1,103 @@
+{
+  "run_id": "halfcheetah-2x3_4bb5dd37",
+  "created_at": "2026-12-06T13:30:27.363110+00:00",
+  "meta": {
+    "method_name": "Random-MLP-Baseline",
+    "info_class": "IL",
+    "parameter_sharing": false,
+    "declared_training_steps": 0,
+    "privileged_obs": "none",
+    "privileged_reward": "local",
+    "critic_type": "none",
+    "communication": "none",
+    "regime": null,
+    "code_link": "examples/export_baseline.py",
+    "training_logs_link": "",
+    "track": "track1",
+    "notes": "Untrained random MLP reference.",
+    "hyperparams": {
+      "hidden_dim": 64,
+      "init": "random"
+    }
+  },
+  "evaluation": {
+    "task_id": "halfcheetah-2x3",
+    "env_spec_version": "gymnasium-robotics==1.4.2|mujoco==4.1.0|gymnasium==1.4.0",
+    "seeds": [
+      20000,
+      20001,
+      20002,
+      20003
+    ],
+    "max_episode_steps": 250,
+    "wall_time_seconds": 0.357,
+    "summary": {
+      "iqm": 3.5707801365627807,
+      "iqm_ci_low": -3.2357184977866447,
+      "iqm_ci_high": 11.69375470339552,
+      "mean": 3.9835655693985434,
+      "mean_ci_low": -2.9429629955112317,
+      "mean_ci_high": 11.338378809359615,
+      "median": 3.558594970748796,
+      "median_ci_low": -3.454769534344334,
+      "median_ci_high": 11.225781019884455,
+      "std": 6.6695794866139675,
+      "min_return": -3.8928716074597114,
+      "max_return": 13.26916205774144,
+      "num_copies": 2,
+      "episodes_per_copy": 4,
+      "total_episodes": 8
+    },
+    "copies": [
+      {
+        "copy_name": "copy_0",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "8207ac6e51fae562cb9c88f100a7dd44ecc1d9381ad49cb9fccf49b6a37f89f1",
+          "agent_1": "5a0171a5fe36c373a4c6b5ea1e7d1effadb760d9ec3f79515aa2943e28a8236c"
+        },
+        "bench_p95_ms": 0.0047,
+        "max_observed_step_ms": 0.0939,
+        "episode_returns": [
+          11.225781019884455,
+          8.382773867597205,
+          13.26916205774144,
+          9.010913678214749
+        ],
+        "episode_lengths": [
+          250,
+          250,
+          250,
+          250
+        ]
+      },
+      {
+        "copy_name": "copy_1",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "efef981df1562d1a9149ada2943c34db3144e5815eb5fe1f2edcbe52328c495e",
+          "agent_1": "ee47c8783c5154675e3c55b721254b32b9131d9bf372b624caefba5354235685"
+        },
+        "bench_p95_ms": 0.0043,
+        "max_observed_step_ms": 0.1727,
+        "episode_returns": [
+          -1.2655839260996131,
+          -3.8928716074597114,
+          -1.844983073461219,
+          -3.016667461228956
+        ],
+        "episode_lengths": [
+          250,
+          250,
+          250,
+          250
+        ]
+      }
+    ]
+  },
+  "training_curve": null,
+  "video_relpath": "videos/halfcheetah-2x3_4bb5dd37.mp4",
+  "checkpoint_relpath": "checkpoints/halfcheetah-2x3_4bb5dd37.zip"
+}

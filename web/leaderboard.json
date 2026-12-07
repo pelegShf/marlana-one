@@ -1,0 +1,3524 @@
+{
+  "schema_version": "1.2",
+  "generated_at": "2026-12-07T15:14:11.389197+00:00",
+  "tasks": {
+    "halfcheetah-2x3": {
+      "task_id": "halfcheetah-2x3",
+      "family": "mamujoco",
+      "description": "MaMuJoCo HalfCheetah (2x3, obsk=1)",
+      "num_agents": 2,
+      "agents": [
+        "agent_0",
+        "agent_1"
+      ],
+      "obs_dims": [
+        12,
+        12
+      ],
+      "action_dims": [
+        3,
+        3
+      ],
+      "max_episode_steps": 1000,
+      "global_state_dim": 17,
+      "is_homogeneous": true,
+      "supports_render": true,
+      "metadata": {
+        "scenario": "HalfCheetah",
+        "agent_conf": "2x3",
+        "agent_obsk": 1
+      }
+    },
+    "halfcheetah-6x1": {
+      "task_id": "halfcheetah-6x1",
+      "family": "mamujoco",
+      "description": "MaMuJoCo HalfCheetah (6x1, obsk=1)",
+      "num_agents": 6,
+      "agents": [
+        "agent_0",
+        "agent_1",
+        "agent_2",
+        "agent_3",
+        "agent_4",
+        "agent_5"
+      ],
+      "obs_dims": [
+        9,
+        9,
+        8,
+        9,
+        9,
+        8
+      ],
+      "action_dims": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "max_episode_steps": 1000,
+      "global_state_dim": 17,
+      "is_homogeneous": false,
+      "supports_render": true,
+      "metadata": {
+        "scenario": "HalfCheetah",
+        "agent_conf": "6x1",
+        "agent_obsk": 1
+      }
+    },
+    "ant-4x2": {
+      "task_id": "ant-4x2",
+      "family": "mamujoco",
+      "description": "MaMuJoCo Ant (4x2, obsk=1)",
+      "num_agents": 4,
+      "agents": [
+        "agent_0",
+        "agent_1",
+        "agent_2",
+        "agent_3"
+      ],
+      "obs_dims": [
+        42,
+        42,
+        42,
+        42
+      ],
+      "action_dims": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "max_episode_steps": 1000,
+      "global_state_dim": 105,
+      "is_homogeneous": true,
+      "supports_render": true,
+      "metadata": {
+        "scenario": "Ant",
+        "agent_conf": "4x2",
+        "agent_obsk": 1
+      }
+    },
+    "ant-2x4": {
+      "task_id": "ant-2x4",
+      "family": "mamujoco",
+      "description": "MaMuJoCo Ant (2x4, obsk=1)",
+      "num_agents": 2,
+      "agents": [
+        "agent_0",
+        "agent_1"
+      ],
+      "obs_dims": [
+        63,
+        63
+      ],
+      "action_dims": [
+        4,
+        4
+      ],
+      "max_episode_steps": 1000,
+      "global_state_dim": 105,
+      "is_homogeneous": true,
+      "supports_render": true,
+      "metadata": {
+        "scenario": "Ant",
+        "agent_conf": "2x4",
+        "agent_obsk": 1
+      }
+    },
+    "walker2d-2x3": {
+      "task_id": "walker2d-2x3",
+      "family": "mamujoco",
+      "description": "MaMuJoCo Walker2d (2x3, obsk=1)",
+      "num_agents": 2,
+      "agents": [
+        "agent_0",
+        "agent_1"
+      ],
+      "obs_dims": [
+        12,
+        12
+      ],
+      "action_dims": [
+        3,
+        3
+      ],
+      "max_episode_steps": 1000,
+      "global_state_dim": 17,
+      "is_homogeneous": true,
+      "supports_render": true,
+      "metadata": {
+        "scenario": "Walker2d",
+        "agent_conf": "2x3",
+        "agent_obsk": 1
+      }
+    },
+    "hopper-3x1": {
+      "task_id": "hopper-3x1",
+      "family": "mamujoco",
+      "description": "MaMuJoCo Hopper (3x1, obsk=1)",
+      "num_agents": 3,
+      "agents": [
+        "agent_0",
+        "agent_1",
+        "agent_2"
+      ],
+      "obs_dims": [
+        8,
+        9,
+        8
+      ],
+      "action_dims": [
+        1,
+        1,
+        1
+      ],
+      "max_episode_steps": 1000,
+      "global_state_dim": 11,
+      "is_homogeneous": false,
+      "supports_render": true,
+      "metadata": {
+        "scenario": "Hopper",
+        "agent_conf": "3x1",
+        "agent_obsk": 1
+      }
+    },
+    "mpe-simple-spread": {
+      "task_id": "mpe-simple-spread",
+      "family": "mpe",
+      "description": "MPE2 Simple Spread (3 agents, cooperative landmark coverage)",
+      "num_agents": 3,
+      "agents": [
+        "agent_0",
+        "agent_1",
+        "agent_2"
+      ],
+      "obs_dims": [
+        18,
+        18,
+        18
+      ],
+      "action_dims": [
+        5,
+        5,
+        5
+      ],
+      "max_episode_steps": 50,
+      "global_state_dim": 54,
+      "is_homogeneous": true,
+      "supports_render": true,
+      "metadata": {
+        "module": "simple_spread_v4"
+      }
+    },
+    "mpe-simple-reference": {
+      "task_id": "mpe-simple-reference",
+      "family": "mpe",
+      "description": "MPE2 Simple Reference (2 agents, cooperative communication)",
+      "num_agents": 2,
+      "agents": [
+        "agent_0",
+        "agent_1"
+      ],
+      "obs_dims": [
+        21,
+        21
+      ],
+      "action_dims": [
+        15,
+        15
+      ],
+      "max_episode_steps": 50,
+      "global_state_dim": 42,
+      "is_homogeneous": true,
+      "supports_render": true,
+      "metadata": {
+        "module": "simple_reference_v3"
+      }
+    },
+    "vmas-balance": {
+      "task_id": "vmas-balance",
+      "family": "vmas",
+      "description": "VMAS Balance (3 agents, cooperative package balancing)",
+      "num_agents": 3,
+      "agents": [
+        "agent_0",
+        "agent_1",
+        "agent_2"
+      ],
+      "obs_dims": [
+        16,
+        16,
+        16
+      ],
+      "action_dims": [
+        2,
+        2,
+        2
+      ],
+      "max_episode_steps": 100,
+      "global_state_dim": 48,
+      "is_homogeneous": true,
+      "supports_render": true,
+      "metadata": {
+        "scenario": "balance"
+      }
+    },
+    "vmas-transport": {
+      "task_id": "vmas-transport",
+      "family": "vmas",
+      "description": "VMAS Transport (4 agents, cooperative heavy box pushing)",
+      "num_agents": 4,
+      "agents": [
+        "agent_0",
+        "agent_1",
+        "agent_2",
+        "agent_3"
+      ],
+      "obs_dims": [
+        11,
+        11,
+        11,
+        11
+      ],
+      "action_dims": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "max_episode_steps": 100,
+      "global_state_dim": 44,
+      "is_homogeneous": true,
+      "supports_render": true,
+      "metadata": {
+        "scenario": "transport"
+      }
+    }
+  },
+  "leaderboard": {
+    "halfcheetah-2x3": [
+      {
+        "run_id": "halfcheetah-2x3_f757f431",
+        "created_at": "2026-12-06T17:06:45.481662+00:00",
+        "task_id": "halfcheetah-2x3",
+        "method_name": "MASAC-150k",
+        "info_class": "CTDE",
+        "parameter_sharing": false,
+        "declared_training_steps": 150000,
+        "privileged_obs": "global_state",
+        "privileged_reward": "centralized",
+        "critic_type": "centralized_asym_ac",
+        "communication": "none",
+        "regime": "off_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 256,
+          "batch_size": 256,
+          "buffer_size": 200000,
+          "tau": 0.005,
+          "gamma": 0.99,
+          "train_freq": 2,
+          "learning_starts": 5000
+        },
+        "track": "track1",
+        "code_link": "examples/train_masac.py",
+        "notes": "Off-policy Multi-Agent Soft Actor-Critic baseline.",
+        "is_recurrent": false,
+        "env_spec_version": "gymnasium-robotics==1.4.2|mujoco==4.1.0|gymnasium==1.4.0",
+        "bench_p95_ms": 0.009,
+        "iqm": 4512.509,
+        "iqm_ci_low": 4251.334,
+        "iqm_ci_high": 4697.577,
+        "mean": 4495.261,
+        "median": 4544.175,
+        "std": 186.387,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/halfcheetah-2x3_f757f431.mp4",
+        "checkpoint_url": "checkpoints/halfcheetah-2x3_f757f431.zip",
+        "curve_auc": 2812.455,
+        "training_curve": {
+          "verified": false,
+          "max_step": 150000,
+          "auc": 2812.455,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": -167.469,
+              "return_std": 87.96
+            },
+            {
+              "step": 15000,
+              "return_mean": -7.149,
+              "return_std": 7.227
+            },
+            {
+              "step": 30000,
+              "return_mean": 1003.543,
+              "return_std": 139.133
+            },
+            {
+              "step": 45000,
+              "return_mean": 2353.0,
+              "return_std": 246.797
+            },
+            {
+              "step": 60000,
+              "return_mean": 3085.246,
+              "return_std": 232.838
+            },
+            {
+              "step": 75000,
+              "return_mean": 3388.898,
+              "return_std": 246.104
+            },
+            {
+              "step": 90000,
+              "return_mean": 3741.538,
+              "return_std": 196.975
+            },
+            {
+              "step": 105000,
+              "return_mean": 3966.127,
+              "return_std": 115.93
+            },
+            {
+              "step": 120000,
+              "return_mean": 4081.794,
+              "return_std": 170.988
+            },
+            {
+              "step": 135000,
+              "return_mean": 4352.858,
+              "return_std": 169.649
+            },
+            {
+              "step": 150000,
+              "return_mean": 4484.848,
+              "return_std": 183.284
+            }
+          ]
+        },
+        "rank": 1
+      },
+      {
+        "run_id": "halfcheetah-2x3_ee867eb2",
+        "created_at": "2026-12-07T15:05:03.203082+00:00",
+        "task_id": "halfcheetah-2x3",
+        "method_name": "FACMAC-150k",
+        "info_class": "CTDE",
+        "parameter_sharing": false,
+        "declared_training_steps": 150000,
+        "privileged_obs": "global_state",
+        "privileged_reward": "centralized",
+        "critic_type": "value_mixing",
+        "communication": "none",
+        "regime": "off_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 256,
+          "batch_size": 256,
+          "buffer_size": 200000,
+          "tau": 0.005,
+          "gamma": 0.99,
+          "train_freq": 2,
+          "policy_delay": 2,
+          "expl_noise": 0.1,
+          "learning_starts": 5000
+        },
+        "track": "track1",
+        "code_link": "examples/train_offpolicy.py",
+        "notes": "Factored multi-agent policy gradient with monotonic QMIX value mixing (FACMAC).",
+        "is_recurrent": false,
+        "env_spec_version": "gymnasium-robotics==1.4.2|mujoco==4.1.0|gymnasium==1.4.0",
+        "bench_p95_ms": 0.005,
+        "iqm": 3992.226,
+        "iqm_ci_low": 3672.99,
+        "iqm_ci_high": 4362.631,
+        "mean": 3787.326,
+        "median": 3998.581,
+        "std": 930.682,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/halfcheetah-2x3_ee867eb2.mp4",
+        "checkpoint_url": "checkpoints/halfcheetah-2x3_ee867eb2.zip",
+        "curve_auc": 1507.125,
+        "training_curve": {
+          "verified": false,
+          "max_step": 150000,
+          "auc": 1507.125,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": -0.491,
+              "return_std": 0.144
+            },
+            {
+              "step": 15000,
+              "return_mean": -637.82,
+              "return_std": 207.769
+            },
+            {
+              "step": 30000,
+              "return_mean": -299.661,
+              "return_std": 73.305
+            },
+            {
+              "step": 45000,
+              "return_mean": -246.597,
+              "return_std": 106.42
+            },
+            {
+              "step": 60000,
+              "return_mean": 309.487,
+              "return_std": 477.063
+            },
+            {
+              "step": 75000,
+              "return_mean": 1764.474,
+              "return_std": 595.926
+            },
+            {
+              "step": 90000,
+              "return_mean": 2561.808,
+              "return_std": 662.087
+            },
+            {
+              "step": 105000,
+              "return_mean": 3158.287,
+              "return_std": 554.729
+            },
+            {
+              "step": 120000,
+              "return_mean": 3337.885,
+              "return_std": 621.355
+            },
+            {
+              "step": 135000,
+              "return_mean": 3203.779,
+              "return_std": 408.432
+            },
+            {
+              "step": 150000,
+              "return_mean": 3839.707,
+              "return_std": 590.766
+            }
+          ]
+        },
+        "rank": 2
+      },
+      {
+        "run_id": "halfcheetah-2x3_cdefe8e7",
+        "created_at": "2026-12-07T14:52:15.389467+00:00",
+        "task_id": "halfcheetah-2x3",
+        "method_name": "MATD3-150k",
+        "info_class": "CTDE",
+        "parameter_sharing": false,
+        "declared_training_steps": 150000,
+        "privileged_obs": "global_state",
+        "privileged_reward": "centralized",
+        "critic_type": "centralized_asym_ac",
+        "communication": "none",
+        "regime": "off_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 256,
+          "batch_size": 256,
+          "buffer_size": 200000,
+          "tau": 0.005,
+          "gamma": 0.99,
+          "train_freq": 2,
+          "policy_delay": 2,
+          "expl_noise": 0.1,
+          "learning_starts": 5000
+        },
+        "track": "track1",
+        "code_link": "examples/train_offpolicy.py",
+        "notes": "Twin delayed centralized-critic deterministic policy gradient (MATD3).",
+        "is_recurrent": false,
+        "env_spec_version": "gymnasium-robotics==1.4.2|mujoco==4.1.0|gymnasium==1.4.0",
+        "bench_p95_ms": 0.007,
+        "iqm": 2213.876,
+        "iqm_ci_low": 1730.923,
+        "iqm_ci_high": 2741.391,
+        "mean": 2117.314,
+        "median": 2129.978,
+        "std": 818.24,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/halfcheetah-2x3_cdefe8e7.mp4",
+        "checkpoint_url": "checkpoints/halfcheetah-2x3_cdefe8e7.zip",
+        "curve_auc": 749.24,
+        "training_curve": {
+          "verified": false,
+          "max_step": 150000,
+          "auc": 749.24,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": -0.491,
+              "return_std": 0.144
+            },
+            {
+              "step": 15000,
+              "return_mean": -257.462,
+              "return_std": 89.771
+            },
+            {
+              "step": 30000,
+              "return_mean": -84.223,
+              "return_std": 56.944
+            },
+            {
+              "step": 45000,
+              "return_mean": 256.468,
+              "return_std": 128.445
+            },
+            {
+              "step": 60000,
+              "return_mean": 268.446,
+              "return_std": 222.785
+            },
+            {
+              "step": 75000,
+              "return_mean": 394.056,
+              "return_std": 262.957
+            },
+            {
+              "step": 90000,
+              "return_mean": 789.045,
+              "return_std": 85.012
+            },
+            {
+              "step": 105000,
+              "return_mean": 1253.84,
+              "return_std": 600.244
+            },
+            {
+              "step": 120000,
+              "return_mean": 1789.997,
+              "return_std": 257.929
+            },
+            {
+              "step": 135000,
+              "return_mean": 1950.843,
+              "return_std": 718.908
+            },
+            {
+              "step": 150000,
+              "return_mean": 2263.27,
+              "return_std": 281.468
+            }
+          ]
+        },
+        "rank": 3
+      },
+      {
+        "run_id": "halfcheetah-2x3_df24a689",
+        "created_at": "2026-12-06T15:05:48.022502+00:00",
+        "task_id": "halfcheetah-2x3",
+        "method_name": "MAPPO-500k",
+        "info_class": "CTDE",
+        "parameter_sharing": false,
+        "declared_training_steps": 500000,
+        "privileged_obs": "global_state",
+        "privileged_reward": "centralized",
+        "critic_type": "centralized_asym_ac",
+        "communication": "none",
+        "regime": "on_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 128,
+          "num_envs": 8,
+          "rollout_len": 500,
+          "ppo_epochs": 5,
+          "num_minibatches": 2,
+          "clip_eps": 0.2,
+          "entropy_coef": 0.005,
+          "gamma": 0.99,
+          "gae_lambda": 0.95
+        },
+        "track": "track1",
+        "code_link": "examples/train_ppo.py",
+        "notes": "Centralized critic PPO baseline.",
+        "is_recurrent": false,
+        "env_spec_version": "gymnasium-robotics==1.4.2|mujoco==4.1.0|gymnasium==1.4.0",
+        "bench_p95_ms": 0.008,
+        "iqm": 2095.491,
+        "iqm_ci_low": 1779.541,
+        "iqm_ci_high": 2380.516,
+        "mean": 2059.164,
+        "median": 2138.069,
+        "std": 356.472,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/halfcheetah-2x3_df24a689.mp4",
+        "checkpoint_url": "checkpoints/halfcheetah-2x3_df24a689.zip",
+        "curve_auc": 1493.642,
+        "training_curve": {
+          "verified": false,
+          "max_step": 500000,
+          "auc": 1493.642,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": -0.035,
+              "return_std": 0.026
+            },
+            {
+              "step": 50000,
+              "return_mean": 334.731,
+              "return_std": 293.636
+            },
+            {
+              "step": 100000,
+              "return_mean": 1038.946,
+              "return_std": 535.582
+            },
+            {
+              "step": 150000,
+              "return_mean": 1341.31,
+              "return_std": 274.589
+            },
+            {
+              "step": 200000,
+              "return_mean": 1513.64,
+              "return_std": 195.399
+            },
+            {
+              "step": 250000,
+              "return_mean": 1728.781,
+              "return_std": 220.384
+            },
+            {
+              "step": 300000,
+              "return_mean": 1838.439,
+              "return_std": 228.645
+            },
+            {
+              "step": 350000,
+              "return_mean": 1975.033,
+              "return_std": 249.796
+            },
+            {
+              "step": 400000,
+              "return_mean": 2045.864,
+              "return_std": 230.007
+            },
+            {
+              "step": 450000,
+              "return_mean": 2068.801,
+              "return_std": 197.192
+            },
+            {
+              "step": 500000,
+              "return_mean": 2101.777,
+              "return_std": 263.86
+            }
+          ]
+        },
+        "rank": 4
+      },
+      {
+        "run_id": "halfcheetah-2x3_1a5c22bb",
+        "created_at": "2026-12-07T14:25:51.926270+00:00",
+        "task_id": "halfcheetah-2x3",
+        "method_name": "HAPPO-500k",
+        "info_class": "CTDE",
+        "parameter_sharing": false,
+        "declared_training_steps": 500000,
+        "privileged_obs": "global_state",
+        "privileged_reward": "centralized",
+        "critic_type": "centralized_asym_ac",
+        "communication": "none",
+        "regime": "on_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 128,
+          "num_envs": 8,
+          "rollout_len": 500,
+          "ppo_epochs": 5,
+          "num_minibatches": 2,
+          "clip_eps": 0.2,
+          "entropy_coef": 0.005,
+          "gamma": 0.99,
+          "gae_lambda": 0.95
+        },
+        "track": "track1",
+        "code_link": "examples/train_ppo.py",
+        "notes": "Sequential-update heterogeneous-agent PPO with centralized critic.",
+        "is_recurrent": false,
+        "env_spec_version": "gymnasium-robotics==1.4.2|mujoco==4.1.0|gymnasium==1.4.0",
+        "bench_p95_ms": 0.008,
+        "iqm": 2074.112,
+        "iqm_ci_low": 1746.74,
+        "iqm_ci_high": 2537.53,
+        "mean": 2114.279,
+        "median": 2096.4,
+        "std": 356.478,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/halfcheetah-2x3_1a5c22bb.mp4",
+        "checkpoint_url": "checkpoints/halfcheetah-2x3_1a5c22bb.zip",
+        "curve_auc": 1353.005,
+        "training_curve": {
+          "verified": false,
+          "max_step": 500000,
+          "auc": 1353.005,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": -0.035,
+              "return_std": 0.026
+            },
+            {
+              "step": 52000,
+              "return_mean": 122.638,
+              "return_std": 140.696
+            },
+            {
+              "step": 104000,
+              "return_mean": 328.123,
+              "return_std": 253.27
+            },
+            {
+              "step": 156000,
+              "return_mean": 934.033,
+              "return_std": 485.567
+            },
+            {
+              "step": 208000,
+              "return_mean": 1470.254,
+              "return_std": 428.079
+            },
+            {
+              "step": 260000,
+              "return_mean": 1751.682,
+              "return_std": 281.922
+            },
+            {
+              "step": 312000,
+              "return_mean": 1978.148,
+              "return_std": 316.397
+            },
+            {
+              "step": 364000,
+              "return_mean": 1947.352,
+              "return_std": 216.341
+            },
+            {
+              "step": 416000,
+              "return_mean": 2062.258,
+              "return_std": 251.842
+            },
+            {
+              "step": 468000,
+              "return_mean": 2169.749,
+              "return_std": 315.227
+            },
+            {
+              "step": 500000,
+              "return_mean": 2153.792,
+              "return_std": 365.193
+            }
+          ]
+        },
+        "rank": 5
+      },
+      {
+        "run_id": "halfcheetah-2x3_8677c402",
+        "created_at": "2026-12-06T15:06:41.864561+00:00",
+        "task_id": "halfcheetah-2x3",
+        "method_name": "IPPO-500k",
+        "info_class": "IL",
+        "parameter_sharing": false,
+        "declared_training_steps": 500000,
+        "privileged_obs": "none",
+        "privileged_reward": "centralized",
+        "critic_type": "independent",
+        "communication": "none",
+        "regime": "on_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 128,
+          "num_envs": 8,
+          "rollout_len": 500,
+          "ppo_epochs": 5,
+          "num_minibatches": 2,
+          "clip_eps": 0.2,
+          "entropy_coef": 0.005,
+          "gamma": 0.99,
+          "gae_lambda": 0.95
+        },
+        "track": "track1",
+        "code_link": "examples/train_ppo.py",
+        "notes": "Independent PPO baseline.",
+        "is_recurrent": false,
+        "env_spec_version": "gymnasium-robotics==1.4.2|mujoco==4.1.0|gymnasium==1.4.0",
+        "bench_p95_ms": 0.008,
+        "iqm": 1462.206,
+        "iqm_ci_low": 1131.399,
+        "iqm_ci_high": 1816.425,
+        "mean": 1389.245,
+        "median": 1423.346,
+        "std": 562.755,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/halfcheetah-2x3_8677c402.mp4",
+        "checkpoint_url": "checkpoints/halfcheetah-2x3_8677c402.zip",
+        "curve_auc": 958.439,
+        "training_curve": {
+          "verified": false,
+          "max_step": 500000,
+          "auc": 958.439,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": -0.035,
+              "return_std": 0.026
+            },
+            {
+              "step": 50000,
+              "return_mean": 113.896,
+              "return_std": 227.995
+            },
+            {
+              "step": 100000,
+              "return_mean": 494.217,
+              "return_std": 509.239
+            },
+            {
+              "step": 150000,
+              "return_mean": 894.26,
+              "return_std": 346.422
+            },
+            {
+              "step": 200000,
+              "return_mean": 937.66,
+              "return_std": 414.883
+            },
+            {
+              "step": 250000,
+              "return_mean": 1396.881,
+              "return_std": 220.02
+            },
+            {
+              "step": 300000,
+              "return_mean": 983.346,
+              "return_std": 466.829
+            },
+            {
+              "step": 350000,
+              "return_mean": 1215.861,
+              "return_std": 85.817
+            },
+            {
+              "step": 400000,
+              "return_mean": 1313.247,
+              "return_std": 117.432
+            },
+            {
+              "step": 450000,
+              "return_mean": 1455.693,
+              "return_std": 398.403
+            },
+            {
+              "step": 500000,
+              "return_mean": 1558.686,
+              "return_std": 276.692
+            }
+          ]
+        },
+        "rank": 6
+      },
+      {
+        "run_id": "halfcheetah-2x3_b39190d1",
+        "created_at": "2026-12-07T14:30:42.167609+00:00",
+        "task_id": "halfcheetah-2x3",
+        "method_name": "MAPPO-Shared-500k",
+        "info_class": "CTDE",
+        "parameter_sharing": true,
+        "declared_training_steps": 500000,
+        "privileged_obs": "global_state",
+        "privileged_reward": "centralized",
+        "critic_type": "centralized_asym_ac",
+        "communication": "none",
+        "regime": "on_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 128,
+          "num_envs": 8,
+          "rollout_len": 500,
+          "ppo_epochs": 5,
+          "num_minibatches": 2,
+          "clip_eps": 0.2,
+          "entropy_coef": 0.005,
+          "gamma": 0.99,
+          "gae_lambda": 0.95
+        },
+        "track": "track1",
+        "code_link": "examples/train_ppo.py",
+        "notes": "Parameter-shared centralized critic PPO baseline.",
+        "is_recurrent": false,
+        "env_spec_version": "gymnasium-robotics==1.4.2|mujoco==4.1.0|gymnasium==1.4.0",
+        "bench_p95_ms": 0.014,
+        "iqm": 968.165,
+        "iqm_ci_low": -153.902,
+        "iqm_ci_high": 1840.793,
+        "mean": 911.911,
+        "median": 1569.099,
+        "std": 933.844,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/halfcheetah-2x3_b39190d1.mp4",
+        "checkpoint_url": "checkpoints/halfcheetah-2x3_b39190d1.zip",
+        "curve_auc": 622.748,
+        "training_curve": {
+          "verified": false,
+          "max_step": 500000,
+          "auc": 622.748,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": 0.007,
+              "return_std": 0.022
+            },
+            {
+              "step": 52000,
+              "return_mean": -42.766,
+              "return_std": 16.034
+            },
+            {
+              "step": 104000,
+              "return_mean": -64.194,
+              "return_std": 21.311
+            },
+            {
+              "step": 156000,
+              "return_mean": 633.145,
+              "return_std": 532.152
+            },
+            {
+              "step": 208000,
+              "return_mean": 891.995,
+              "return_std": 725.918
+            },
+            {
+              "step": 260000,
+              "return_mean": 835.613,
+              "return_std": 734.711
+            },
+            {
+              "step": 312000,
+              "return_mean": 908.76,
+              "return_std": 792.396
+            },
+            {
+              "step": 364000,
+              "return_mean": 907.882,
+              "return_std": 822.489
+            },
+            {
+              "step": 416000,
+              "return_mean": 840.324,
+              "return_std": 771.953
+            },
+            {
+              "step": 468000,
+              "return_mean": 944.601,
+              "return_std": 781.11
+            },
+            {
+              "step": 500000,
+              "return_mean": 1021.324,
+              "return_std": 851.525
+            }
+          ]
+        },
+        "rank": 7
+      },
+      {
+        "run_id": "halfcheetah-2x3_4bb5dd37",
+        "created_at": "2026-12-06T13:30:27.363110+00:00",
+        "task_id": "halfcheetah-2x3",
+        "method_name": "Random-MLP-Baseline",
+        "info_class": "IL",
+        "parameter_sharing": false,
+        "declared_training_steps": 0,
+        "privileged_obs": "none",
+        "privileged_reward": "local",
+        "critic_type": "none",
+        "communication": "none",
+        "regime": null,
+        "tuning_mode": null,
+        "hyperparams": {
+          "hidden_dim": 64,
+          "init": "random"
+        },
+        "track": "track1",
+        "code_link": "examples/export_baseline.py",
+        "notes": "Untrained random MLP reference.",
+        "is_recurrent": false,
+        "env_spec_version": "gymnasium-robotics==1.4.2|mujoco==4.1.0|gymnasium==1.4.0",
+        "bench_p95_ms": 0.005,
+        "iqm": 3.571,
+        "iqm_ci_low": -3.236,
+        "iqm_ci_high": 11.694,
+        "mean": 3.984,
+        "median": 3.559,
+        "std": 6.67,
+        "num_copies": 2,
+        "episodes_per_copy": 4,
+        "total_episodes": 8,
+        "video_url": "videos/halfcheetah-2x3_4bb5dd37.mp4",
+        "checkpoint_url": "checkpoints/halfcheetah-2x3_4bb5dd37.zip",
+        "curve_auc": null,
+        "training_curve": null,
+        "rank": 8
+      }
+    ],
+    "halfcheetah-6x1": [
+      {
+        "run_id": "halfcheetah-6x1_81a04a9f",
+        "created_at": "2026-12-07T14:44:23.904727+00:00",
+        "task_id": "halfcheetah-6x1",
+        "method_name": "HAPPO-500k",
+        "info_class": "CTDE",
+        "parameter_sharing": false,
+        "declared_training_steps": 500000,
+        "privileged_obs": "global_state",
+        "privileged_reward": "centralized",
+        "critic_type": "centralized_asym_ac",
+        "communication": "none",
+        "regime": "on_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 128,
+          "num_envs": 8,
+          "rollout_len": 500,
+          "ppo_epochs": 5,
+          "num_minibatches": 2,
+          "clip_eps": 0.2,
+          "entropy_coef": 0.005,
+          "gamma": 0.99,
+          "gae_lambda": 0.95
+        },
+        "track": "track1",
+        "code_link": "examples/train_ppo.py",
+        "notes": "Sequential-update heterogeneous-agent PPO with centralized critic.",
+        "is_recurrent": false,
+        "env_spec_version": "gymnasium-robotics==1.4.2|mujoco==4.1.0|gymnasium==1.4.0",
+        "bench_p95_ms": 0.015,
+        "iqm": 1408.793,
+        "iqm_ci_low": 1073.911,
+        "iqm_ci_high": 1652.447,
+        "mean": 1352.974,
+        "median": 1490.073,
+        "std": 342.11,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/halfcheetah-6x1_81a04a9f.mp4",
+        "checkpoint_url": "checkpoints/halfcheetah-6x1_81a04a9f.zip",
+        "curve_auc": 818.13,
+        "training_curve": {
+          "verified": false,
+          "max_step": 500000,
+          "auc": 818.13,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": 0.006,
+              "return_std": 0.083
+            },
+            {
+              "step": 52000,
+              "return_mean": -57.387,
+              "return_std": 30.89
+            },
+            {
+              "step": 104000,
+              "return_mean": 412.251,
+              "return_std": 616.188
+            },
+            {
+              "step": 156000,
+              "return_mean": 702.447,
+              "return_std": 553.315
+            },
+            {
+              "step": 208000,
+              "return_mean": 872.366,
+              "return_std": 582.927
+            },
+            {
+              "step": 260000,
+              "return_mean": 899.134,
+              "return_std": 782.343
+            },
+            {
+              "step": 312000,
+              "return_mean": 1166.13,
+              "return_std": 469.992
+            },
+            {
+              "step": 364000,
+              "return_mean": 1155.438,
+              "return_std": 519.095
+            },
+            {
+              "step": 416000,
+              "return_mean": 1311.964,
+              "return_std": 347.66
+            },
+            {
+              "step": 468000,
+              "return_mean": 1229.135,
+              "return_std": 327.495
+            },
+            {
+              "step": 500000,
+              "return_mean": 1337.445,
+              "return_std": 256.266
+            }
+          ]
+        },
+        "rank": 1
+      },
+      {
+        "run_id": "halfcheetah-6x1_ff2206b1",
+        "created_at": "2026-12-06T16:44:12.607351+00:00",
+        "task_id": "halfcheetah-6x1",
+        "method_name": "MAPPO-500k",
+        "info_class": "CTDE",
+        "parameter_sharing": false,
+        "declared_training_steps": 500000,
+        "privileged_obs": "global_state",
+        "privileged_reward": "centralized",
+        "critic_type": "centralized_asym_ac",
+        "communication": "none",
+        "regime": "on_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 128,
+          "num_envs": 8,
+          "rollout_len": 500,
+          "ppo_epochs": 5,
+          "num_minibatches": 2,
+          "clip_eps": 0.2,
+          "entropy_coef": 0.005,
+          "gamma": 0.99,
+          "gae_lambda": 0.95
+        },
+        "track": "track1",
+        "code_link": "examples/train_ppo.py",
+        "notes": "Centralized critic PPO baseline.",
+        "is_recurrent": false,
+        "env_spec_version": "gymnasium-robotics==1.4.2|mujoco==4.1.0|gymnasium==1.4.0",
+        "bench_p95_ms": 0.022,
+        "iqm": 1062.468,
+        "iqm_ci_low": -220.889,
+        "iqm_ci_high": 1555.777,
+        "mean": 873.599,
+        "median": 1435.233,
+        "std": 814.752,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/halfcheetah-6x1_ff2206b1.mp4",
+        "checkpoint_url": "checkpoints/halfcheetah-6x1_ff2206b1.zip",
+        "curve_auc": 649.746,
+        "training_curve": {
+          "verified": false,
+          "max_step": 500000,
+          "auc": 649.746,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": 0.006,
+              "return_std": 0.083
+            },
+            {
+              "step": 52000,
+              "return_mean": -23.866,
+              "return_std": 57.096
+            },
+            {
+              "step": 104000,
+              "return_mean": 470.647,
+              "return_std": 384.446
+            },
+            {
+              "step": 156000,
+              "return_mean": 699.248,
+              "return_std": 422.757
+            },
+            {
+              "step": 208000,
+              "return_mean": 636.836,
+              "return_std": 557.451
+            },
+            {
+              "step": 260000,
+              "return_mean": 848.028,
+              "return_std": 739.45
+            },
+            {
+              "step": 312000,
+              "return_mean": 921.144,
+              "return_std": 692.063
+            },
+            {
+              "step": 364000,
+              "return_mean": 869.789,
+              "return_std": 759.897
+            },
+            {
+              "step": 416000,
+              "return_mean": 905.362,
+              "return_std": 790.505
+            },
+            {
+              "step": 468000,
+              "return_mean": 821.504,
+              "return_std": 753.371
+            },
+            {
+              "step": 500000,
+              "return_mean": 834.754,
+              "return_std": 764.875
+            }
+          ]
+        },
+        "rank": 2
+      },
+      {
+        "run_id": "halfcheetah-6x1_b47dce4d",
+        "created_at": "2026-12-06T16:56:30.523478+00:00",
+        "task_id": "halfcheetah-6x1",
+        "method_name": "IPPO-500k",
+        "info_class": "IL",
+        "parameter_sharing": false,
+        "declared_training_steps": 500000,
+        "privileged_obs": "none",
+        "privileged_reward": "centralized",
+        "critic_type": "independent",
+        "communication": "none",
+        "regime": "on_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 128,
+          "num_envs": 8,
+          "rollout_len": 500,
+          "ppo_epochs": 5,
+          "num_minibatches": 2,
+          "clip_eps": 0.2,
+          "entropy_coef": 0.005,
+          "gamma": 0.99,
+          "gae_lambda": 0.95
+        },
+        "track": "track1",
+        "code_link": "examples/train_ppo.py",
+        "notes": "Independent PPO baseline.",
+        "is_recurrent": false,
+        "env_spec_version": "gymnasium-robotics==1.4.2|mujoco==4.1.0|gymnasium==1.4.0",
+        "bench_p95_ms": 0.016,
+        "iqm": 910.16,
+        "iqm_ci_low": 100.88,
+        "iqm_ci_high": 1485.63,
+        "mean": 785.231,
+        "median": 893.548,
+        "std": 734.891,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/halfcheetah-6x1_b47dce4d.mp4",
+        "checkpoint_url": "checkpoints/halfcheetah-6x1_b47dce4d.zip",
+        "curve_auc": 663.932,
+        "training_curve": {
+          "verified": false,
+          "max_step": 500000,
+          "auc": 663.932,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": 0.006,
+              "return_std": 0.083
+            },
+            {
+              "step": 52000,
+              "return_mean": 105.571,
+              "return_std": 222.571
+            },
+            {
+              "step": 104000,
+              "return_mean": 676.231,
+              "return_std": 330.527
+            },
+            {
+              "step": 156000,
+              "return_mean": 1056.789,
+              "return_std": 205.395
+            },
+            {
+              "step": 208000,
+              "return_mean": 673.063,
+              "return_std": 327.133
+            },
+            {
+              "step": 260000,
+              "return_mean": 797.934,
+              "return_std": 327.18
+            },
+            {
+              "step": 312000,
+              "return_mean": 923.93,
+              "return_std": 352.452
+            },
+            {
+              "step": 364000,
+              "return_mean": 712.34,
+              "return_std": 694.851
+            },
+            {
+              "step": 416000,
+              "return_mean": 471.713,
+              "return_std": 466.022
+            },
+            {
+              "step": 468000,
+              "return_mean": 817.032,
+              "return_std": 595.641
+            },
+            {
+              "step": 500000,
+              "return_mean": 996.064,
+              "return_std": 368.185
+            }
+          ]
+        },
+        "rank": 3
+      }
+    ],
+    "ant-4x2": [
+      {
+        "run_id": "ant-4x2_819330d6",
+        "created_at": "2026-12-06T16:51:47.972807+00:00",
+        "task_id": "ant-4x2",
+        "method_name": "IPPO-500k",
+        "info_class": "IL",
+        "parameter_sharing": false,
+        "declared_training_steps": 500000,
+        "privileged_obs": "none",
+        "privileged_reward": "centralized",
+        "critic_type": "independent",
+        "communication": "none",
+        "regime": "on_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 128,
+          "num_envs": 8,
+          "rollout_len": 500,
+          "ppo_epochs": 5,
+          "num_minibatches": 2,
+          "clip_eps": 0.2,
+          "entropy_coef": 0.005,
+          "gamma": 0.99,
+          "gae_lambda": 0.95
+        },
+        "track": "track1",
+        "code_link": "examples/train_ppo.py",
+        "notes": "Independent PPO baseline.",
+        "is_recurrent": false,
+        "env_spec_version": "gymnasium-robotics==1.4.2|mujoco==4.1.0|gymnasium==1.4.0",
+        "bench_p95_ms": 0.009,
+        "iqm": 1251.428,
+        "iqm_ci_low": 1080.295,
+        "iqm_ci_high": 1531.304,
+        "mean": 1258.25,
+        "median": 1220.888,
+        "std": 305.518,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/ant-4x2_819330d6.mp4",
+        "checkpoint_url": "checkpoints/ant-4x2_819330d6.zip",
+        "curve_auc": 983.553,
+        "training_curve": {
+          "verified": false,
+          "max_step": 500000,
+          "auc": 983.553,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": 990.439,
+              "return_std": 1.673
+            },
+            {
+              "step": 52000,
+              "return_mean": 976.456,
+              "return_std": 72.511
+            },
+            {
+              "step": 104000,
+              "return_mean": 903.723,
+              "return_std": 83.066
+            },
+            {
+              "step": 156000,
+              "return_mean": 825.696,
+              "return_std": 47.505
+            },
+            {
+              "step": 208000,
+              "return_mean": 879.382,
+              "return_std": 115.569
+            },
+            {
+              "step": 260000,
+              "return_mean": 935.515,
+              "return_std": 290.118
+            },
+            {
+              "step": 312000,
+              "return_mean": 1098.221,
+              "return_std": 194.267
+            },
+            {
+              "step": 364000,
+              "return_mean": 1044.429,
+              "return_std": 144.841
+            },
+            {
+              "step": 416000,
+              "return_mean": 1027.353,
+              "return_std": 32.325
+            },
+            {
+              "step": 468000,
+              "return_mean": 1086.942,
+              "return_std": 49.966
+            },
+            {
+              "step": 500000,
+              "return_mean": 1278.322,
+              "return_std": 94.726
+            }
+          ]
+        },
+        "rank": 1
+      },
+      {
+        "run_id": "ant-4x2_eff92f01",
+        "created_at": "2026-12-06T16:40:57.179551+00:00",
+        "task_id": "ant-4x2",
+        "method_name": "MAPPO-500k",
+        "info_class": "CTDE",
+        "parameter_sharing": false,
+        "declared_training_steps": 500000,
+        "privileged_obs": "global_state",
+        "privileged_reward": "centralized",
+        "critic_type": "centralized_asym_ac",
+        "communication": "none",
+        "regime": "on_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 128,
+          "num_envs": 8,
+          "rollout_len": 500,
+          "ppo_epochs": 5,
+          "num_minibatches": 2,
+          "clip_eps": 0.2,
+          "entropy_coef": 0.005,
+          "gamma": 0.99,
+          "gae_lambda": 0.95
+        },
+        "track": "track1",
+        "code_link": "examples/train_ppo.py",
+        "notes": "Centralized critic PPO baseline.",
+        "is_recurrent": false,
+        "env_spec_version": "gymnasium-robotics==1.4.2|mujoco==4.1.0|gymnasium==1.4.0",
+        "bench_p95_ms": 0.01,
+        "iqm": 998.663,
+        "iqm_ci_low": 951.021,
+        "iqm_ci_high": 1057.024,
+        "mean": 941.886,
+        "median": 989.601,
+        "std": 293.983,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/ant-4x2_eff92f01.mp4",
+        "checkpoint_url": "checkpoints/ant-4x2_eff92f01.zip",
+        "curve_auc": 914.827,
+        "training_curve": {
+          "verified": false,
+          "max_step": 500000,
+          "auc": 914.827,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": 990.439,
+              "return_std": 1.673
+            },
+            {
+              "step": 52000,
+              "return_mean": 861.16,
+              "return_std": 77.956
+            },
+            {
+              "step": 104000,
+              "return_mean": 883.137,
+              "return_std": 140.797
+            },
+            {
+              "step": 156000,
+              "return_mean": 1065.923,
+              "return_std": 156.725
+            },
+            {
+              "step": 208000,
+              "return_mean": 949.581,
+              "return_std": 123.495
+            },
+            {
+              "step": 260000,
+              "return_mean": 913.451,
+              "return_std": 116.963
+            },
+            {
+              "step": 312000,
+              "return_mean": 908.29,
+              "return_std": 87.678
+            },
+            {
+              "step": 364000,
+              "return_mean": 672.953,
+              "return_std": 361.814
+            },
+            {
+              "step": 416000,
+              "return_mean": 929.776,
+              "return_std": 31.335
+            },
+            {
+              "step": 468000,
+              "return_mean": 1002.893,
+              "return_std": 142.611
+            },
+            {
+              "step": 500000,
+              "return_mean": 997.397,
+              "return_std": 26.075
+            }
+          ]
+        },
+        "rank": 2
+      },
+      {
+        "run_id": "ant-4x2_cb7f48a2",
+        "created_at": "2026-12-07T14:34:31.585183+00:00",
+        "task_id": "ant-4x2",
+        "method_name": "HAPPO-500k",
+        "info_class": "CTDE",
+        "parameter_sharing": false,
+        "declared_training_steps": 500000,
+        "privileged_obs": "global_state",
+        "privileged_reward": "centralized",
+        "critic_type": "centralized_asym_ac",
+        "communication": "none",
+        "regime": "on_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 128,
+          "num_envs": 8,
+          "rollout_len": 500,
+          "ppo_epochs": 5,
+          "num_minibatches": 2,
+          "clip_eps": 0.2,
+          "entropy_coef": 0.005,
+          "gamma": 0.99,
+          "gae_lambda": 0.95
+        },
+        "track": "track1",
+        "code_link": "examples/train_ppo.py",
+        "notes": "Sequential-update heterogeneous-agent PPO with centralized critic.",
+        "is_recurrent": false,
+        "env_spec_version": "gymnasium-robotics==1.4.2|mujoco==4.1.0|gymnasium==1.4.0",
+        "bench_p95_ms": 0.009,
+        "iqm": 972.867,
+        "iqm_ci_low": 818.917,
+        "iqm_ci_high": 1071.25,
+        "mean": 972.277,
+        "median": 970.749,
+        "std": 145.965,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/ant-4x2_cb7f48a2.mp4",
+        "checkpoint_url": "checkpoints/ant-4x2_cb7f48a2.zip",
+        "curve_auc": 916.671,
+        "training_curve": {
+          "verified": false,
+          "max_step": 500000,
+          "auc": 916.671,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": 990.439,
+              "return_std": 1.673
+            },
+            {
+              "step": 52000,
+              "return_mean": 998.637,
+              "return_std": 124.562
+            },
+            {
+              "step": 104000,
+              "return_mean": 851.044,
+              "return_std": 58.689
+            },
+            {
+              "step": 156000,
+              "return_mean": 958.566,
+              "return_std": 21.359
+            },
+            {
+              "step": 208000,
+              "return_mean": 942.855,
+              "return_std": 116.639
+            },
+            {
+              "step": 260000,
+              "return_mean": 901.094,
+              "return_std": 124.104
+            },
+            {
+              "step": 312000,
+              "return_mean": 786.647,
+              "return_std": 75.671
+            },
+            {
+              "step": 364000,
+              "return_mean": 944.588,
+              "return_std": 81.275
+            },
+            {
+              "step": 416000,
+              "return_mean": 889.292,
+              "return_std": 20.794
+            },
+            {
+              "step": 468000,
+              "return_mean": 897.242,
+              "return_std": 69.859
+            },
+            {
+              "step": 500000,
+              "return_mean": 1044.903,
+              "return_std": 79.639
+            }
+          ]
+        },
+        "rank": 3
+      }
+    ],
+    "ant-2x4": [],
+    "walker2d-2x3": [
+      {
+        "run_id": "walker2d-2x3_35a158cd",
+        "created_at": "2026-12-07T14:25:56.353965+00:00",
+        "task_id": "walker2d-2x3",
+        "method_name": "HAPPO-500k",
+        "info_class": "CTDE",
+        "parameter_sharing": false,
+        "declared_training_steps": 500000,
+        "privileged_obs": "global_state",
+        "privileged_reward": "centralized",
+        "critic_type": "centralized_asym_ac",
+        "communication": "none",
+        "regime": "on_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 128,
+          "num_envs": 8,
+          "rollout_len": 500,
+          "ppo_epochs": 5,
+          "num_minibatches": 2,
+          "clip_eps": 0.2,
+          "entropy_coef": 0.005,
+          "gamma": 0.99,
+          "gae_lambda": 0.95
+        },
+        "track": "track1",
+        "code_link": "examples/train_ppo.py",
+        "notes": "Sequential-update heterogeneous-agent PPO with centralized critic.",
+        "is_recurrent": false,
+        "env_spec_version": "gymnasium-robotics==1.4.2|mujoco==4.1.0|gymnasium==1.4.0",
+        "bench_p95_ms": 0.008,
+        "iqm": 935.07,
+        "iqm_ci_low": 440.304,
+        "iqm_ci_high": 1461.815,
+        "mean": 1092.353,
+        "median": 917.82,
+        "std": 700.504,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/walker2d-2x3_35a158cd.mp4",
+        "checkpoint_url": "checkpoints/walker2d-2x3_35a158cd.zip",
+        "curve_auc": 616.568,
+        "training_curve": {
+          "verified": false,
+          "max_step": 500000,
+          "auc": 616.568,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": 48.992,
+              "return_std": 10.747
+            },
+            {
+              "step": 52000,
+              "return_mean": 293.746,
+              "return_std": 38.749
+            },
+            {
+              "step": 104000,
+              "return_mean": 380.235,
+              "return_std": 8.084
+            },
+            {
+              "step": 156000,
+              "return_mean": 430.0,
+              "return_std": 21.347
+            },
+            {
+              "step": 208000,
+              "return_mean": 473.571,
+              "return_std": 41.729
+            },
+            {
+              "step": 260000,
+              "return_mean": 595.355,
+              "return_std": 315.595
+            },
+            {
+              "step": 312000,
+              "return_mean": 883.786,
+              "return_std": 402.887
+            },
+            {
+              "step": 364000,
+              "return_mean": 561.297,
+              "return_std": 116.657
+            },
+            {
+              "step": 416000,
+              "return_mean": 961.559,
+              "return_std": 385.991
+            },
+            {
+              "step": 468000,
+              "return_mean": 1189.168,
+              "return_std": 590.84
+            },
+            {
+              "step": 500000,
+              "return_mean": 1183.036,
+              "return_std": 534.728
+            }
+          ]
+        },
+        "rank": 1
+      },
+      {
+        "run_id": "walker2d-2x3_2b221f5c",
+        "created_at": "2026-12-06T16:28:59.925361+00:00",
+        "task_id": "walker2d-2x3",
+        "method_name": "MAPPO-500k",
+        "info_class": "CTDE",
+        "parameter_sharing": false,
+        "declared_training_steps": 500000,
+        "privileged_obs": "global_state",
+        "privileged_reward": "centralized",
+        "critic_type": "centralized_asym_ac",
+        "communication": "none",
+        "regime": "on_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 128,
+          "num_envs": 8,
+          "rollout_len": 500,
+          "ppo_epochs": 5,
+          "num_minibatches": 2,
+          "clip_eps": 0.2,
+          "entropy_coef": 0.005,
+          "gamma": 0.99,
+          "gae_lambda": 0.95
+        },
+        "track": "track1",
+        "code_link": "examples/train_ppo.py",
+        "notes": "Centralized critic PPO baseline.",
+        "is_recurrent": false,
+        "env_spec_version": "gymnasium-robotics==1.4.2|mujoco==4.1.0|gymnasium==1.4.0",
+        "bench_p95_ms": 0.009,
+        "iqm": 536.586,
+        "iqm_ci_low": 495.555,
+        "iqm_ci_high": 566.289,
+        "mean": 532.794,
+        "median": 535.669,
+        "std": 54.937,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/walker2d-2x3_2b221f5c.mp4",
+        "checkpoint_url": "checkpoints/walker2d-2x3_2b221f5c.zip",
+        "curve_auc": 480.689,
+        "training_curve": {
+          "verified": false,
+          "max_step": 500000,
+          "auc": 480.689,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": 48.992,
+              "return_std": 10.747
+            },
+            {
+              "step": 52000,
+              "return_mean": 312.505,
+              "return_std": 52.229
+            },
+            {
+              "step": 104000,
+              "return_mean": 350.592,
+              "return_std": 12.833
+            },
+            {
+              "step": 156000,
+              "return_mean": 457.194,
+              "return_std": 87.607
+            },
+            {
+              "step": 208000,
+              "return_mean": 461.748,
+              "return_std": 45.102
+            },
+            {
+              "step": 260000,
+              "return_mean": 550.322,
+              "return_std": 24.411
+            },
+            {
+              "step": 312000,
+              "return_mean": 585.733,
+              "return_std": 147.802
+            },
+            {
+              "step": 364000,
+              "return_mean": 698.77,
+              "return_std": 253.602
+            },
+            {
+              "step": 416000,
+              "return_mean": 552.396,
+              "return_std": 52.327
+            },
+            {
+              "step": 468000,
+              "return_mean": 571.174,
+              "return_std": 38.637
+            },
+            {
+              "step": 500000,
+              "return_mean": 542.502,
+              "return_std": 16.992
+            }
+          ]
+        },
+        "rank": 2
+      },
+      {
+        "run_id": "walker2d-2x3_12b09def",
+        "created_at": "2026-12-06T16:34:31.403417+00:00",
+        "task_id": "walker2d-2x3",
+        "method_name": "IPPO-500k",
+        "info_class": "IL",
+        "parameter_sharing": false,
+        "declared_training_steps": 500000,
+        "privileged_obs": "none",
+        "privileged_reward": "centralized",
+        "critic_type": "independent",
+        "communication": "none",
+        "regime": "on_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 128,
+          "num_envs": 8,
+          "rollout_len": 500,
+          "ppo_epochs": 5,
+          "num_minibatches": 2,
+          "clip_eps": 0.2,
+          "entropy_coef": 0.005,
+          "gamma": 0.99,
+          "gae_lambda": 0.95
+        },
+        "track": "track1",
+        "code_link": "examples/train_ppo.py",
+        "notes": "Independent PPO baseline.",
+        "is_recurrent": false,
+        "env_spec_version": "gymnasium-robotics==1.4.2|mujoco==4.1.0|gymnasium==1.4.0",
+        "bench_p95_ms": 0.023,
+        "iqm": 525.947,
+        "iqm_ci_low": 470.515,
+        "iqm_ci_high": 616.888,
+        "mean": 533.748,
+        "median": 511.51,
+        "std": 63.298,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/walker2d-2x3_12b09def.mp4",
+        "checkpoint_url": "checkpoints/walker2d-2x3_12b09def.zip",
+        "curve_auc": 427.322,
+        "training_curve": {
+          "verified": false,
+          "max_step": 500000,
+          "auc": 427.322,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": 48.992,
+              "return_std": 10.747
+            },
+            {
+              "step": 52000,
+              "return_mean": 241.61,
+              "return_std": 35.285
+            },
+            {
+              "step": 104000,
+              "return_mean": 388.344,
+              "return_std": 30.158
+            },
+            {
+              "step": 156000,
+              "return_mean": 419.525,
+              "return_std": 8.873
+            },
+            {
+              "step": 208000,
+              "return_mean": 477.508,
+              "return_std": 30.05
+            },
+            {
+              "step": 260000,
+              "return_mean": 470.018,
+              "return_std": 42.058
+            },
+            {
+              "step": 312000,
+              "return_mean": 484.589,
+              "return_std": 51.076
+            },
+            {
+              "step": 364000,
+              "return_mean": 507.226,
+              "return_std": 61.251
+            },
+            {
+              "step": 416000,
+              "return_mean": 506.886,
+              "return_std": 62.637
+            },
+            {
+              "step": 468000,
+              "return_mean": 527.443,
+              "return_std": 61.622
+            },
+            {
+              "step": 500000,
+              "return_mean": 528.617,
+              "return_std": 63.949
+            }
+          ]
+        },
+        "rank": 3
+      }
+    ],
+    "hopper-3x1": [],
+    "mpe-simple-spread": [
+      {
+        "run_id": "mpe-simple-spread_a3e10328",
+        "created_at": "2026-12-07T14:30:35.648842+00:00",
+        "task_id": "mpe-simple-spread",
+        "method_name": "HAPPO-200k",
+        "info_class": "CTDE",
+        "parameter_sharing": false,
+        "declared_training_steps": 200000,
+        "privileged_obs": "global_state",
+        "privileged_reward": "centralized",
+        "critic_type": "centralized_asym_ac",
+        "communication": "none",
+        "regime": "on_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 128,
+          "num_envs": 4,
+          "rollout_len": 250,
+          "ppo_epochs": 5,
+          "num_minibatches": 2,
+          "clip_eps": 0.2,
+          "entropy_coef": 0.005,
+          "gamma": 0.99,
+          "gae_lambda": 0.95
+        },
+        "track": "track1",
+        "code_link": "examples/train_ppo.py",
+        "notes": "Sequential-update heterogeneous-agent PPO with centralized critic.",
+        "is_recurrent": false,
+        "env_spec_version": "mpe2==1.2.0",
+        "bench_p95_ms": 0.022,
+        "iqm": -38.627,
+        "iqm_ci_low": -42.397,
+        "iqm_ci_high": -34.805,
+        "mean": -39.214,
+        "median": -38.244,
+        "std": 8.828,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/mpe-simple-spread_a3e10328.mp4",
+        "checkpoint_url": "checkpoints/mpe-simple-spread_a3e10328.zip",
+        "curve_auc": -39.129,
+        "training_curve": {
+          "verified": false,
+          "max_step": 200000,
+          "auc": -39.129,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": -29.927,
+              "return_std": 0.729
+            },
+            {
+              "step": 25000,
+              "return_mean": -40.985,
+              "return_std": 2.954
+            },
+            {
+              "step": 50000,
+              "return_mean": -41.518,
+              "return_std": 1.437
+            },
+            {
+              "step": 75000,
+              "return_mean": -42.994,
+              "return_std": 5.633
+            },
+            {
+              "step": 100000,
+              "return_mean": -38.333,
+              "return_std": 2.677
+            },
+            {
+              "step": 125000,
+              "return_mean": -37.987,
+              "return_std": 5.09
+            },
+            {
+              "step": 150000,
+              "return_mean": -38.074,
+              "return_std": 6.093
+            },
+            {
+              "step": 175000,
+              "return_mean": -39.191,
+              "return_std": 6.781
+            },
+            {
+              "step": 200000,
+              "return_mean": -37.975,
+              "return_std": 6.568
+            }
+          ]
+        },
+        "rank": 1
+      },
+      {
+        "run_id": "mpe-simple-spread_7dfe19b9",
+        "created_at": "2026-12-06T15:43:24.150743+00:00",
+        "task_id": "mpe-simple-spread",
+        "method_name": "MAPPO-200k",
+        "info_class": "CTDE",
+        "parameter_sharing": false,
+        "declared_training_steps": 200000,
+        "privileged_obs": "global_state",
+        "privileged_reward": "centralized",
+        "critic_type": "centralized_asym_ac",
+        "communication": "none",
+        "regime": "on_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 128,
+          "num_envs": 4,
+          "rollout_len": 250,
+          "ppo_epochs": 5,
+          "num_minibatches": 2,
+          "clip_eps": 0.2,
+          "entropy_coef": 0.005,
+          "gamma": 0.99,
+          "gae_lambda": 0.95
+        },
+        "track": "track1",
+        "code_link": "examples/train_ppo.py",
+        "notes": "Centralized critic PPO baseline.",
+        "is_recurrent": false,
+        "env_spec_version": "mpe2==1.2.0",
+        "bench_p95_ms": 0.008,
+        "iqm": -38.949,
+        "iqm_ci_low": -42.143,
+        "iqm_ci_high": -36.203,
+        "mean": -39.078,
+        "median": -38.932,
+        "std": 9.007,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/mpe-simple-spread_7dfe19b9.mp4",
+        "checkpoint_url": "checkpoints/mpe-simple-spread_7dfe19b9.zip",
+        "curve_auc": -38.815,
+        "training_curve": {
+          "verified": false,
+          "max_step": 200000,
+          "auc": -38.815,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": -29.927,
+              "return_std": 0.729
+            },
+            {
+              "step": 25000,
+              "return_mean": -42.588,
+              "return_std": 0.89
+            },
+            {
+              "step": 50000,
+              "return_mean": -41.785,
+              "return_std": 2.819
+            },
+            {
+              "step": 75000,
+              "return_mean": -39.914,
+              "return_std": 0.363
+            },
+            {
+              "step": 100000,
+              "return_mean": -39.617,
+              "return_std": 1.324
+            },
+            {
+              "step": 125000,
+              "return_mean": -38.448,
+              "return_std": 3.73
+            },
+            {
+              "step": 150000,
+              "return_mean": -37.26,
+              "return_std": 4.103
+            },
+            {
+              "step": 175000,
+              "return_mean": -37.098,
+              "return_std": 4.201
+            },
+            {
+              "step": 200000,
+              "return_mean": -37.699,
+              "return_std": 4.766
+            }
+          ]
+        },
+        "rank": 2
+      },
+      {
+        "run_id": "mpe-simple-spread_fbb0a3b1",
+        "created_at": "2026-12-06T15:48:02.232661+00:00",
+        "task_id": "mpe-simple-spread",
+        "method_name": "IPPO-200k",
+        "info_class": "IL",
+        "parameter_sharing": false,
+        "declared_training_steps": 200000,
+        "privileged_obs": "none",
+        "privileged_reward": "centralized",
+        "critic_type": "independent",
+        "communication": "none",
+        "regime": "on_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 128,
+          "num_envs": 4,
+          "rollout_len": 250,
+          "ppo_epochs": 5,
+          "num_minibatches": 2,
+          "clip_eps": 0.2,
+          "entropy_coef": 0.005,
+          "gamma": 0.99,
+          "gae_lambda": 0.95
+        },
+        "track": "track1",
+        "code_link": "examples/train_ppo.py",
+        "notes": "Independent PPO baseline.",
+        "is_recurrent": false,
+        "env_spec_version": "mpe2==1.2.0",
+        "bench_p95_ms": 0.007,
+        "iqm": -39.375,
+        "iqm_ci_low": -42.922,
+        "iqm_ci_high": -36.059,
+        "mean": -40.267,
+        "median": -40.148,
+        "std": 9.476,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/mpe-simple-spread_fbb0a3b1.mp4",
+        "checkpoint_url": "checkpoints/mpe-simple-spread_fbb0a3b1.zip",
+        "curve_auc": -41.911,
+        "training_curve": {
+          "verified": false,
+          "max_step": 200000,
+          "auc": -41.911,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": -29.927,
+              "return_std": 0.729
+            },
+            {
+              "step": 25000,
+              "return_mean": -44.726,
+              "return_std": 2.354
+            },
+            {
+              "step": 50000,
+              "return_mean": -43.868,
+              "return_std": 2.264
+            },
+            {
+              "step": 75000,
+              "return_mean": -45.203,
+              "return_std": 1.592
+            },
+            {
+              "step": 100000,
+              "return_mean": -43.074,
+              "return_std": 1.98
+            },
+            {
+              "step": 125000,
+              "return_mean": -41.666,
+              "return_std": 2.242
+            },
+            {
+              "step": 150000,
+              "return_mean": -41.061,
+              "return_std": 1.0
+            },
+            {
+              "step": 175000,
+              "return_mean": -40.746,
+              "return_std": 4.025
+            },
+            {
+              "step": 200000,
+              "return_mean": -39.958,
+              "return_std": 2.692
+            }
+          ]
+        },
+        "rank": 3
+      },
+      {
+        "run_id": "mpe-simple-spread_80c5287f",
+        "created_at": "2026-12-07T14:25:36.559391+00:00",
+        "task_id": "mpe-simple-spread",
+        "method_name": "MAPPO-Shared-200k",
+        "info_class": "CTDE",
+        "parameter_sharing": true,
+        "declared_training_steps": 200000,
+        "privileged_obs": "global_state",
+        "privileged_reward": "centralized",
+        "critic_type": "centralized_asym_ac",
+        "communication": "none",
+        "regime": "on_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 128,
+          "num_envs": 4,
+          "rollout_len": 250,
+          "ppo_epochs": 5,
+          "num_minibatches": 2,
+          "clip_eps": 0.2,
+          "entropy_coef": 0.005,
+          "gamma": 0.99,
+          "gae_lambda": 0.95
+        },
+        "track": "track1",
+        "code_link": "examples/train_ppo.py",
+        "notes": "Parameter-shared centralized critic PPO baseline.",
+        "is_recurrent": false,
+        "env_spec_version": "mpe2==1.2.0",
+        "bench_p95_ms": 0.009,
+        "iqm": -42.073,
+        "iqm_ci_low": -45.018,
+        "iqm_ci_high": -38.963,
+        "mean": -41.857,
+        "median": -42.691,
+        "std": 8.505,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/mpe-simple-spread_80c5287f.mp4",
+        "checkpoint_url": "checkpoints/mpe-simple-spread_80c5287f.zip",
+        "curve_auc": -41.85,
+        "training_curve": {
+          "verified": false,
+          "max_step": 200000,
+          "auc": -41.85,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": -29.545,
+              "return_std": 0.634
+            },
+            {
+              "step": 25000,
+              "return_mean": -43.391,
+              "return_std": 3.133
+            },
+            {
+              "step": 50000,
+              "return_mean": -43.601,
+              "return_std": 3.581
+            },
+            {
+              "step": 75000,
+              "return_mean": -44.06,
+              "return_std": 3.051
+            },
+            {
+              "step": 100000,
+              "return_mean": -39.546,
+              "return_std": 4.622
+            },
+            {
+              "step": 125000,
+              "return_mean": -40.25,
+              "return_std": 3.049
+            },
+            {
+              "step": 150000,
+              "return_mean": -43.288,
+              "return_std": 3.623
+            },
+            {
+              "step": 175000,
+              "return_mean": -43.721,
+              "return_std": 3.23
+            },
+            {
+              "step": 200000,
+              "return_mean": -44.342,
+              "return_std": 3.247
+            }
+          ]
+        },
+        "rank": 4
+      },
+      {
+        "run_id": "mpe-simple-spread_610210ba",
+        "created_at": "2026-12-07T14:39:55.538895+00:00",
+        "task_id": "mpe-simple-spread",
+        "method_name": "FACMAC-60k",
+        "info_class": "CTDE",
+        "parameter_sharing": false,
+        "declared_training_steps": 60000,
+        "privileged_obs": "global_state",
+        "privileged_reward": "centralized",
+        "critic_type": "value_mixing",
+        "communication": "none",
+        "regime": "off_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 256,
+          "batch_size": 256,
+          "buffer_size": 200000,
+          "tau": 0.005,
+          "gamma": 0.99,
+          "train_freq": 2,
+          "policy_delay": 2,
+          "expl_noise": 0.1,
+          "learning_starts": 2000
+        },
+        "track": "track1",
+        "code_link": "examples/train_offpolicy.py",
+        "notes": "Factored multi-agent policy gradient with monotonic QMIX value mixing (FACMAC).",
+        "is_recurrent": false,
+        "env_spec_version": "mpe2==1.2.0",
+        "bench_p95_ms": 0.011,
+        "iqm": -265.172,
+        "iqm_ci_low": -330.701,
+        "iqm_ci_high": -178.972,
+        "mean": -260.77,
+        "median": -271.528,
+        "std": 86.871,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/mpe-simple-spread_610210ba.mp4",
+        "checkpoint_url": "checkpoints/mpe-simple-spread_610210ba.zip",
+        "curve_auc": -109.136,
+        "training_curve": {
+          "verified": false,
+          "max_step": 60000,
+          "auc": -109.136,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": -37.134,
+              "return_std": 0.997
+            },
+            {
+              "step": 10000,
+              "return_mean": -55.347,
+              "return_std": 1.932
+            },
+            {
+              "step": 20000,
+              "return_mean": -48.616,
+              "return_std": 3.758
+            },
+            {
+              "step": 30000,
+              "return_mean": -72.167,
+              "return_std": 10.695
+            },
+            {
+              "step": 40000,
+              "return_mean": -106.827,
+              "return_std": 9.8
+            },
+            {
+              "step": 50000,
+              "return_mean": -242.52,
+              "return_std": 41.18
+            },
+            {
+              "step": 60000,
+              "return_mean": -221.547,
+              "return_std": 58.695
+            }
+          ]
+        },
+        "rank": 5
+      }
+    ],
+    "mpe-simple-reference": [
+      {
+        "run_id": "mpe-simple-reference_1b6c250f",
+        "created_at": "2026-12-06T16:23:29.873621+00:00",
+        "task_id": "mpe-simple-reference",
+        "method_name": "IPPO-200k",
+        "info_class": "IL",
+        "parameter_sharing": false,
+        "declared_training_steps": 200000,
+        "privileged_obs": "none",
+        "privileged_reward": "centralized",
+        "critic_type": "independent",
+        "communication": "none",
+        "regime": "on_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 128,
+          "num_envs": 4,
+          "rollout_len": 250,
+          "ppo_epochs": 5,
+          "num_minibatches": 2,
+          "clip_eps": 0.2,
+          "entropy_coef": 0.005,
+          "gamma": 0.99,
+          "gae_lambda": 0.95
+        },
+        "track": "track1",
+        "code_link": "examples/train_ppo.py",
+        "notes": "Independent PPO baseline.",
+        "is_recurrent": false,
+        "env_spec_version": "mpe2==1.2.0",
+        "bench_p95_ms": 0.009,
+        "iqm": -38.993,
+        "iqm_ci_low": -42.352,
+        "iqm_ci_high": -35.784,
+        "mean": -39.705,
+        "median": -37.282,
+        "std": 11.671,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/mpe-simple-reference_1b6c250f.mp4",
+        "checkpoint_url": "checkpoints/mpe-simple-reference_1b6c250f.zip",
+        "curve_auc": -32.343,
+        "training_curve": {
+          "verified": false,
+          "max_step": 200000,
+          "auc": -32.343,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": -36.466,
+              "return_std": 0.33
+            },
+            {
+              "step": 25000,
+              "return_mean": -35.548,
+              "return_std": 2.963
+            },
+            {
+              "step": 50000,
+              "return_mean": -32.39,
+              "return_std": 4.454
+            },
+            {
+              "step": 75000,
+              "return_mean": -32.021,
+              "return_std": 3.023
+            },
+            {
+              "step": 100000,
+              "return_mean": -32.577,
+              "return_std": 1.341
+            },
+            {
+              "step": 125000,
+              "return_mean": -30.747,
+              "return_std": 2.041
+            },
+            {
+              "step": 150000,
+              "return_mean": -31.503,
+              "return_std": 3.049
+            },
+            {
+              "step": 175000,
+              "return_mean": -30.721,
+              "return_std": 2.641
+            },
+            {
+              "step": 200000,
+              "return_mean": -30.005,
+              "return_std": 2.405
+            }
+          ]
+        },
+        "rank": 1
+      },
+      {
+        "run_id": "mpe-simple-reference_5a67fc5e",
+        "created_at": "2026-12-06T16:20:13.124406+00:00",
+        "task_id": "mpe-simple-reference",
+        "method_name": "MAPPO-200k",
+        "info_class": "CTDE",
+        "parameter_sharing": false,
+        "declared_training_steps": 200000,
+        "privileged_obs": "global_state",
+        "privileged_reward": "centralized",
+        "critic_type": "centralized_asym_ac",
+        "communication": "none",
+        "regime": "on_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 128,
+          "num_envs": 4,
+          "rollout_len": 250,
+          "ppo_epochs": 5,
+          "num_minibatches": 2,
+          "clip_eps": 0.2,
+          "entropy_coef": 0.005,
+          "gamma": 0.99,
+          "gae_lambda": 0.95
+        },
+        "track": "track1",
+        "code_link": "examples/train_ppo.py",
+        "notes": "Centralized critic PPO baseline.",
+        "is_recurrent": false,
+        "env_spec_version": "mpe2==1.2.0",
+        "bench_p95_ms": 0.008,
+        "iqm": -39.937,
+        "iqm_ci_low": -44.054,
+        "iqm_ci_high": -36.784,
+        "mean": -40.815,
+        "median": -40.838,
+        "std": 11.669,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/mpe-simple-reference_5a67fc5e.mp4",
+        "checkpoint_url": "checkpoints/mpe-simple-reference_5a67fc5e.zip",
+        "curve_auc": -30.616,
+        "training_curve": {
+          "verified": false,
+          "max_step": 200000,
+          "auc": -30.616,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": -36.466,
+              "return_std": 0.33
+            },
+            {
+              "step": 25000,
+              "return_mean": -34.154,
+              "return_std": 1.66
+            },
+            {
+              "step": 50000,
+              "return_mean": -33.757,
+              "return_std": 1.416
+            },
+            {
+              "step": 75000,
+              "return_mean": -29.009,
+              "return_std": 3.922
+            },
+            {
+              "step": 100000,
+              "return_mean": -29.985,
+              "return_std": 0.654
+            },
+            {
+              "step": 125000,
+              "return_mean": -28.704,
+              "return_std": 0.952
+            },
+            {
+              "step": 150000,
+              "return_mean": -28.735,
+              "return_std": 0.366
+            },
+            {
+              "step": 175000,
+              "return_mean": -28.35,
+              "return_std": 0.967
+            },
+            {
+              "step": 200000,
+              "return_mean": -27.994,
+              "return_std": 1.214
+            }
+          ]
+        },
+        "rank": 2
+      }
+    ],
+    "vmas-balance": [
+      {
+        "run_id": "vmas-balance_21588210",
+        "created_at": "2026-12-07T14:49:58.177357+00:00",
+        "task_id": "vmas-balance",
+        "method_name": "MAPPO-Shared-200k",
+        "info_class": "CTDE",
+        "parameter_sharing": true,
+        "declared_training_steps": 200000,
+        "privileged_obs": "global_state",
+        "privileged_reward": "centralized",
+        "critic_type": "centralized_asym_ac",
+        "communication": "none",
+        "regime": "on_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 128,
+          "num_envs": 4,
+          "rollout_len": 250,
+          "ppo_epochs": 5,
+          "num_minibatches": 2,
+          "clip_eps": 0.2,
+          "entropy_coef": 0.005,
+          "gamma": 0.99,
+          "gae_lambda": 0.95
+        },
+        "track": "track1",
+        "code_link": "examples/train_ppo.py",
+        "notes": "Parameter-shared centralized critic PPO baseline.",
+        "is_recurrent": false,
+        "env_spec_version": "vmas==1.5.2",
+        "bench_p95_ms": 0.014,
+        "iqm": 38.289,
+        "iqm_ci_low": 34.3,
+        "iqm_ci_high": 41.795,
+        "mean": 37.19,
+        "median": 39.17,
+        "std": 8.124,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/vmas-balance_21588210.mp4",
+        "checkpoint_url": "checkpoints/vmas-balance_21588210.zip",
+        "curve_auc": 28.428,
+        "training_curve": {
+          "verified": false,
+          "max_step": 200000,
+          "auc": 28.428,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": -1.864,
+              "return_std": 0.417
+            },
+            {
+              "step": 25000,
+              "return_mean": 20.385,
+              "return_std": 4.672
+            },
+            {
+              "step": 50000,
+              "return_mean": 29.713,
+              "return_std": 3.078
+            },
+            {
+              "step": 75000,
+              "return_mean": 32.641,
+              "return_std": 1.572
+            },
+            {
+              "step": 100000,
+              "return_mean": 30.042,
+              "return_std": 2.337
+            },
+            {
+              "step": 125000,
+              "return_mean": 34.375,
+              "return_std": 2.312
+            },
+            {
+              "step": 150000,
+              "return_mean": 34.361,
+              "return_std": 4.787
+            },
+            {
+              "step": 175000,
+              "return_mean": 30.997,
+              "return_std": 0.862
+            },
+            {
+              "step": 200000,
+              "return_mean": 31.679,
+              "return_std": 1.518
+            }
+          ]
+        },
+        "rank": 1
+      },
+      {
+        "run_id": "vmas-balance_2fcfd30a",
+        "created_at": "2026-12-07T14:57:20.734444+00:00",
+        "task_id": "vmas-balance",
+        "method_name": "HAPPO-200k",
+        "info_class": "CTDE",
+        "parameter_sharing": false,
+        "declared_training_steps": 200000,
+        "privileged_obs": "global_state",
+        "privileged_reward": "centralized",
+        "critic_type": "centralized_asym_ac",
+        "communication": "none",
+        "regime": "on_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 128,
+          "num_envs": 4,
+          "rollout_len": 250,
+          "ppo_epochs": 5,
+          "num_minibatches": 2,
+          "clip_eps": 0.2,
+          "entropy_coef": 0.005,
+          "gamma": 0.99,
+          "gae_lambda": 0.95
+        },
+        "track": "track1",
+        "code_link": "examples/train_ppo.py",
+        "notes": "Sequential-update heterogeneous-agent PPO with centralized critic.",
+        "is_recurrent": false,
+        "env_spec_version": "vmas==1.5.2",
+        "bench_p95_ms": 0.01,
+        "iqm": 36.949,
+        "iqm_ci_low": 32.486,
+        "iqm_ci_high": 40.813,
+        "mean": 34.748,
+        "median": 38.304,
+        "std": 10.141,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/vmas-balance_2fcfd30a.mp4",
+        "checkpoint_url": "checkpoints/vmas-balance_2fcfd30a.zip",
+        "curve_auc": 25.634,
+        "training_curve": {
+          "verified": false,
+          "max_step": 200000,
+          "auc": 25.634,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": -3.743,
+              "return_std": 3.155
+            },
+            {
+              "step": 25000,
+              "return_mean": 3.259,
+              "return_std": 1.777
+            },
+            {
+              "step": 50000,
+              "return_mean": 22.296,
+              "return_std": 2.447
+            },
+            {
+              "step": 75000,
+              "return_mean": 29.084,
+              "return_std": 1.593
+            },
+            {
+              "step": 100000,
+              "return_mean": 32.107,
+              "return_std": 1.955
+            },
+            {
+              "step": 125000,
+              "return_mean": 29.909,
+              "return_std": 3.975
+            },
+            {
+              "step": 150000,
+              "return_mean": 36.325,
+              "return_std": 3.541
+            },
+            {
+              "step": 175000,
+              "return_mean": 35.763,
+              "return_std": 4.521
+            },
+            {
+              "step": 200000,
+              "return_mean": 36.408,
+              "return_std": 4.249
+            }
+          ]
+        },
+        "rank": 2
+      },
+      {
+        "run_id": "vmas-balance_0ef4cc96",
+        "created_at": "2026-12-06T15:48:13.816827+00:00",
+        "task_id": "vmas-balance",
+        "method_name": "MAPPO-200k",
+        "info_class": "CTDE",
+        "parameter_sharing": false,
+        "declared_training_steps": 200000,
+        "privileged_obs": "global_state",
+        "privileged_reward": "centralized",
+        "critic_type": "centralized_asym_ac",
+        "communication": "none",
+        "regime": "on_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 128,
+          "num_envs": 4,
+          "rollout_len": 250,
+          "ppo_epochs": 5,
+          "num_minibatches": 2,
+          "clip_eps": 0.2,
+          "entropy_coef": 0.005,
+          "gamma": 0.99,
+          "gae_lambda": 0.95
+        },
+        "track": "track1",
+        "code_link": "examples/train_ppo.py",
+        "notes": "Centralized critic PPO baseline.",
+        "is_recurrent": false,
+        "env_spec_version": "vmas==1.5.2",
+        "bench_p95_ms": 0.007,
+        "iqm": 34.328,
+        "iqm_ci_low": 24.927,
+        "iqm_ci_high": 41.476,
+        "mean": 33.149,
+        "median": 33.932,
+        "std": 9.289,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/vmas-balance_0ef4cc96.mp4",
+        "checkpoint_url": "checkpoints/vmas-balance_0ef4cc96.zip",
+        "curve_auc": 24.589,
+        "training_curve": {
+          "verified": false,
+          "max_step": 200000,
+          "auc": 24.589,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": -3.743,
+              "return_std": 3.155
+            },
+            {
+              "step": 25000,
+              "return_mean": 6.078,
+              "return_std": 5.141
+            },
+            {
+              "step": 50000,
+              "return_mean": 19.993,
+              "return_std": 8.637
+            },
+            {
+              "step": 75000,
+              "return_mean": 27.078,
+              "return_std": 5.014
+            },
+            {
+              "step": 100000,
+              "return_mean": 29.865,
+              "return_std": 5.894
+            },
+            {
+              "step": 125000,
+              "return_mean": 32.794,
+              "return_std": 7.415
+            },
+            {
+              "step": 150000,
+              "return_mean": 32.384,
+              "return_std": 8.789
+            },
+            {
+              "step": 175000,
+              "return_mean": 33.332,
+              "return_std": 6.705
+            },
+            {
+              "step": 200000,
+              "return_mean": 34.116,
+              "return_std": 6.058
+            }
+          ]
+        },
+        "rank": 3
+      },
+      {
+        "run_id": "vmas-balance_66ab0de5",
+        "created_at": "2026-12-06T15:56:14.528917+00:00",
+        "task_id": "vmas-balance",
+        "method_name": "IPPO-200k",
+        "info_class": "IL",
+        "parameter_sharing": false,
+        "declared_training_steps": 200000,
+        "privileged_obs": "none",
+        "privileged_reward": "centralized",
+        "critic_type": "independent",
+        "communication": "none",
+        "regime": "on_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 128,
+          "num_envs": 4,
+          "rollout_len": 250,
+          "ppo_epochs": 5,
+          "num_minibatches": 2,
+          "clip_eps": 0.2,
+          "entropy_coef": 0.005,
+          "gamma": 0.99,
+          "gae_lambda": 0.95
+        },
+        "track": "track1",
+        "code_link": "examples/train_ppo.py",
+        "notes": "Independent PPO baseline.",
+        "is_recurrent": false,
+        "env_spec_version": "vmas==1.5.2",
+        "bench_p95_ms": 0.007,
+        "iqm": 31.399,
+        "iqm_ci_low": 25.791,
+        "iqm_ci_high": 39.569,
+        "mean": 31.263,
+        "median": 31.397,
+        "std": 8.333,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/vmas-balance_66ab0de5.mp4",
+        "checkpoint_url": "checkpoints/vmas-balance_66ab0de5.zip",
+        "curve_auc": 22.784,
+        "training_curve": {
+          "verified": false,
+          "max_step": 200000,
+          "auc": 22.784,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": -3.743,
+              "return_std": 3.155
+            },
+            {
+              "step": 25000,
+              "return_mean": 10.447,
+              "return_std": 2.503
+            },
+            {
+              "step": 50000,
+              "return_mean": 18.366,
+              "return_std": 5.989
+            },
+            {
+              "step": 75000,
+              "return_mean": 22.669,
+              "return_std": 6.276
+            },
+            {
+              "step": 100000,
+              "return_mean": 28.022,
+              "return_std": 6.571
+            },
+            {
+              "step": 125000,
+              "return_mean": 27.866,
+              "return_std": 4.182
+            },
+            {
+              "step": 150000,
+              "return_mean": 30.456,
+              "return_std": 5.674
+            },
+            {
+              "step": 175000,
+              "return_mean": 30.585,
+              "return_std": 4.094
+            },
+            {
+              "step": 200000,
+              "return_mean": 31.466,
+              "return_std": 5.213
+            }
+          ]
+        },
+        "rank": 4
+      },
+      {
+        "run_id": "vmas-balance_9c78aa03",
+        "created_at": "2026-12-07T07:18:18.797303+00:00",
+        "task_id": "vmas-balance",
+        "method_name": "MASAC-60k",
+        "info_class": "CTDE",
+        "parameter_sharing": false,
+        "declared_training_steps": 60000,
+        "privileged_obs": "global_state",
+        "privileged_reward": "centralized",
+        "critic_type": "centralized_asym_ac",
+        "communication": "none",
+        "regime": "off_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 256,
+          "batch_size": 256,
+          "buffer_size": 200000,
+          "tau": 0.005,
+          "gamma": 0.99,
+          "train_freq": 2,
+          "learning_starts": 2000
+        },
+        "track": "track1",
+        "code_link": "examples/train_masac.py",
+        "notes": "Off-policy Multi-Agent Soft Actor-Critic baseline.",
+        "is_recurrent": false,
+        "env_spec_version": "vmas==1.5.2",
+        "bench_p95_ms": 0.009,
+        "iqm": 13.814,
+        "iqm_ci_low": 7.777,
+        "iqm_ci_high": 18.937,
+        "mean": 13.814,
+        "median": 12.906,
+        "std": 10.578,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/vmas-balance_9c78aa03.mp4",
+        "checkpoint_url": "checkpoints/vmas-balance_9c78aa03.zip",
+        "curve_auc": 0.894,
+        "training_curve": {
+          "verified": false,
+          "max_step": 60000,
+          "auc": 0.894,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": -11.345,
+              "return_std": 2.246
+            },
+            {
+              "step": 10000,
+              "return_mean": -7.76,
+              "return_std": 0.224
+            },
+            {
+              "step": 20000,
+              "return_mean": -2.162,
+              "return_std": 0.966
+            },
+            {
+              "step": 30000,
+              "return_mean": -1.751,
+              "return_std": 2.037
+            },
+            {
+              "step": 40000,
+              "return_mean": 7.095,
+              "return_std": 4.649
+            },
+            {
+              "step": 50000,
+              "return_mean": 11.929,
+              "return_std": 4.003
+            },
+            {
+              "step": 60000,
+              "return_mean": 7.37,
+              "return_std": 5.793
+            }
+          ]
+        },
+        "rank": 5
+      },
+      {
+        "run_id": "vmas-balance_c9ea7f93",
+        "created_at": "2026-12-07T15:08:03.361144+00:00",
+        "task_id": "vmas-balance",
+        "method_name": "FACMAC-60k",
+        "info_class": "CTDE",
+        "parameter_sharing": false,
+        "declared_training_steps": 60000,
+        "privileged_obs": "global_state",
+        "privileged_reward": "centralized",
+        "critic_type": "value_mixing",
+        "communication": "none",
+        "regime": "off_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 256,
+          "batch_size": 256,
+          "buffer_size": 200000,
+          "tau": 0.005,
+          "gamma": 0.99,
+          "train_freq": 2,
+          "policy_delay": 2,
+          "expl_noise": 0.1,
+          "learning_starts": 2000
+        },
+        "track": "track1",
+        "code_link": "examples/train_offpolicy.py",
+        "notes": "Factored multi-agent policy gradient with monotonic QMIX value mixing (FACMAC).",
+        "is_recurrent": false,
+        "env_spec_version": "vmas==1.5.2",
+        "bench_p95_ms": 0.005,
+        "iqm": -9.973,
+        "iqm_ci_low": -14.15,
+        "iqm_ci_high": -2.889,
+        "mean": -8.605,
+        "median": -11.386,
+        "std": 6.746,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/vmas-balance_c9ea7f93.mp4",
+        "checkpoint_url": "checkpoints/vmas-balance_c9ea7f93.zip",
+        "curve_auc": -5.093,
+        "training_curve": {
+          "verified": false,
+          "max_step": 60000,
+          "auc": -5.093,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": -6.786,
+              "return_std": 5.117
+            },
+            {
+              "step": 10000,
+              "return_mean": -8.58,
+              "return_std": 0.923
+            },
+            {
+              "step": 20000,
+              "return_mean": 1.489,
+              "return_std": 4.606
+            },
+            {
+              "step": 30000,
+              "return_mean": -3.484,
+              "return_std": 3.882
+            },
+            {
+              "step": 40000,
+              "return_mean": -8.018,
+              "return_std": 2.717
+            },
+            {
+              "step": 50000,
+              "return_mean": -5.928,
+              "return_std": 1.962
+            },
+            {
+              "step": 60000,
+              "return_mean": -5.293,
+              "return_std": 2.363
+            }
+          ]
+        },
+        "rank": 6
+      }
+    ],
+    "vmas-transport": [
+      {
+        "run_id": "vmas-transport_c59f6ef6",
+        "created_at": "2026-12-06T16:32:10.873623+00:00",
+        "task_id": "vmas-transport",
+        "method_name": "IPPO-200k",
+        "info_class": "IL",
+        "parameter_sharing": false,
+        "declared_training_steps": 200000,
+        "privileged_obs": "none",
+        "privileged_reward": "centralized",
+        "critic_type": "independent",
+        "communication": "none",
+        "regime": "on_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 128,
+          "num_envs": 4,
+          "rollout_len": 250,
+          "ppo_epochs": 5,
+          "num_minibatches": 2,
+          "clip_eps": 0.2,
+          "entropy_coef": 0.005,
+          "gamma": 0.99,
+          "gae_lambda": 0.95
+        },
+        "track": "track1",
+        "code_link": "examples/train_ppo.py",
+        "notes": "Independent PPO baseline.",
+        "is_recurrent": false,
+        "env_spec_version": "vmas==1.5.2",
+        "bench_p95_ms": 0.011,
+        "iqm": 0.0,
+        "iqm_ci_low": 0.0,
+        "iqm_ci_high": 0.0,
+        "mean": -0.011,
+        "median": 0.0,
+        "std": 0.096,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/vmas-transport_c59f6ef6.mp4",
+        "checkpoint_url": "checkpoints/vmas-transport_c59f6ef6.zip",
+        "curve_auc": -0.026,
+        "training_curve": {
+          "verified": false,
+          "max_step": 200000,
+          "auc": -0.026,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 25000,
+              "return_mean": 0.006,
+              "return_std": 0.009
+            },
+            {
+              "step": 50000,
+              "return_mean": -0.042,
+              "return_std": 0.057
+            },
+            {
+              "step": 75000,
+              "return_mean": -0.081,
+              "return_std": 0.092
+            },
+            {
+              "step": 100000,
+              "return_mean": -0.065,
+              "return_std": 0.044
+            },
+            {
+              "step": 125000,
+              "return_mean": -0.008,
+              "return_std": 0.019
+            },
+            {
+              "step": 150000,
+              "return_mean": -0.005,
+              "return_std": 0.018
+            },
+            {
+              "step": 175000,
+              "return_mean": -0.008,
+              "return_std": 0.011
+            },
+            {
+              "step": 200000,
+              "return_mean": -0.008,
+              "return_std": 0.011
+            }
+          ]
+        },
+        "rank": 1
+      },
+      {
+        "run_id": "vmas-transport_c8412714",
+        "created_at": "2026-12-06T16:23:16.644755+00:00",
+        "task_id": "vmas-transport",
+        "method_name": "MAPPO-200k",
+        "info_class": "CTDE",
+        "parameter_sharing": false,
+        "declared_training_steps": 200000,
+        "privileged_obs": "global_state",
+        "privileged_reward": "centralized",
+        "critic_type": "centralized_asym_ac",
+        "communication": "none",
+        "regime": "on_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 128,
+          "num_envs": 4,
+          "rollout_len": 250,
+          "ppo_epochs": 5,
+          "num_minibatches": 2,
+          "clip_eps": 0.2,
+          "entropy_coef": 0.005,
+          "gamma": 0.99,
+          "gae_lambda": 0.95
+        },
+        "track": "track1",
+        "code_link": "examples/train_ppo.py",
+        "notes": "Centralized critic PPO baseline.",
+        "is_recurrent": false,
+        "env_spec_version": "vmas==1.5.2",
+        "bench_p95_ms": 0.009,
+        "iqm": 0.0,
+        "iqm_ci_low": -0.0,
+        "iqm_ci_high": 0.0,
+        "mean": -0.022,
+        "median": 0.0,
+        "std": 0.107,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/vmas-transport_c8412714.mp4",
+        "checkpoint_url": "checkpoints/vmas-transport_c8412714.zip",
+        "curve_auc": -0.022,
+        "training_curve": {
+          "verified": false,
+          "max_step": 200000,
+          "auc": -0.022,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 25000,
+              "return_mean": -0.041,
+              "return_std": 0.039
+            },
+            {
+              "step": 50000,
+              "return_mean": -0.006,
+              "return_std": 0.006
+            },
+            {
+              "step": 75000,
+              "return_mean": -0.016,
+              "return_std": 0.017
+            },
+            {
+              "step": 100000,
+              "return_mean": -0.007,
+              "return_std": 0.01
+            },
+            {
+              "step": 125000,
+              "return_mean": -0.088,
+              "return_std": 0.124
+            },
+            {
+              "step": 150000,
+              "return_mean": -0.003,
+              "return_std": 0.004
+            },
+            {
+              "step": 175000,
+              "return_mean": -0.008,
+              "return_std": 0.012
+            },
+            {
+              "step": 200000,
+              "return_mean": -0.005,
+              "return_std": 0.006
+            }
+          ]
+        },
+        "rank": 2
+      }
+    ]
+  }
+}

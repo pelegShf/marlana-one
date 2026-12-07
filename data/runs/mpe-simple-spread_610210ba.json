@@ -1,0 +1,263 @@
+{
+  "run_id": "mpe-simple-spread_610210ba",
+  "created_at": "2026-12-07T14:39:55.538895+00:00",
+  "meta": {
+    "method_name": "FACMAC-60k",
+    "info_class": "CTDE",
+    "parameter_sharing": false,
+    "declared_training_steps": 60000,
+    "privileged_obs": "global_state",
+    "privileged_reward": "centralized",
+    "critic_type": "value_mixing",
+    "communication": "none",
+    "regime": "off_policy",
+    "code_link": "examples/train_offpolicy.py",
+    "training_logs_link": "",
+    "track": "track1",
+    "notes": "Factored multi-agent policy gradient with monotonic QMIX value mixing (FACMAC).",
+    "tuning_mode": "fixed_suite",
+    "hyperparams": {
+      "lr": 0.0003,
+      "hidden_dim": 256,
+      "batch_size": 256,
+      "buffer_size": 200000,
+      "tau": 0.005,
+      "gamma": 0.99,
+      "train_freq": 2,
+      "policy_delay": 2,
+      "expl_noise": 0.1,
+      "learning_starts": 2000
+    }
+  },
+  "evaluation": {
+    "task_id": "mpe-simple-spread",
+    "env_spec_version": "mpe2==1.2.0",
+    "seeds": [
+      20000,
+      20001,
+      20002,
+      20003,
+      20004,
+      20005,
+      20006,
+      20007,
+      20008,
+      20009,
+      20010,
+      20011,
+      20012,
+      20013,
+      20014,
+      20015
+    ],
+    "max_episode_steps": 50,
+    "wall_time_seconds": 0.821,
+    "summary": {
+      "iqm": -265.1721870913566,
+      "iqm_ci_low": -330.70147991162986,
+      "iqm_ci_high": -178.972164012962,
+      "mean": -260.7701246658418,
+      "mean_ci_low": -326.9474860534058,
+      "mean_ci_high": -181.37396933540842,
+      "median": -271.52767878211046,
+      "median_ci_low": -340.8299096461297,
+      "median_ci_high": -192.1207445409472,
+      "std": 86.87052956555927,
+      "min_return": -463.26834874490345,
+      "max_return": -84.61373620279312,
+      "num_copies": 3,
+      "episodes_per_copy": 16,
+      "total_episodes": 48
+    },
+    "copies": [
+      {
+        "copy_name": "copy_0",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "ea19b8388e07dda50002e2b6f8fb8e71049456c1f2706ee51302ca1dc33ce10e",
+          "agent_1": "3c6d7c65fa55a16964da0955a18453ddd888c877600378f7d4a53f554fe4698e",
+          "agent_2": "0bebf77866e18930d6b1352d5f5fc9a78cd9b12c0acba974ae5f96f5f08d40d9"
+        },
+        "bench_p95_ms": 0.0074,
+        "max_observed_step_ms": 0.23,
+        "episode_returns": [
+          -300.9319215805295,
+          -348.8411581826037,
+          -346.65459852704925,
+          -338.5620394059204,
+          -314.1167863745071,
+          -343.09777988633897,
+          -277.9770568873083,
+          -313.0354352624705,
+          -344.75642818129876,
+          -364.5520120958912,
+          -367.17409057588645,
+          -311.8877179585121,
+          -249.83416514620933,
+          -351.5302509915737,
+          -309.26859749196836,
+          -361.11302057420886
+        ],
+        "episode_lengths": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "copy_name": "copy_1",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "74e80ed5b32fd3adae9a6c97e98b70677e1067e38932b11b78b32c4a1432c7e7",
+          "agent_1": "ffd50126dabb8b5957768ec3aff2ffbdfc266822c5ba53b0c35045e3404dd2e9",
+          "agent_2": "093019d7c6f00bc828faa48a86c801f1d005683a967d14461523f0e79ca8957b"
+        },
+        "bench_p95_ms": 0.0069,
+        "max_observed_step_ms": 0.152,
+        "episode_returns": [
+          -264.0513284289706,
+          -257.0719604592169,
+          -266.9070442912436,
+          -294.36410111456513,
+          -418.3990919543803,
+          -281.1686429186801,
+          -274.6308453808657,
+          -463.26834874490345,
+          -366.11605937634783,
+          -217.79078786442025,
+          -221.1875847461312,
+          -269.2744486936219,
+          -182.24433098986242,
+          -282.7591517197444,
+          -208.45271522040923,
+          -130.90118956550245
+        ],
+        "episode_lengths": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "copy_name": "copy_2",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "96a26f14ac309fd9f299fe3532140410d699461757164386bd8a07a36f27d4ba",
+          "agent_1": "ea68b455d1f140b0ab545fb94e005b50350123c9e17378991be57cb8a3165ec3",
+          "agent_2": "23346a603c1df7ca96b9edf3cacb29aa745d22197c6cf2c04ad7e737aaac2f63"
+        },
+        "bench_p95_ms": 0.011,
+        "max_observed_step_ms": 0.2011,
+        "episode_returns": [
+          -133.10781806801927,
+          -147.94928093660585,
+          -315.7048709560734,
+          -148.85592104431515,
+          -172.97261689693738,
+          -197.6336537869409,
+          -215.6100918518764,
+          -198.6294312665955,
+          -243.85308350072384,
+          -102.4564671790632,
+          -273.78090887059903,
+          -192.1207445409472,
+          -143.85144970410218,
+          -201.84381220731538,
+          -102.06140635635748,
+          -84.61373620279312
+        ],
+        "episode_lengths": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      }
+    ]
+  },
+  "training_curve": {
+    "verified": false,
+    "max_step": 60000,
+    "auc": -109.136,
+    "points": [
+      {
+        "step": 0,
+        "return_mean": -37.134,
+        "return_std": 0.997
+      },
+      {
+        "step": 10000,
+        "return_mean": -55.347,
+        "return_std": 1.932
+      },
+      {
+        "step": 20000,
+        "return_mean": -48.616,
+        "return_std": 3.758
+      },
+      {
+        "step": 30000,
+        "return_mean": -72.167,
+        "return_std": 10.695
+      },
+      {
+        "step": 40000,
+        "return_mean": -106.827,
+        "return_std": 9.8
+      },
+      {
+        "step": 50000,
+        "return_mean": -242.52,
+        "return_std": 41.18
+      },
+      {
+        "step": 60000,
+        "return_mean": -221.547,
+        "return_std": 58.695
+      }
+    ]
+  },
+  "video_relpath": "videos/mpe-simple-spread_610210ba.mp4",
+  "checkpoint_relpath": "checkpoints/mpe-simple-spread_610210ba.zip"
+}

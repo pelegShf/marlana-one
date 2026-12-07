@@ -1,0 +1,292 @@
+{
+  "run_id": "halfcheetah-6x1_81a04a9f",
+  "created_at": "2026-12-07T14:44:23.904727+00:00",
+  "meta": {
+    "method_name": "HAPPO-500k",
+    "info_class": "CTDE",
+    "parameter_sharing": false,
+    "declared_training_steps": 500000,
+    "privileged_obs": "global_state",
+    "privileged_reward": "centralized",
+    "critic_type": "centralized_asym_ac",
+    "communication": "none",
+    "regime": "on_policy",
+    "code_link": "examples/train_ppo.py",
+    "training_logs_link": "",
+    "track": "track1",
+    "notes": "Sequential-update heterogeneous-agent PPO with centralized critic.",
+    "tuning_mode": "fixed_suite",
+    "hyperparams": {
+      "lr": 0.0003,
+      "hidden_dim": 128,
+      "num_envs": 8,
+      "rollout_len": 500,
+      "ppo_epochs": 5,
+      "num_minibatches": 2,
+      "clip_eps": 0.2,
+      "entropy_coef": 0.005,
+      "gamma": 0.99,
+      "gae_lambda": 0.95
+    }
+  },
+  "evaluation": {
+    "task_id": "halfcheetah-6x1",
+    "env_spec_version": "gymnasium-robotics==1.4.2|mujoco==4.1.0|gymnasium==1.4.0",
+    "seeds": [
+      20000,
+      20001,
+      20002,
+      20003,
+      20004,
+      20005,
+      20006,
+      20007,
+      20008,
+      20009,
+      20010,
+      20011,
+      20012,
+      20013,
+      20014,
+      20015
+    ],
+    "max_episode_steps": 1000,
+    "wall_time_seconds": 9.54,
+    "summary": {
+      "iqm": 1408.7925279118062,
+      "iqm_ci_low": 1073.9107391934383,
+      "iqm_ci_high": 1652.4468400622293,
+      "mean": 1352.9737225119127,
+      "mean_ci_low": 1075.7823642632245,
+      "mean_ci_high": 1654.4760690509024,
+      "median": 1490.0729555407001,
+      "median_ci_low": 1068.1654833836487,
+      "median_ci_high": 1651.7713628179968,
+      "std": 342.10993452737875,
+      "min_return": -33.21412260378761,
+      "max_return": 1729.105660682534,
+      "num_copies": 3,
+      "episodes_per_copy": 16,
+      "total_episodes": 48
+    },
+    "copies": [
+      {
+        "copy_name": "copy_0",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "4597820ad8de53136482cda069a60b7325d545c448fce181b54879d36a091185",
+          "agent_1": "e21a40eb7fb1955c9efaa6694a21a105a89b1eaccd384c524067efa6147ae4fc",
+          "agent_2": "1856fe70a9c7749aafb84291a518000f5ff0fc357b7fadb43e21ed5b0ff52d9a",
+          "agent_3": "c500b8fe6499783b4b3ab4b50e189a0de4dcea68ea900e917bc4f39dff7c85b4",
+          "agent_4": "d06dfc7213e55ff62eb999d44201a00171f52331f512cc1fcad426fc56f83dad",
+          "agent_5": "58db44d847b6e7d6aa915202a5e9f94ff97082571ff4cd9b7c8b28235ca184b8"
+        },
+        "bench_p95_ms": 0.0126,
+        "max_observed_step_ms": 0.2963,
+        "episode_returns": [
+          1400.3665650233893,
+          1248.5486189647927,
+          -33.21412260378761,
+          1608.1106361231182,
+          1568.4102817981502,
+          1489.9821454795715,
+          1473.4931758033474,
+          1523.664261010256,
+          1527.1691081248086,
+          1594.21476744734,
+          1490.1637656018288,
+          1226.348531173561,
+          1473.0945502833647,
+          1552.2438564816748,
+          1526.1091735239775,
+          641.520980218229
+        ],
+        "episode_lengths": [
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000
+        ]
+      },
+      {
+        "copy_name": "copy_1",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "aaf0223a39e7e4c3c838076fc0dea117ce0bb75cd06b58ff0ecd22933ca46f53",
+          "agent_1": "2f6dd0d5c06ff359a8851fcccfc747ef1ed76297cba7087430cf351d996979d8",
+          "agent_2": "94430bf972d7280057c4fc6234ab3880d6bb0824876886add410a776319c7a28",
+          "agent_3": "e74b3105674cbdda2da4714370c0e46a53ab6e72c2fd559b6440ac6993313a31",
+          "agent_4": "8b151e60e0d9854b530c2b0a504269930bc9a26df38d839028b176a1b69b196c",
+          "agent_5": "b93876a2288ca49a081b7a18fed2a6332d97455db3b52486130d5ac9a8396277"
+        },
+        "bench_p95_ms": 0.0145,
+        "max_observed_step_ms": 0.2431,
+        "episode_returns": [
+          1091.0527996828869,
+          1118.840911222131,
+          1056.8564398178764,
+          961.9212023785799,
+          1054.570351872839,
+          1077.7827404736292,
+          1036.245964060828,
+          1127.3163283110682,
+          1026.1990647257408,
+          1064.0680528312828,
+          1115.9942230039446,
+          1085.677927448172,
+          1072.262913936015,
+          1052.3973305871564,
+          1057.4690685678315,
+          1132.9849081331977
+        ],
+        "episode_lengths": [
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000
+        ]
+      },
+      {
+        "copy_name": "copy_2",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "4052d4768a44459c7add7702a4b437f1f60841852a472baf07dc8c8807a9dc30",
+          "agent_1": "39feeb6a603b82efc1733addeec484132808e01c46322fa72f4603e9e872347b",
+          "agent_2": "083f5903e1002a7260cd2ed05b13d0930546fa065c55e68336506e9533736ccd",
+          "agent_3": "ba92e2c0e121f2887ef01da8874ad46e1229b5e83a90435e143ab1dfa72f7c9a",
+          "agent_4": "3258ea8d276fcc052a7d62d89e4ea0b0f3ca417b612a8be20aa76d6b4b732083",
+          "agent_5": "07d309f268e345feaf647495a0945fff1ef442a21a22f829f9a85dfef700bf8b"
+        },
+        "bench_p95_ms": 0.0149,
+        "max_observed_step_ms": 1.6585,
+        "episode_returns": [
+          1634.2775879255373,
+          1665.7296253091229,
+          1669.5510901834289,
+          1716.8213929948113,
+          1643.2564538625684,
+          1651.0177958516754,
+          1662.4722831224078,
+          1594.5590816908327,
+          1688.2230024240287,
+          1604.9644790239647,
+          1648.170276523399,
+          1661.078131160861,
+          1652.5249297843184,
+          1603.4329866024345,
+          1675.6873819230864,
+          1729.105660682534
+        ],
+        "episode_lengths": [
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000
+        ]
+      }
+    ]
+  },
+  "training_curve": {
+    "verified": false,
+    "max_step": 500000,
+    "auc": 818.13,
+    "points": [
+      {
+        "step": 0,
+        "return_mean": 0.006,
+        "return_std": 0.083
+      },
+      {
+        "step": 52000,
+        "return_mean": -57.387,
+        "return_std": 30.89
+      },
+      {
+        "step": 104000,
+        "return_mean": 412.251,
+        "return_std": 616.188
+      },
+      {
+        "step": 156000,
+        "return_mean": 702.447,
+        "return_std": 553.315
+      },
+      {
+        "step": 208000,
+        "return_mean": 872.366,
+        "return_std": 582.927
+      },
+      {
+        "step": 260000,
+        "return_mean": 899.134,
+        "return_std": 782.343
+      },
+      {
+        "step": 312000,
+        "return_mean": 1166.13,
+        "return_std": 469.992
+      },
+      {
+        "step": 364000,
+        "return_mean": 1155.438,
+        "return_std": 519.095
+      },
+      {
+        "step": 416000,
+        "return_mean": 1311.964,
+        "return_std": 347.66
+      },
+      {
+        "step": 468000,
+        "return_mean": 1229.135,
+        "return_std": 327.495
+      },
+      {
+        "step": 500000,
+        "return_mean": 1337.445,
+        "return_std": 256.266
+      }
+    ]
+  },
+  "video_relpath": "videos/halfcheetah-6x1_81a04a9f.mp4",
+  "checkpoint_relpath": "checkpoints/halfcheetah-6x1_81a04a9f.zip"
+}

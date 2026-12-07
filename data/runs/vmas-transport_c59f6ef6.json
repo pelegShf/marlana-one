@@ -1,0 +1,276 @@
+{
+  "run_id": "vmas-transport_c59f6ef6",
+  "created_at": "2026-12-06T16:32:10.873623+00:00",
+  "meta": {
+    "method_name": "IPPO-200k",
+    "info_class": "IL",
+    "parameter_sharing": false,
+    "declared_training_steps": 200000,
+    "privileged_obs": "none",
+    "privileged_reward": "centralized",
+    "critic_type": "independent",
+    "communication": "none",
+    "regime": "on_policy",
+    "code_link": "examples/train_ppo.py",
+    "training_logs_link": "",
+    "track": "track1",
+    "notes": "Independent PPO baseline.",
+    "tuning_mode": "fixed_suite",
+    "hyperparams": {
+      "lr": 0.0003,
+      "hidden_dim": 128,
+      "num_envs": 4,
+      "rollout_len": 250,
+      "ppo_epochs": 5,
+      "num_minibatches": 2,
+      "clip_eps": 0.2,
+      "entropy_coef": 0.005,
+      "gamma": 0.99,
+      "gae_lambda": 0.95
+    }
+  },
+  "evaluation": {
+    "task_id": "vmas-transport",
+    "env_spec_version": "vmas==1.5.2",
+    "seeds": [
+      20000,
+      20001,
+      20002,
+      20003,
+      20004,
+      20005,
+      20006,
+      20007,
+      20008,
+      20009,
+      20010,
+      20011,
+      20012,
+      20013,
+      20014,
+      20015
+    ],
+    "max_episode_steps": 100,
+    "wall_time_seconds": 3.353,
+    "summary": {
+      "iqm": 0.0,
+      "iqm_ci_low": 0.0,
+      "iqm_ci_high": 0.0,
+      "mean": -0.010504007339477539,
+      "mean_ci_low": -0.05606449643770852,
+      "mean_ci_high": 0.014789013067881256,
+      "median": 0.0,
+      "median_ci_low": 0.0,
+      "median_ci_high": 0.0,
+      "std": 0.09616978181498359,
+      "min_return": -0.648956298828125,
+      "max_return": 0.14570236206054688,
+      "num_copies": 3,
+      "episodes_per_copy": 16,
+      "total_episodes": 48
+    },
+    "copies": [
+      {
+        "copy_name": "copy_0",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "5d8165cd93ce5724e9ad488dd449153413849c0dd4445cf8818ef93f917dc0ba",
+          "agent_1": "bba83a2753c257c26786d42427cfd0015dc08818e4aaab80a183706dce32552e",
+          "agent_2": "5fbbdb0d6e2b1dae8356db296673e2c298dda431ad5c77b91135a4abcd769a72",
+          "agent_3": "056e988928f4617992eed529b80c375c44e356278f9fec96ec977395b8cb2b94"
+        },
+        "bench_p95_ms": 0.011,
+        "max_observed_step_ms": 0.1603,
+        "episode_returns": [
+          0.0,
+          0.0,
+          0.0,
+          0.14570236206054688,
+          0.0,
+          0.0,
+          0.0,
+          -0.018726348876953125,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0652313232421875,
+          0.0,
+          0.0
+        ],
+        "episode_lengths": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      {
+        "copy_name": "copy_1",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "9fb9717f858fce714684ecf047f980db52d697c8d8c7d46dc8c3380c7f180a67",
+          "agent_1": "35cd7d298de1e36b2a015b3877b79b660dc26d3313fad83b9033d7979eea4759",
+          "agent_2": "dc66025e5aea33142e184fb558281cb69b8c613b26163b33851827c25f9f59c8",
+          "agent_3": "e66a4e0ecbf2b7f18d90f7e10ed5b21902ed255b1b49c120838e074ac360143f"
+        },
+        "bench_p95_ms": 0.008,
+        "max_observed_step_ms": 0.1671,
+        "episode_returns": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.047443389892578125,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.648956298828125,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "episode_lengths": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      {
+        "copy_name": "copy_2",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "d838562367f4b6e90009991670a9a7fe3941fe85636a0355ad40525b4e449243",
+          "agent_1": "5cff99fb534249e47af215f51c5c30a2eaf4517f40bf0da6ef4e591a2439b1af",
+          "agent_2": "ba3a5a15b9802ed86f83444ac22a038ec7ac57300f63ddee380fb5070b669155",
+          "agent_3": "4af026113117b888b5b6a3ec8b423dcb3a236458c2d8ae2b8ac94219d9e1b7b3"
+        },
+        "bench_p95_ms": 0.009,
+        "max_observed_step_ms": 0.1537,
+        "episode_returns": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "episode_lengths": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      }
+    ]
+  },
+  "training_curve": {
+    "verified": false,
+    "max_step": 200000,
+    "auc": -0.026,
+    "points": [
+      {
+        "step": 0,
+        "return_mean": 0.0,
+        "return_std": 0.0
+      },
+      {
+        "step": 25000,
+        "return_mean": 0.006,
+        "return_std": 0.009
+      },
+      {
+        "step": 50000,
+        "return_mean": -0.042,
+        "return_std": 0.057
+      },
+      {
+        "step": 75000,
+        "return_mean": -0.081,
+        "return_std": 0.092
+      },
+      {
+        "step": 100000,
+        "return_mean": -0.065,
+        "return_std": 0.044
+      },
+      {
+        "step": 125000,
+        "return_mean": -0.008,
+        "return_std": 0.019
+      },
+      {
+        "step": 150000,
+        "return_mean": -0.005,
+        "return_std": 0.018
+      },
+      {
+        "step": 175000,
+        "return_mean": -0.008,
+        "return_std": 0.011
+      },
+      {
+        "step": 200000,
+        "return_mean": -0.008,
+        "return_std": 0.011
+      }
+    ]
+  },
+  "video_relpath": "videos/vmas-transport_c59f6ef6.mp4",
+  "checkpoint_relpath": "checkpoints/vmas-transport_c59f6ef6.zip"
+}

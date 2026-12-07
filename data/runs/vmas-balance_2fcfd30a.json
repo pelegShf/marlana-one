@@ -1,0 +1,273 @@
+{
+  "run_id": "vmas-balance_2fcfd30a",
+  "created_at": "2026-12-07T14:57:20.734444+00:00",
+  "meta": {
+    "method_name": "HAPPO-200k",
+    "info_class": "CTDE",
+    "parameter_sharing": false,
+    "declared_training_steps": 200000,
+    "privileged_obs": "global_state",
+    "privileged_reward": "centralized",
+    "critic_type": "centralized_asym_ac",
+    "communication": "none",
+    "regime": "on_policy",
+    "code_link": "examples/train_ppo.py",
+    "training_logs_link": "",
+    "track": "track1",
+    "notes": "Sequential-update heterogeneous-agent PPO with centralized critic.",
+    "tuning_mode": "fixed_suite",
+    "hyperparams": {
+      "lr": 0.0003,
+      "hidden_dim": 128,
+      "num_envs": 4,
+      "rollout_len": 250,
+      "ppo_epochs": 5,
+      "num_minibatches": 2,
+      "clip_eps": 0.2,
+      "entropy_coef": 0.005,
+      "gamma": 0.99,
+      "gae_lambda": 0.95
+    }
+  },
+  "evaluation": {
+    "task_id": "vmas-balance",
+    "env_spec_version": "vmas==1.5.2",
+    "seeds": [
+      20000,
+      20001,
+      20002,
+      20003,
+      20004,
+      20005,
+      20006,
+      20007,
+      20008,
+      20009,
+      20010,
+      20011,
+      20012,
+      20013,
+      20014,
+      20015
+    ],
+    "max_episode_steps": 100,
+    "wall_time_seconds": 6.765,
+    "summary": {
+      "iqm": 36.9487050374349,
+      "iqm_ci_low": 32.48588803211848,
+      "iqm_ci_high": 40.81320094664891,
+      "mean": 34.74841070175171,
+      "mean_ci_low": 30.850011320908862,
+      "mean_ci_high": 38.418021686871846,
+      "median": 38.304039001464844,
+      "median_ci_low": 33.62083435058594,
+      "median_ci_high": 41.54466247558594,
+      "std": 10.141054961400377,
+      "min_return": 4.645423889160156,
+      "max_return": 50.43669891357422,
+      "num_copies": 3,
+      "episodes_per_copy": 16,
+      "total_episodes": 48
+    },
+    "copies": [
+      {
+        "copy_name": "copy_0",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "9ddfc1c984642434c86020932e806425edddc2fa92bf63707854be368c26b0d1",
+          "agent_1": "82271d9f4c19e157cab48770242009ef3c9a6a618a39ac4df193ea634fc8d38e",
+          "agent_2": "cbed8913d526470a6b9b0a63ede0f7cc85a2d24763ea43d45ab01221a1e9716c"
+        },
+        "bench_p95_ms": 0.0076,
+        "max_observed_step_ms": 0.1076,
+        "episode_returns": [
+          42.24921798706055,
+          37.741905212402344,
+          40.00857925415039,
+          26.146087646484375,
+          41.61338806152344,
+          38.41661071777344,
+          41.158111572265625,
+          18.785598754882812,
+          40.811737060546875,
+          28.020423889160156,
+          42.773345947265625,
+          33.83038330078125,
+          26.418502807617188,
+          42.890472412109375,
+          34.3929443359375,
+          42.07915496826172
+        ],
+        "episode_lengths": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      {
+        "copy_name": "copy_1",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "1ae9843d4f0f3ed39ca4d075634b926f9da730e3ed13f0d275b42f440d288b01",
+          "agent_1": "319d27e5130e2364f5a8ab5138d19e1797d85415f3f1a275600b5cfa4db65471",
+          "agent_2": "a349db7b3665670fd76675331bd4caf8f25eabdf13beda3b1afca82f40dd8a5a"
+        },
+        "bench_p95_ms": 0.0102,
+        "max_observed_step_ms": 0.0702,
+        "episode_returns": [
+          39.6187858581543,
+          37.088966369628906,
+          43.56352615356445,
+          4.645423889160156,
+          38.19146728515625,
+          30.817596435546875,
+          44.46063995361328,
+          15.7301025390625,
+          39.108177185058594,
+          20.647254943847656,
+          38.94029998779297,
+          33.26985168457031,
+          21.343612670898438,
+          37.77459716796875,
+          25.866104125976562,
+          33.97181701660156
+        ],
+        "episode_lengths": [
+          100,
+          100,
+          100,
+          99,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      {
+        "copy_name": "copy_2",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "0994a322e5d5d3341549f5bd8c1e3a36c83e9aa2c2a086571507a635074e2f27",
+          "agent_1": "968b35cad788bdac30beb225cd847254bd05c4a0b26ea585d24716da9bf59f87",
+          "agent_2": "dec2c6ef3536f6c18b7849d8cb7741b3b38dd847171a4bee597d4efd8d499071"
+        },
+        "bench_p95_ms": 0.009,
+        "max_observed_step_ms": 0.1724,
+        "episode_returns": [
+          43.54299545288086,
+          48.74883270263672,
+          45.740543365478516,
+          23.26427459716797,
+          47.89436340332031,
+          33.734283447265625,
+          50.43669891357422,
+          14.279296875,
+          46.840057373046875,
+          23.001205444335938,
+          42.286109924316406,
+          38.42427062988281,
+          21.137130737304688,
+          41.54466247558594,
+          24.88189697265625,
+          39.79240417480469
+        ],
+        "episode_lengths": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      }
+    ]
+  },
+  "training_curve": {
+    "verified": false,
+    "max_step": 200000,
+    "auc": 25.634,
+    "points": [
+      {
+        "step": 0,
+        "return_mean": -3.743,
+        "return_std": 3.155
+      },
+      {
+        "step": 25000,
+        "return_mean": 3.259,
+        "return_std": 1.777
+      },
+      {
+        "step": 50000,
+        "return_mean": 22.296,
+        "return_std": 2.447
+      },
+      {
+        "step": 75000,
+        "return_mean": 29.084,
+        "return_std": 1.593
+      },
+      {
+        "step": 100000,
+        "return_mean": 32.107,
+        "return_std": 1.955
+      },
+      {
+        "step": 125000,
+        "return_mean": 29.909,
+        "return_std": 3.975
+      },
+      {
+        "step": 150000,
+        "return_mean": 36.325,
+        "return_std": 3.541
+      },
+      {
+        "step": 175000,
+        "return_mean": 35.763,
+        "return_std": 4.521
+      },
+      {
+        "step": 200000,
+        "return_mean": 36.408,
+        "return_std": 4.249
+      }
+    ]
+  },
+  "video_relpath": "videos/vmas-balance_2fcfd30a.mp4",
+  "checkpoint_relpath": "checkpoints/vmas-balance_2fcfd30a.zip"
+}

@@ -1,0 +1,273 @@
+{
+  "run_id": "mpe-simple-spread_fbb0a3b1",
+  "created_at": "2026-12-06T15:48:02.232661+00:00",
+  "meta": {
+    "method_name": "IPPO-200k",
+    "info_class": "IL",
+    "parameter_sharing": false,
+    "declared_training_steps": 200000,
+    "privileged_obs": "none",
+    "privileged_reward": "centralized",
+    "critic_type": "independent",
+    "communication": "none",
+    "regime": "on_policy",
+    "code_link": "examples/train_ppo.py",
+    "training_logs_link": "",
+    "track": "track1",
+    "notes": "Independent PPO baseline.",
+    "tuning_mode": "fixed_suite",
+    "hyperparams": {
+      "lr": 0.0003,
+      "hidden_dim": 128,
+      "num_envs": 4,
+      "rollout_len": 250,
+      "ppo_epochs": 5,
+      "num_minibatches": 2,
+      "clip_eps": 0.2,
+      "entropy_coef": 0.005,
+      "gamma": 0.99,
+      "gae_lambda": 0.95
+    }
+  },
+  "evaluation": {
+    "task_id": "mpe-simple-spread",
+    "env_spec_version": "mpe2==1.2.0",
+    "seeds": [
+      20000,
+      20001,
+      20002,
+      20003,
+      20004,
+      20005,
+      20006,
+      20007,
+      20008,
+      20009,
+      20010,
+      20011,
+      20012,
+      20013,
+      20014,
+      20015
+    ],
+    "max_episode_steps": 50,
+    "wall_time_seconds": 0.697,
+    "summary": {
+      "iqm": -39.37525886034651,
+      "iqm_ci_low": -42.92185659554189,
+      "iqm_ci_high": -36.059018152995286,
+      "mean": -40.26704504487557,
+      "mean_ci_low": -45.04009249741805,
+      "mean_ci_high": -36.508759596990764,
+      "median": -40.14802537452579,
+      "median_ci_low": -43.26744359865734,
+      "median_ci_high": -35.68690316045703,
+      "std": 9.47597336658183,
+      "min_return": -73.55546949337229,
+      "max_return": -23.89484606476149,
+      "num_copies": 3,
+      "episodes_per_copy": 16,
+      "total_episodes": 48
+    },
+    "copies": [
+      {
+        "copy_name": "copy_0",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "0e4fa3f7974ac7619fd79b2b5f3737c46a9a42924c75c4c3f793012e7819b460",
+          "agent_1": "23840542f0ef783a6c43ed89b2f9befb5f5dca32c72482dd0938750a493befbb",
+          "agent_2": "07f9a88b78b52f1ddd06122ab10195f2f041df76483105a852a0e1f9d371a709"
+        },
+        "bench_p95_ms": 0.0075,
+        "max_observed_step_ms": 0.1555,
+        "episode_returns": [
+          -37.89522369192141,
+          -69.54786721942293,
+          -40.91613542110062,
+          -40.627283550795944,
+          -34.85016076940258,
+          -48.84505895156532,
+          -50.76236042277898,
+          -47.01881788726926,
+          -32.57875553767707,
+          -49.87612548083644,
+          -38.154608363825936,
+          -37.30857299116531,
+          -73.55546949337229,
+          -30.146439491090526,
+          -31.046359618706923,
+          -43.26744359865734
+        ],
+        "episode_lengths": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "copy_name": "copy_1",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "4cebe3363005d0dc54f78f22eb265c71bc2f003faa0efce52c556b4fdf0ace3c",
+          "agent_1": "61a1b54d75f995b912b8b840ed1470884a521edf2d6b8f1c6fdd62723d88b210",
+          "agent_2": "e19dac5bbeade20f98360bb9af787ef5cf6861ef900a596d5812d57842674319"
+        },
+        "bench_p95_ms": 0.0063,
+        "max_observed_step_ms": 0.0991,
+        "episode_returns": [
+          -44.61791690128586,
+          -46.56362760374141,
+          -30.91282919013604,
+          -42.99405302620175,
+          -32.60535660589943,
+          -43.304206612305144,
+          -40.171092937197436,
+          -44.6749924620318,
+          -32.68885636790617,
+          -42.014301320740614,
+          -44.92182785860049,
+          -40.124957811854145,
+          -27.876686030027965,
+          -33.63475180980239,
+          -53.42806274367414,
+          -28.47262123987298
+        ],
+        "episode_lengths": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "copy_name": "copy_2",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "7344abc9a04c35f8000b6747ed4250a7647861e8904888b4a0f9285d59b2f0b4",
+          "agent_1": "fb91169ee0f2e5e81b2f2bcb30a84ab8b11f1ca0be88e16dff033ca30d5ec3b0",
+          "agent_2": "2c839399c646ed52a6a4dc7d08325e05496dd9ecf9df98c53d58a58c35f3b614"
+        },
+        "bench_p95_ms": 0.0064,
+        "max_observed_step_ms": 0.0794,
+        "episode_returns": [
+          -44.867859433271626,
+          -47.12195741546163,
+          -42.23544017341561,
+          -36.49875076936465,
+          -28.471137288567828,
+          -41.110525807581446,
+          -35.8835660179382,
+          -44.90190965989879,
+          -32.59543181717571,
+          -49.12644650358478,
+          -35.68690316045703,
+          -37.62335115654076,
+          -23.89484606476149,
+          -32.073635023948945,
+          -33.85525849355246,
+          -31.46832035764006
+        ],
+        "episode_lengths": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      }
+    ]
+  },
+  "training_curve": {
+    "verified": false,
+    "max_step": 200000,
+    "auc": -41.911,
+    "points": [
+      {
+        "step": 0,
+        "return_mean": -29.927,
+        "return_std": 0.729
+      },
+      {
+        "step": 25000,
+        "return_mean": -44.726,
+        "return_std": 2.354
+      },
+      {
+        "step": 50000,
+        "return_mean": -43.868,
+        "return_std": 2.264
+      },
+      {
+        "step": 75000,
+        "return_mean": -45.203,
+        "return_std": 1.592
+      },
+      {
+        "step": 100000,
+        "return_mean": -43.074,
+        "return_std": 1.98
+      },
+      {
+        "step": 125000,
+        "return_mean": -41.666,
+        "return_std": 2.242
+      },
+      {
+        "step": 150000,
+        "return_mean": -41.061,
+        "return_std": 1.0
+      },
+      {
+        "step": 175000,
+        "return_mean": -40.746,
+        "return_std": 4.025
+      },
+      {
+        "step": 200000,
+        "return_mean": -39.958,
+        "return_std": 2.692
+      }
+    ]
+  },
+  "video_relpath": "videos/mpe-simple-spread_fbb0a3b1.mp4",
+  "checkpoint_relpath": "checkpoints/mpe-simple-spread_fbb0a3b1.zip"
+}

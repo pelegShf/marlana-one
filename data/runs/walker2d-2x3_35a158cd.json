@@ -1,0 +1,280 @@
+{
+  "run_id": "walker2d-2x3_35a158cd",
+  "created_at": "2026-12-07T14:25:56.353965+00:00",
+  "meta": {
+    "method_name": "HAPPO-500k",
+    "info_class": "CTDE",
+    "parameter_sharing": false,
+    "declared_training_steps": 500000,
+    "privileged_obs": "global_state",
+    "privileged_reward": "centralized",
+    "critic_type": "centralized_asym_ac",
+    "communication": "none",
+    "regime": "on_policy",
+    "code_link": "examples/train_ppo.py",
+    "training_logs_link": "",
+    "track": "track1",
+    "notes": "Sequential-update heterogeneous-agent PPO with centralized critic.",
+    "tuning_mode": "fixed_suite",
+    "hyperparams": {
+      "lr": 0.0003,
+      "hidden_dim": 128,
+      "num_envs": 8,
+      "rollout_len": 500,
+      "ppo_epochs": 5,
+      "num_minibatches": 2,
+      "clip_eps": 0.2,
+      "entropy_coef": 0.005,
+      "gamma": 0.99,
+      "gae_lambda": 0.95
+    }
+  },
+  "evaluation": {
+    "task_id": "walker2d-2x3",
+    "env_spec_version": "gymnasium-robotics==1.4.2|mujoco==4.1.0|gymnasium==1.4.0",
+    "seeds": [
+      20000,
+      20001,
+      20002,
+      20003,
+      20004,
+      20005,
+      20006,
+      20007,
+      20008,
+      20009,
+      20010,
+      20011,
+      20012,
+      20013,
+      20014,
+      20015
+    ],
+    "max_episode_steps": 1000,
+    "wall_time_seconds": 2.92,
+    "summary": {
+      "iqm": 935.0704521436692,
+      "iqm_ci_low": 440.30425455019963,
+      "iqm_ci_high": 1461.815107007535,
+      "mean": 1092.3534557975588,
+      "mean_ci_low": 439.2675374955562,
+      "mean_ci_high": 1576.678765504009,
+      "median": 917.8203172012722,
+      "median_ci_low": 441.51991296051824,
+      "median_ci_high": 1418.7531512084715,
+      "std": 700.5041300956898,
+      "min_return": 360.9483794270223,
+      "max_return": 3144.123529320951,
+      "num_copies": 3,
+      "episodes_per_copy": 16,
+      "total_episodes": 48
+    },
+    "copies": [
+      {
+        "copy_name": "copy_0",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "4c09278bf68e9ae39bde90a3e7a6810a4f3a0ae35731bcf27474cfceccd1b7bd",
+          "agent_1": "c5ac3754e504f1b5314e889df191758d794432cfe2fb8c7f6272f5f4275b6649"
+        },
+        "bench_p95_ms": 0.0081,
+        "max_observed_step_ms": 0.0555,
+        "episode_returns": [
+          431.3695187879463,
+          445.1192499568543,
+          418.7019080563615,
+          443.69224800287066,
+          448.38263509453753,
+          431.73100520119,
+          425.79116850490954,
+          441.51991296051824,
+          437.4167734242255,
+          416.3844817370032,
+          428.50829262562877,
+          452.7864350948646,
+          452.4286776708007,
+          439.6476221183088,
+          452.04316002106583,
+          443.46437676135366
+        ],
+        "episode_lengths": [
+          224,
+          240,
+          221,
+          239,
+          260,
+          244,
+          215,
+          256,
+          241,
+          213,
+          242,
+          249,
+          265,
+          250,
+          248,
+          241
+        ]
+      },
+      {
+        "copy_name": "copy_1",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "23a2fd9bece054bd5a91aac832fe8b88ae79e463d79dbedb50032e3fc3f9ee48",
+          "agent_1": "e3e846e86a564a2e8ec1fcee92c64967c9acff0ace70956f2ae4f9357afbb7c3"
+        },
+        "bench_p95_ms": 0.0077,
+        "max_observed_step_ms": 2.0391,
+        "episode_returns": [
+          1153.6359983744617,
+          2032.6392001700808,
+          830.4923016427535,
+          917.4443410269754,
+          1568.5177384887866,
+          1991.9799835647639,
+          1155.8003916066828,
+          1410.9040572989334,
+          1416.9391194013397,
+          1420.5444578805284,
+          2012.561091672136,
+          938.8994883480333,
+          918.1962933755691,
+          886.5368707416802,
+          914.9584022030742,
+          1781.94213617355
+        ],
+        "episode_lengths": [
+          605,
+          1000,
+          447,
+          472,
+          734,
+          832,
+          600,
+          679,
+          683,
+          683,
+          1000,
+          470,
+          479,
+          482,
+          484,
+          848
+        ]
+      },
+      {
+        "copy_name": "copy_2",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "0826212a609f6af13e6cdad377de27b48a11ed2e5187a626a735e10882e04ae8",
+          "agent_1": "6733abad4bcf412e75ec3e3e40ce53278f7444e133b599a63c8a863c8baa2671"
+        },
+        "bench_p95_ms": 0.0075,
+        "max_observed_step_ms": 0.1676,
+        "episode_returns": [
+          2710.464035378799,
+          1157.3456235145109,
+          1587.530664463019,
+          975.7491124496873,
+          663.7823501432492,
+          1626.3529503958537,
+          653.9543243250458,
+          1299.1638119859374,
+          2200.117149881211,
+          1404.2061412282337,
+          360.9483794270223,
+          1406.2480354181967,
+          666.1295726450443,
+          2783.7263124515803,
+          3144.123529320951,
+          1432.1445472666908
+        ],
+        "episode_lengths": [
+          961,
+          472,
+          560,
+          464,
+          315,
+          538,
+          312,
+          1000,
+          765,
+          563,
+          190,
+          555,
+          315,
+          907,
+          1000,
+          568
+        ]
+      }
+    ]
+  },
+  "training_curve": {
+    "verified": false,
+    "max_step": 500000,
+    "auc": 616.568,
+    "points": [
+      {
+        "step": 0,
+        "return_mean": 48.992,
+        "return_std": 10.747
+      },
+      {
+        "step": 52000,
+        "return_mean": 293.746,
+        "return_std": 38.749
+      },
+      {
+        "step": 104000,
+        "return_mean": 380.235,
+        "return_std": 8.084
+      },
+      {
+        "step": 156000,
+        "return_mean": 430.0,
+        "return_std": 21.347
+      },
+      {
+        "step": 208000,
+        "return_mean": 473.571,
+        "return_std": 41.729
+      },
+      {
+        "step": 260000,
+        "return_mean": 595.355,
+        "return_std": 315.595
+      },
+      {
+        "step": 312000,
+        "return_mean": 883.786,
+        "return_std": 402.887
+      },
+      {
+        "step": 364000,
+        "return_mean": 561.297,
+        "return_std": 116.657
+      },
+      {
+        "step": 416000,
+        "return_mean": 961.559,
+        "return_std": 385.991
+      },
+      {
+        "step": 468000,
+        "return_mean": 1189.168,
+        "return_std": 590.84
+      },
+      {
+        "step": 500000,
+        "return_mean": 1183.036,
+        "return_std": 534.728
+      }
+    ]
+  },
+  "video_relpath": "videos/walker2d-2x3_35a158cd.mp4",
+  "checkpoint_relpath": "checkpoints/walker2d-2x3_35a158cd.zip"
+}

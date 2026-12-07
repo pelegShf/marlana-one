@@ -1,0 +1,273 @@
+{
+  "run_id": "vmas-balance_21588210",
+  "created_at": "2026-12-07T14:49:58.177357+00:00",
+  "meta": {
+    "method_name": "MAPPO-Shared-200k",
+    "info_class": "CTDE",
+    "parameter_sharing": true,
+    "declared_training_steps": 200000,
+    "privileged_obs": "global_state",
+    "privileged_reward": "centralized",
+    "critic_type": "centralized_asym_ac",
+    "communication": "none",
+    "regime": "on_policy",
+    "code_link": "examples/train_ppo.py",
+    "training_logs_link": "",
+    "track": "track1",
+    "notes": "Parameter-shared centralized critic PPO baseline.",
+    "tuning_mode": "fixed_suite",
+    "hyperparams": {
+      "lr": 0.0003,
+      "hidden_dim": 128,
+      "num_envs": 4,
+      "rollout_len": 250,
+      "ppo_epochs": 5,
+      "num_minibatches": 2,
+      "clip_eps": 0.2,
+      "entropy_coef": 0.005,
+      "gamma": 0.99,
+      "gae_lambda": 0.95
+    }
+  },
+  "evaluation": {
+    "task_id": "vmas-balance",
+    "env_spec_version": "vmas==1.5.2",
+    "seeds": [
+      20000,
+      20001,
+      20002,
+      20003,
+      20004,
+      20005,
+      20006,
+      20007,
+      20008,
+      20009,
+      20010,
+      20011,
+      20012,
+      20013,
+      20014,
+      20015
+    ],
+    "max_episode_steps": 100,
+    "wall_time_seconds": 9.934,
+    "summary": {
+      "iqm": 38.28922573725382,
+      "iqm_ci_low": 34.300229946772255,
+      "iqm_ci_high": 41.79545802672704,
+      "mean": 37.18959379196167,
+      "mean_ci_low": 33.867760594685876,
+      "mean_ci_high": 40.35975484251976,
+      "median": 39.169612884521484,
+      "median_ci_low": 34.00218324661255,
+      "median_ci_high": 42.77010297775268,
+      "std": 8.12438873905326,
+      "min_return": 17.218505859375,
+      "max_return": 50.897613525390625,
+      "num_copies": 3,
+      "episodes_per_copy": 16,
+      "total_episodes": 48
+    },
+    "copies": [
+      {
+        "copy_name": "copy_0",
+        "is_shared": true,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "3ba108dfba0855402ab8885fd1f39bf65126f8347ef159521bb0c2aa31e533c5",
+          "agent_1": "3ba108dfba0855402ab8885fd1f39bf65126f8347ef159521bb0c2aa31e533c5",
+          "agent_2": "3ba108dfba0855402ab8885fd1f39bf65126f8347ef159521bb0c2aa31e533c5"
+        },
+        "bench_p95_ms": 0.014,
+        "max_observed_step_ms": 0.188,
+        "episode_returns": [
+          45.41937255859375,
+          34.83796691894531,
+          41.62594985961914,
+          32.995704650878906,
+          45.1707763671875,
+          47.42927551269531,
+          38.57771301269531,
+          35.41157531738281,
+          44.18927764892578,
+          41.919403076171875,
+          43.28124237060547,
+          30.4364013671875,
+          39.12416076660156,
+          43.577880859375,
+          31.505828857421875,
+          40.92266082763672
+        ],
+        "episode_lengths": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      {
+        "copy_name": "copy_1",
+        "is_shared": true,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "3a9927b435d9a82c407b6141951fcf89baee7066e185a0f0a89fa77118070a0a",
+          "agent_1": "3a9927b435d9a82c407b6141951fcf89baee7066e185a0f0a89fa77118070a0a",
+          "agent_2": "3a9927b435d9a82c407b6141951fcf89baee7066e185a0f0a89fa77118070a0a"
+        },
+        "bench_p95_ms": 0.0124,
+        "max_observed_step_ms": 0.2719,
+        "episode_returns": [
+          44.54248809814453,
+          50.897613525390625,
+          49.40006637573242,
+          17.218505859375,
+          48.100669860839844,
+          35.7073974609375,
+          29.535003662109375,
+          20.984542846679688,
+          48.36448669433594,
+          20.725738525390625,
+          43.228797912597656,
+          42.796714782714844,
+          28.335662841796875,
+          42.257598876953125,
+          32.30134582519531,
+          39.231285095214844
+        ],
+        "episode_lengths": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      {
+        "copy_name": "copy_2",
+        "is_shared": true,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "7d72dd8424710a70a6c06cb8f469a718c7bc1bbfff7b9f26a9ce45ca7676904e",
+          "agent_1": "7d72dd8424710a70a6c06cb8f469a718c7bc1bbfff7b9f26a9ce45ca7676904e",
+          "agent_2": "7d72dd8424710a70a6c06cb8f469a718c7bc1bbfff7b9f26a9ce45ca7676904e"
+        },
+        "bench_p95_ms": 0.0121,
+        "max_observed_step_ms": 0.2069,
+        "episode_returns": [
+          37.988037109375,
+          22.78070068359375,
+          29.225814819335938,
+          38.40953063964844,
+          31.262313842773438,
+          44.57579803466797,
+          31.547462463378906,
+          28.562744140625,
+          30.159690856933594,
+          40.50346374511719,
+          40.314979553222656,
+          21.983016967773438,
+          35.9879150390625,
+          42.157958984375,
+          40.372901916503906,
+          39.215065002441406
+        ],
+        "episode_lengths": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      }
+    ]
+  },
+  "training_curve": {
+    "verified": false,
+    "max_step": 200000,
+    "auc": 28.428,
+    "points": [
+      {
+        "step": 0,
+        "return_mean": -1.864,
+        "return_std": 0.417
+      },
+      {
+        "step": 25000,
+        "return_mean": 20.385,
+        "return_std": 4.672
+      },
+      {
+        "step": 50000,
+        "return_mean": 29.713,
+        "return_std": 3.078
+      },
+      {
+        "step": 75000,
+        "return_mean": 32.641,
+        "return_std": 1.572
+      },
+      {
+        "step": 100000,
+        "return_mean": 30.042,
+        "return_std": 2.337
+      },
+      {
+        "step": 125000,
+        "return_mean": 34.375,
+        "return_std": 2.312
+      },
+      {
+        "step": 150000,
+        "return_mean": 34.361,
+        "return_std": 4.787
+      },
+      {
+        "step": 175000,
+        "return_mean": 30.997,
+        "return_std": 0.862
+      },
+      {
+        "step": 200000,
+        "return_mean": 31.679,
+        "return_std": 1.518
+      }
+    ]
+  },
+  "video_relpath": "videos/vmas-balance_21588210.mp4",
+  "checkpoint_relpath": "checkpoints/vmas-balance_21588210.zip"
+}
