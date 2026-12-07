@@ -1,0 +1,55 @@
+name: Submit a MARL Run
+description: Submit an ONNX policy zip for verified evaluation on MARLana One
+title: "[Submission] <method_name> on <task_id>"
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Upload your exported ONNX policy `.zip` (containing `copy_0/*.onnx`, `copy_1/*.onnx`, ... and optional `training_curve.json`) or paste a direct download URL below.
+        A maintainer will add the `evaluate` label to run verified evaluation on GitHub Actions and publish your score automatically.
+  - type: dropdown
+    id: task_id
+    attributes:
+      label: Benchmark Task
+      options:
+        - halfcheetah-2x3
+        - halfcheetah-6x1
+        - ant-4x2
+        - ant-2x4
+        - walker2d-2x3
+        - hopper-3x1
+        - mpe-simple-spread
+        - mpe-simple-reference
+        - vmas-balance
+        - vmas-transport
+    validations:
+      required: true
+  - type: input
+    id: method_name
+    attributes:
+      label: Method Name
+      placeholder: "e.g. HASAC-150k"
+    validations:
+      required: true
+  - type: textarea
+    id: checkpoint_zip
+    attributes:
+      label: Policy Checkpoint (.zip)
+      description: Drag and drop your `.zip` here (or paste a direct HTTPS link to it).
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: dropdown
+    id: tuning_mode
+    attributes:
+      label: Tuning Mode
+      options:
+        - fixed_suite
+        - per_env
+  - type: textarea
+    id: meta_yaml
+    attributes:
+      label: Optional meta.yaml (Protocol & Hyperparameters)
+      description: Optional training-time details (privileged_obs, critic_type, regime, hyperparams, code_link). Execution fields are auto-detected from ONNX.
+      render: yaml

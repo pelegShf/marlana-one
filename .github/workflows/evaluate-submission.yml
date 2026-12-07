@@ -1,0 +1,152 @@
+name: Evaluate Issue Submission
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  evaluate:
+    if: github.event.label.name == 'evaluate'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v4
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Parse submission issue & download checkpoint zip
+        id: parse
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          uv run python - <<'PY'
+          import os, re, urllib.request, zipfile, pathlib, yaml
+
+          body = os.environ["ISSUE_BODY"] or ""
+          issue_num = os.environ["ISSUE_NUMBER"]
+
+          def field(heading: str) -> str:
+              m = re.search(rf"###\s+{re.escape(heading)}\s*\n+(.*?)(?=\n###\s+|\Z)", body, re.S | re.I)
+              if not m:
+                  return ""
+              val = m.group(1).strip()
+              return "" if val == "_No response_" else val
+
+          # Support either GitHub Issue Form headings or fenced ```yaml block from the web UI
+          yaml_blocks = re.findall(r"```ya?ml\s*\n(.*?)```", body, re.S | re.I)
+          meta = {}
+          for blk in yaml_blocks:
+              parsed = yaml.safe_load(blk)
+              if isinstance(parsed, dict):
+                  meta.update(parsed)
+
+          task_id = field("Benchmark Task") or meta.pop("task_id", "")
+          method_name = field("Method Name") or meta.get("method_name", "")
+          tuning_mode = field("Tuning Mode") or meta.get("tuning_mode")
+          if method_name:
+              meta["method_name"] = method_name
+          if tuning_mode in ("fixed_suite", "per_env"):
+              meta["tuning_mode"] = tuning_mode
+
+          # Find first .zip URL or GitHub attachment URL in the issue body
+          urls = re.findall(r"https?://[^\s\)\"'>]+", body)
+          zip_url = next((u for u in urls if ".zip" in u.lower() or "github.com/user-attachments/files/" in u.lower()), "")
+
+          if not task_id or not meta.get("method_name") or not zip_url:
+              raise SystemExit(
+                  f"Missing required submission fields: task_id={task_id!r}, "
+                  f"method_name={meta.get('method_name')!r}, zip_url={zip_url!r}"
+              )
+
+          work = pathlib.Path(f"/tmp/submission_{issue_num}")
+          work.mkdir(parents=True, exist_ok=True)
+          zip_path = work / "submission.zip"
+          req = urllib.request.Request(zip_url, headers={"User-Agent": "MARLana-One-Evaluator"})
+          with urllib.request.urlopen(req, timeout=120) as resp:
+              zip_path.write_bytes(resp.read())
+
+          pol_dir = work / "policies"
+          pol_dir.mkdir(parents=True, exist_ok=True)
+          with zipfile.ZipFile(zip_path) as zf:
+              # Safe extraction (prevent zip-slip)
+              for member in zf.infolist():
+                  target = (pol_dir / member.filename).resolve()
+                  if not str(target).startswith(str(pol_dir.resolve())):
+                      raise ValueError(f"Unsafe zip member: {member.filename}")
+              zf.extractall(pol_dir)
+
+          # If zip had a single top-level directory containing copy_0/ or *.onnx, unwrap it
+          entries = [p for p in pol_dir.iterdir() if p.name != "__MACOSX"]
+          if len(entries) == 1 and entries[0].is_dir() and not entries[0].name.startswith("copy_"):
+              pol_dir = entries[0]
+
+          # Merge meta.yaml inside zip (if any) with issue metadata
+          zip_meta = pol_dir / "meta.yaml"
+          if zip_meta.is_file():
+              loaded = yaml.safe_load(zip_meta.read_text(encoding="utf-8"))
+              if isinstance(loaded, dict):
+                  loaded.update(meta)
+                  meta = loaded
+
+          meta_path = work / "meta.yaml"
+          meta_path.write_text(yaml.safe_dump(meta, sort_keys=False), encoding="utf-8")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"task_id={task_id}\n")
+              out.write(f"method_name={meta['method_name']}\n")
+              out.write(f"pol_dir={pol_dir}\n")
+              out.write(f"meta_path={meta_path}\n")
+          PY
+
+      - name: Run verified evaluation & record run
+        id: eval
+        run: |
+          set -o pipefail
+          uv run marl-arena record "${{ steps.parse.outputs.pol_dir }}" \
+            --task "${{ steps.parse.outputs.task_id }}" \
+            --meta "${{ steps.parse.outputs.meta_path }}" \
+            --episodes 16 | tee /tmp/eval_output.txt
+
+      - name: Open Pull Request with verified results
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          TASK_ID: ${{ steps.parse.outputs.task_id }}
+          METHOD_NAME: ${{ steps.parse.outputs.method_name }}
+        run: |
+          BRANCH="submission/issue-${ISSUE_NUMBER}"
+          git config user.name "marlana-one-bot"
+          git config user.email "marlana-one-bot@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add data/runs web/leaderboard.json web/videos web/checkpoints
+          git commit -m "Add verified submission: ${METHOD_NAME} on ${TASK_ID} (#${ISSUE_NUMBER})"
+          git push -u origin "$BRANCH"
+          gh pr create \
+            --title "Submission: ${METHOD_NAME} on ${TASK_ID}" \
+            --body "Verified evaluation for #${ISSUE_NUMBER}. Merging this PR automatically updates GitHub Pages." \
+            --head "$BRANCH" \
+            --base main
+
+      - name: Comment evaluation summary on issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          if [ -f /tmp/eval_output.txt ]; then
+            BODY=$(printf "### Verified Evaluation Complete\n\n\`\`\`\n%s\n\`\`\`\n\nA Pull Request has been opened with the verified leaderboard entry, rollout video, and checkpoint bundle." "$(tail -n 30 /tmp/eval_output.txt)")
+          else
+            BODY="Evaluation failed — check the [Actions run log](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})."
+          fi
+          gh issue comment "$ISSUE_NUMBER" --body "$BODY"

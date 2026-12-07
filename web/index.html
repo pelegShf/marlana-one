@@ -1195,9 +1195,10 @@
 
         <div class="submit-footer">
           <div class="code-box" style="flex: 1; padding: 8px 12px;" id="recordCmd"></div>
-          <button class="btn btn-primary" id="copyRecordBtn" type="button">Copy Record Command</button>
+          <button class="btn btn-secondary" id="copyRecordBtn" type="button">Copy Local Cmd</button>
+          <a class="btn btn-primary" id="submitGithubBtn" href="https://github.com/pelegShf/marlana-one/issues/new" target="_blank" rel="noopener" style="text-decoration: none;">Submit on GitHub &rarr;</a>
         </div>
-        <p class="auto-note" id="submitAutoNote">No meta.yaml needed — parameter sharing, RNN, communication, and training steps are auto-detected.</p>
+        <p class="auto-note" id="submitAutoNote">Click "Submit on GitHub", drag &amp; drop your ONNX policy .zip into the pre-filled issue, and GitHub Actions evaluates and publishes it automatically.</p>
 
         <div id="submitYamlWrap" style="display: none; margin-top: 12px;">
           <pre class="code-box" id="submitYamlBox"></pre>
@@ -1415,6 +1416,7 @@
     subSteps: document.getElementById('subSteps'),
     subCodeLink: document.getElementById('subCodeLink'),
     recordCmd: document.getElementById('recordCmd'),
+    submitGithubBtn: document.getElementById('submitGithubBtn'),
     submitAutoNote: document.getElementById('submitAutoNote'),
     submitYamlWrap: document.getElementById('submitYamlWrap'),
     submitYamlBox: document.getElementById('submitYamlBox'),
@@ -1533,14 +1535,7 @@
     const codeLink = els.subCodeLink.value.trim();
 
     const hasOpt = Boolean(stepsRaw || privObs || privRew || critic || regime || codeLink);
-    if (!hasOpt) {
-      els.recordCmd.textContent = `$ uv run marl-arena record my_submission/policies --task ${taskId} --name ${JSON.stringify(method)}`;
-      els.submitYamlWrap.style.display = 'none';
-      els.submitAutoNote.textContent = 'No meta.yaml needed — parameter sharing, RNN, communication, and training steps are auto-detected.';
-      return;
-    }
-
-    const lines = [`method_name: ${JSON.stringify(method)}`];
+    const lines = [`task_id: ${taskId}`, `method_name: ${JSON.stringify(method)}`];
     if (stepsRaw) lines.push(`declared_training_steps: ${Math.max(0, Number(stepsRaw) || 0)}`);
     if (privObs) lines.push(`privileged_obs: ${privObs}`);
     if (privRew) lines.push(`privileged_reward: ${privRew}`);
@@ -1548,10 +1543,31 @@
     if (regime) lines.push(`regime: ${regime}`);
     if (codeLink) lines.push(`code_link: ${JSON.stringify(codeLink)}`);
 
-    els.submitYamlBox.textContent = lines.join('\n');
+    const issueTitle = `[Submission] ${method} on ${taskId}`;
+    const issueBody =
+      `### Policy Checkpoint (.zip)\n` +
+      `<!-- Drag & drop your exported ONNX policy .zip here (or paste a direct HTTPS link) -->\n\n` +
+      `### Submission Metadata\n` +
+      `\`\`\`yaml\n${lines.join('\n')}\n\`\`\`\n`;
+    const ghParams = new URLSearchParams({
+      labels: 'submission',
+      title: issueTitle,
+      body: issueBody
+    });
+    els.submitGithubBtn.href = `https://github.com/pelegShf/marlana-one/issues/new?${ghParams.toString()}`;
+
+    if (!hasOpt) {
+      els.recordCmd.textContent = `$ uv run marl-arena record my_submission/policies --task ${taskId} --name ${JSON.stringify(method)}`;
+      els.submitYamlWrap.style.display = 'none';
+      els.submitAutoNote.textContent = 'Click "Submit on GitHub", drag & drop your ONNX policy .zip into the pre-filled issue — GitHub Actions runs verified evaluation automatically.';
+      return;
+    }
+
+    const yamlLines = lines.slice(1);
+    els.submitYamlBox.textContent = yamlLines.join('\n');
     els.submitYamlWrap.style.display = 'block';
     els.recordCmd.textContent = `$ uv run marl-arena record my_submission/policies --task ${taskId} --meta my_submission/meta.yaml`;
-    els.submitAutoNote.textContent = 'Save meta.yaml in your submission folder — execution fields are still auto-detected from ONNX.';
+    els.submitAutoNote.textContent = 'Click "Submit on GitHub" to open a pre-filled issue (just drag & drop your .zip), or save meta.yaml to record locally.';
   }
 
   function renderFiltersAndTabs() {
