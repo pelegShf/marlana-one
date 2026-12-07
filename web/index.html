@@ -1195,10 +1195,10 @@
 
         <div class="submit-footer">
           <div class="code-box" style="flex: 1; padding: 8px 12px;" id="recordCmd"></div>
-          <button class="btn btn-secondary" id="copyRecordBtn" type="button">Copy Local Cmd</button>
+          <button class="btn btn-secondary" id="copyRecordBtn" type="button">Copy Prep Cmd</button>
           <a class="btn btn-primary" id="submitGithubBtn" href="https://github.com/pelegShf/marlana-one/issues/new" target="_blank" rel="noopener" style="text-decoration: none;">Submit on GitHub &rarr;</a>
         </div>
-        <p class="auto-note" id="submitAutoNote">Click "Submit on GitHub", drag &amp; drop your ONNX policy .zip into the pre-filled issue, and GitHub Actions evaluates and publishes it automatically.</p>
+        <p class="auto-note" id="submitAutoNote">1. Validate &amp; zip your ONNX policies. 2. Click "Submit on GitHub" and drag &amp; drop the .zip into the pre-filled issue.</p>
 
         <div id="submitYamlWrap" style="display: none; margin-top: 12px;">
           <pre class="code-box" id="submitYamlBox"></pre>
@@ -1556,18 +1556,19 @@
     });
     els.submitGithubBtn.href = `https://github.com/pelegShf/marlana-one/issues/new?${ghParams.toString()}`;
 
+    const slug = method.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'submission';
+    els.recordCmd.textContent = `$ uv run marl-arena check my_submission/policies --task ${taskId} && zip -r ${slug}.zip my_submission/policies`;
+
     if (!hasOpt) {
-      els.recordCmd.textContent = `$ uv run marl-arena record my_submission/policies --task ${taskId} --name ${JSON.stringify(method)}`;
       els.submitYamlWrap.style.display = 'none';
-      els.submitAutoNote.textContent = 'Click "Submit on GitHub", drag & drop your ONNX policy .zip into the pre-filled issue — GitHub Actions runs verified evaluation automatically.';
+      els.submitAutoNote.textContent = '1. Run the command to check & zip your ONNX policies. 2. Click "Submit on GitHub" and drag & drop the .zip into the pre-filled issue.';
       return;
     }
 
     const yamlLines = lines.slice(1);
     els.submitYamlBox.textContent = yamlLines.join('\n');
     els.submitYamlWrap.style.display = 'block';
-    els.recordCmd.textContent = `$ uv run marl-arena record my_submission/policies --task ${taskId} --meta my_submission/meta.yaml`;
-    els.submitAutoNote.textContent = 'Click "Submit on GitHub" to open a pre-filled issue (just drag & drop your .zip), or save meta.yaml to record locally.';
+    els.submitAutoNote.textContent = 'Metadata is pre-filled in the GitHub issue automatically — just check & zip your ONNX policies and drag & drop the .zip.';
   }
 
   function renderFiltersAndTabs() {
@@ -2073,7 +2074,7 @@
 
   document.getElementById('copyRecordBtn').addEventListener('click', function () {
     navigator.clipboard?.writeText(els.recordCmd.textContent.replace(/^\$ /, '')).catch(() => {});
-    flashCopied(this, 'Copy Record Command');
+    flashCopied(this, 'Copy Prep Cmd');
   });
 
   document.getElementById('copyYamlBtn').addEventListener('click', function () {
