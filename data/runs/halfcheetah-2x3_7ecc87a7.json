@@ -1,0 +1,283 @@
+{
+  "run_id": "halfcheetah-2x3_7ecc87a7",
+  "created_at": "2026-12-11T22:12:51.378910+00:00",
+  "meta": {
+    "method_name": "HARL-HASAC-500k",
+    "info_class": "CTDE",
+    "parameter_sharing": false,
+    "declared_training_steps": 500000,
+    "privileged_obs": "global_state",
+    "privileged_reward": "centralized",
+    "critic_type": "centralized_asym_ac",
+    "communication": "none",
+    "regime": "off_policy",
+    "tuning_mode": "per_env",
+    "hyperparams": {
+      "source": "PKU-MARL/HARL",
+      "algo": "hasac",
+      "hidden_sizes": [
+        256,
+        256
+      ],
+      "lr": 0.001,
+      "gamma": 0.99,
+      "n_rollout_threads": 4,
+      "batch_size": 1000,
+      "buffer_size": 1000000,
+      "n_step": 10,
+      "polyak": 0.005,
+      "update_per_train": 1,
+      "auto_alpha": true,
+      "alpha": 0.2,
+      "use_valuenorm": false,
+      "use_huber_loss": false
+    },
+    "code_link": "https://github.com/PKU-MARL/HARL",
+    "training_logs_link": "",
+    "track": "track1",
+    "notes": "Official PKU-MARL HARL HASAC runner on MARLana One."
+  },
+  "evaluation": {
+    "task_id": "halfcheetah-2x3",
+    "env_spec_version": "gymnasium-robotics==1.4.2|mujoco==4.1.0|gymnasium==1.4.0",
+    "seeds": [
+      20000,
+      20001,
+      20002,
+      20003,
+      20004,
+      20005,
+      20006,
+      20007,
+      20008,
+      20009,
+      20010,
+      20011,
+      20012,
+      20013,
+      20014,
+      20015
+    ],
+    "max_episode_steps": 1000,
+    "wall_time_seconds": 2.783,
+    "summary": {
+      "iqm": 5364.57842766329,
+      "iqm_ci_low": 4665.844450728087,
+      "iqm_ci_high": 5692.331801309852,
+      "mean": 5267.709949392894,
+      "mean_ci_low": 4646.712601228696,
+      "mean_ci_high": 5668.836275311588,
+      "median": 5478.758665739864,
+      "median_ci_low": 4668.055817401616,
+      "median_ci_high": 5687.990777992115,
+      "std": 461.13116543707685,
+      "min_return": 4310.602779860485,
+      "max_return": 5798.822602796209,
+      "num_copies": 3,
+      "episodes_per_copy": 16,
+      "total_episodes": 48
+    },
+    "copies": [
+      {
+        "copy_name": "copy_0",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "a078832cff22eb1aa353c8ca579b170164b46ae759e0e845cb869cff4da9a43a",
+          "agent_1": "484af7f4f7b5dc22aa589662fd476a744c858e92ac0dd74e34baa28f0b529e2e"
+        },
+        "bench_p95_ms": 0.0057,
+        "max_observed_step_ms": 0.1019,
+        "episode_returns": [
+          4668.055817401616,
+          4643.740851879578,
+          4683.195472705312,
+          4675.971760650833,
+          4541.869659655512,
+          4659.940159808495,
+          4649.888465463444,
+          4623.432806897202,
+          4686.3773232732465,
+          4665.998476132431,
+          4688.695857155046,
+          4709.439530458507,
+          4652.075596108172,
+          4310.602779860485,
+          4671.717957479133,
+          4671.073769152863
+        ],
+        "episode_lengths": [
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000
+        ]
+      },
+      {
+        "copy_name": "copy_1",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "ab154129ba78e05ff6f8c8905c763ff03ea092dc8ea86990bfe01ae5d2a447ff",
+          "agent_1": "9f9a4afa7109b30a7099dfefe90e4c1b2ad88cb7fc2f44c7776f6bc5a1efad6f"
+        },
+        "bench_p95_ms": 0.0046,
+        "max_observed_step_ms": 0.0265,
+        "episode_returns": [
+          5664.1543825144245,
+          5798.822602796209,
+          5727.838388925413,
+          5660.134100597154,
+          5679.667099684269,
+          5422.84952158555,
+          5687.990777992115,
+          5734.818749658317,
+          5791.190079259367,
+          5670.67019659174,
+          5688.042985054909,
+          5543.239166517496,
+          5765.215576181796,
+          5678.123430023473,
+          5721.740553823194,
+          5721.706766459366
+        ],
+        "episode_lengths": [
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000
+        ]
+      },
+      {
+        "copy_name": "copy_2",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "4fbc5de3bcfde1d659d7b31c01523dbb168fdfb63e4ceef5d87410b0761197c3",
+          "agent_1": "36e4051c74ca95d94d111be11f924154d03ec1d333d6bc6b23ff8fe2bce68d64"
+        },
+        "bench_p95_ms": 0.0059,
+        "max_observed_step_ms": 0.1115,
+        "episode_returns": [
+          5342.753158438675,
+          5450.975042329248,
+          5472.910152776251,
+          5521.084022080877,
+          5513.584410283249,
+          5370.927296889904,
+          5551.714839878754,
+          5443.986862399064,
+          5572.2204013779065,
+          5582.820689292818,
+          5484.607178703476,
+          5497.141075224345,
+          5442.843735275595,
+          5364.628078343374,
+          5561.106741962763,
+          5518.4932238559395
+        ],
+        "episode_lengths": [
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000
+        ]
+      }
+    ]
+  },
+  "training_curve": {
+    "verified": false,
+    "max_step": 510000,
+    "auc": 3797.996,
+    "points": [
+      {
+        "step": 60000,
+        "return_mean": 1189.69,
+        "return_std": 821.676
+      },
+      {
+        "step": 110000,
+        "return_mean": 2122.116,
+        "return_std": 949.815
+      },
+      {
+        "step": 160000,
+        "return_mean": 2931.494,
+        "return_std": 424.661
+      },
+      {
+        "step": 210000,
+        "return_mean": 3768.195,
+        "return_std": 360.291
+      },
+      {
+        "step": 260000,
+        "return_mean": 4124.859,
+        "return_std": 428.975
+      },
+      {
+        "step": 310000,
+        "return_mean": 4367.545,
+        "return_std": 576.174
+      },
+      {
+        "step": 360000,
+        "return_mean": 4329.84,
+        "return_std": 606.085
+      },
+      {
+        "step": 410000,
+        "return_mean": 4466.751,
+        "return_std": 585.768
+      },
+      {
+        "step": 460000,
+        "return_mean": 4827.301,
+        "return_std": 574.6
+      },
+      {
+        "step": 510000,
+        "return_mean": 5298.042,
+        "return_std": 478.109
+      }
+    ]
+  },
+  "video_relpath": "videos/halfcheetah-2x3_7ecc87a7.mp4",
+  "checkpoint_relpath": "checkpoints/halfcheetah-2x3_7ecc87a7.zip"
+}
