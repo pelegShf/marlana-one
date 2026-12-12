@@ -190,6 +190,7 @@ def train_single_seed(
     eval_every: int,
     eval_episodes: int,
     eval_max_steps: int,
+    independent: bool = False,
 ) -> tuple[dict[str, SquashedGaussianActor], list[tuple[int, float, float]]]:
     torch.manual_seed(seed)
     np.random.seed(seed)
@@ -201,10 +202,19 @@ def train_single_seed(
     actors = {a: SquashedGaussianActor(spec.obs_dims[a], spec.action_dims[a], hidden_dim=hidden_dim) for a in agents}
     actor_opts = {a: torch.optim.Adam(actors[a].parameters(), lr=lr) for a in agents}
 
-    critic = TwinQCritic(spec.global_state_dim, joint_act_dim, hidden_dim=hidden_dim)
-    target_critic = TwinQCritic(spec.global_state_dim, joint_act_dim, hidden_dim=hidden_dim)
-    target_critic.load_state_dict(critic.state_dict())
-    critic_opt = torch.optim.Adam(critic.parameters(), lr=lr)
+    if independent:
+        critics = {a: TwinQCritic(spec.obs_dims[a], spec.action_dims[a], hidden_dim=hidden_dim) for a in agents}
+        target_critics = {a: TwinQCritic(spec.obs_dims[a], spec.action_dims[a], hidden_dim=hidden_dim) for a in agents}
+        for a in agents:
+            target_critics[a].load_state_dict(critics[a].state_dict())
+        critic_opts = {a: torch.optim.Adam(critics[a].parameters(), lr=lr) for a in agents}
+        critic = target_critic = critic_opt = None
+    else:
+        critic = TwinQCritic(spec.global_state_dim, joint_act_dim, hidden_dim=hidden_dim)
+        target_critic = TwinQCritic(spec.global_state_dim, joint_act_dim, hidden_dim=hidden_dim)
+        target_critic.load_state_dict(critic.state_dict())
+        critic_opt = torch.optim.Adam(critic.parameters(), lr=lr)
+        critics = target_critics = critic_opts = None
 
     # Automatic entropy tuning per agent
     target_entropies = {a: -float(spec.action_dims[a]) for a in agents}
@@ -252,61 +262,100 @@ def train_single_seed(
             if step_idx > learning_starts and step_idx % train_freq == 0 and buf.size >= batch_size:
                 batch = buf.sample(batch_size)
 
-                # Critic update
-                with torch.no_grad():
-                    next_acts_list = []
-                    next_ent_term = torch.zeros(batch_size)
+                if independent:
                     for a in agents:
-                        na, nlp = actors[a].sample(batch["next_obs"][a])
-                        next_acts_list.append(na)
+                        with torch.no_grad():
+                            na, nlp = actors[a].sample(batch["next_obs"][a])
+                            alpha = log_alphas[a].exp().detach()
+                            tq1, tq2 = target_critics[a](batch["next_obs"][a], na)
+                            min_tq = torch.min(tq1, tq2) - alpha * nlp
+                            target_q = batch["rew"] + gamma * (1.0 - batch["term"]) * min_tq
+
+                        q1, q2 = critics[a](batch["obs"][a], batch["acts"][a])
+                        c_loss = F.mse_loss(q1, target_q) + F.mse_loss(q2, target_q)
+                        critic_opts[a].zero_grad()
+                        c_loss.backward()
+                        nn.utils.clip_grad_norm_(critics[a].parameters(), 10.0)
+                        critic_opts[a].step()
+
+                        for p in critics[a].parameters():
+                            p.requires_grad_(False)
+                        new_a, lp = actors[a].sample(batch["obs"][a])
+                        qa1, qa2 = critics[a](batch["obs"][a], new_a)
                         alpha = log_alphas[a].exp().detach()
-                        next_ent_term = next_ent_term + alpha * nlp
-                    next_joint_act = torch.cat(next_acts_list, dim=-1)
-                    tq1, tq2 = target_critic(batch["next_state"], next_joint_act)
-                    min_tq = torch.min(tq1, tq2) - next_ent_term / len(agents)
-                    target_q = batch["rew"] + gamma * (1.0 - batch["term"]) * min_tq
+                        a_loss = (alpha * lp - torch.min(qa1, qa2)).mean()
+                        actor_opts[a].zero_grad()
+                        a_loss.backward()
+                        nn.utils.clip_grad_norm_(actors[a].parameters(), 10.0)
+                        actor_opts[a].step()
 
-                joint_act = torch.cat([batch["acts"][a] for a in agents], dim=-1)
-                q1, q2 = critic(batch["state"], joint_act)
-                critic_loss = F.mse_loss(q1, target_q) + F.mse_loss(q2, target_q)
+                        alpha_loss = -(log_alphas[a] * (lp.detach() + target_entropies[a])).mean()
+                        alpha_opts[a].zero_grad()
+                        alpha_loss.backward()
+                        alpha_opts[a].step()
 
-                critic_opt.zero_grad()
-                critic_loss.backward()
-                nn.utils.clip_grad_norm_(critic.parameters(), 10.0)
-                critic_opt.step()
+                        for p in critics[a].parameters():
+                            p.requires_grad_(True)
 
-                # Per-agent actor & alpha updates (freeze critic grads for speed)
-                for p in critic.parameters():
-                    p.requires_grad_(False)
+                        with torch.no_grad():
+                            for p, tp in zip(critics[a].parameters(), target_critics[a].parameters()):
+                                tp.data.mul_(1.0 - tau).add_(p.data, alpha=tau)
+                else:
+                    # Critic update
+                    with torch.no_grad():
+                        next_acts_list = []
+                        next_ent_term = torch.zeros(batch_size)
+                        for a in agents:
+                            na, nlp = actors[a].sample(batch["next_obs"][a])
+                            next_acts_list.append(na)
+                            alpha = log_alphas[a].exp().detach()
+                            next_ent_term = next_ent_term + alpha * nlp
+                        next_joint_act = torch.cat(next_acts_list, dim=-1)
+                        tq1, tq2 = target_critic(batch["next_state"], next_joint_act)
+                        min_tq = torch.min(tq1, tq2) - next_ent_term / len(agents)
+                        target_q = batch["rew"] + gamma * (1.0 - batch["term"]) * min_tq
 
-                cur_acts_detached = {a: batch["acts"][a] for a in agents}
-                for a in agents:
-                    new_a, lp = actors[a].sample(batch["obs"][a])
-                    joint_for_a = torch.cat(
-                        [new_a if other == a else cur_acts_detached[other] for other in agents],
-                        dim=-1,
-                    )
-                    qa1, qa2 = critic(batch["state"], joint_for_a)
-                    alpha = log_alphas[a].exp().detach()
-                    actor_loss = (alpha * lp - torch.min(qa1, qa2)).mean()
+                    joint_act = torch.cat([batch["acts"][a] for a in agents], dim=-1)
+                    q1, q2 = critic(batch["state"], joint_act)
+                    critic_loss = F.mse_loss(q1, target_q) + F.mse_loss(q2, target_q)
 
-                    actor_opts[a].zero_grad()
-                    actor_loss.backward()
-                    nn.utils.clip_grad_norm_(actors[a].parameters(), 10.0)
-                    actor_opts[a].step()
+                    critic_opt.zero_grad()
+                    critic_loss.backward()
+                    nn.utils.clip_grad_norm_(critic.parameters(), 10.0)
+                    critic_opt.step()
 
-                    alpha_loss = -(log_alphas[a] * (lp.detach() + target_entropies[a])).mean()
-                    alpha_opts[a].zero_grad()
-                    alpha_loss.backward()
-                    alpha_opts[a].step()
+                    # Per-agent actor & alpha updates (freeze critic grads for speed)
+                    for p in critic.parameters():
+                        p.requires_grad_(False)
 
-                for p in critic.parameters():
-                    p.requires_grad_(True)
+                    cur_acts_detached = {a: batch["acts"][a] for a in agents}
+                    for a in agents:
+                        new_a, lp = actors[a].sample(batch["obs"][a])
+                        joint_for_a = torch.cat(
+                            [new_a if other == a else cur_acts_detached[other] for other in agents],
+                            dim=-1,
+                        )
+                        qa1, qa2 = critic(batch["state"], joint_for_a)
+                        alpha = log_alphas[a].exp().detach()
+                        actor_loss = (alpha * lp - torch.min(qa1, qa2)).mean()
 
-                # Polyak soft target update
-                with torch.no_grad():
-                    for p, tp in zip(critic.parameters(), target_critic.parameters()):
-                        tp.data.mul_(1.0 - tau).add_(p.data, alpha=tau)
+                        actor_opts[a].zero_grad()
+                        actor_loss.backward()
+                        nn.utils.clip_grad_norm_(actors[a].parameters(), 10.0)
+                        actor_opts[a].step()
+
+                        alpha_loss = -(log_alphas[a] * (lp.detach() + target_entropies[a])).mean()
+                        alpha_opts[a].zero_grad()
+                        alpha_loss.backward()
+                        alpha_opts[a].step()
+
+                    for p in critic.parameters():
+                        p.requires_grad_(True)
+
+                    # Polyak soft target update
+                    with torch.no_grad():
+                        for p, tp in zip(critic.parameters(), target_critic.parameters()):
+                            tp.data.mul_(1.0 - tau).add_(p.data, alpha=tau)
 
             if step_idx % eval_every == 0 or step_idx == total_steps:
                 mr, sr = eval_deterministic(task_id, actors, eval_seeds, max_steps=eval_max_steps)
@@ -340,6 +389,7 @@ def main() -> None:
     parser.add_argument("--eval-episodes", type=int, default=4)
     parser.add_argument("--eval-max-steps", type=int, default=1000)
     parser.add_argument("--tuning-mode", choices=["fixed_suite", "per_env"], default="fixed_suite")
+    parser.add_argument("--independent", action="store_true", help="Train ISAC (DTDE) with per-agent local critics")
     parser.add_argument("--name", type=str, default=None)
     args = parser.parse_args()
 
@@ -348,7 +398,8 @@ def main() -> None:
     policies_dir = args.out / "policies"
     policies_dir.mkdir(parents=True, exist_ok=True)
 
-    print(f"Training MASAC on {args.task} | steps={args.total_steps:,} | seeds={seeds}", flush=True)
+    algo_tag = "ISAC" if args.independent else "MASAC"
+    print(f"Training {algo_tag} on {args.task} | steps={args.total_steps:,} | seeds={seeds}", flush=True)
 
     all_curves: list[list[tuple[int, float, float]]] = []
     for copy_idx, seed in enumerate(seeds):
@@ -367,6 +418,7 @@ def main() -> None:
             eval_every=args.eval_every,
             eval_episodes=args.eval_episodes,
             eval_max_steps=args.eval_max_steps,
+            independent=args.independent,
         )
         export_per_agent_onnx(actors, task_id=args.task, out_dir=policies_dir, copy_idx=copy_idx)
         all_curves.append(curve_pts)
@@ -383,15 +435,16 @@ def main() -> None:
     curve.save(policies_dir / "training_curve.json")
 
     steps_label = f"{args.total_steps // 1_000_000}M" if args.total_steps >= 1_000_000 else f"{args.total_steps // 1_000}k"
-    method_name = args.name or f"MASAC-{steps_label}"
+    method_name = args.name or f"{algo_tag}-{steps_label}"
     meta = {
         "method_name": method_name,
-        "info_class": "CTDE",
+        "info_class": "DTDE" if args.independent else "CTDE",
+        "model_based": False,
         "parameter_sharing": False,
         "declared_training_steps": int(args.total_steps),
-        "privileged_obs": "global_state",
+        "privileged_obs": "none" if args.independent else "global_state",
         "privileged_reward": "centralized",
-        "critic_type": "centralized_asym_ac",
+        "critic_type": "independent" if args.independent else "centralized_asym_ac",
         "communication": "none",
         "regime": "off_policy",
         "tuning_mode": args.tuning_mode,
@@ -407,7 +460,11 @@ def main() -> None:
         },
         "code_link": "examples/train_masac.py",
         "track": "track1",
-        "notes": "Off-policy Multi-Agent Soft Actor-Critic baseline.",
+        "notes": (
+            "Independent Soft Actor-Critic (DTDE) baseline with per-agent local critics."
+            if args.independent
+            else "Off-policy Multi-Agent Soft Actor-Critic baseline."
+        ),
     }
     meta_path = args.out / "meta.yaml"
     meta_path.write_text(yaml.safe_dump(meta, sort_keys=False), encoding="utf-8")

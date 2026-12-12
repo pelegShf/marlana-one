@@ -1,0 +1,259 @@
+{
+  "run_id": "halfcheetah-2x3_edfd122b",
+  "created_at": "2026-12-12T17:00:47.252854+00:00",
+  "meta": {
+    "method_name": "ISAC-150k",
+    "info_class": "DTDE",
+    "model_based": false,
+    "parameter_sharing": false,
+    "declared_training_steps": 150000,
+    "privileged_obs": "none",
+    "privileged_reward": "centralized",
+    "critic_type": "independent",
+    "communication": "none",
+    "regime": "off_policy",
+    "tuning_mode": "fixed_suite",
+    "hyperparams": {
+      "lr": 0.0003,
+      "hidden_dim": 256,
+      "batch_size": 256,
+      "buffer_size": 200000,
+      "tau": 0.005,
+      "gamma": 0.99,
+      "train_freq": 4,
+      "learning_starts": 5000
+    },
+    "code_link": "examples/train_masac.py",
+    "training_logs_link": "",
+    "track": "track1",
+    "notes": "Independent Soft Actor-Critic (DTDE) baseline with per-agent local critics."
+  },
+  "evaluation": {
+    "task_id": "halfcheetah-2x3",
+    "env_spec_version": "gymnasium-robotics==1.4.2|mujoco==4.1.0|gymnasium==1.4.0",
+    "seeds": [
+      20000,
+      20001,
+      20002,
+      20003,
+      20004,
+      20005,
+      20006,
+      20007,
+      20008,
+      20009,
+      20010,
+      20011,
+      20012,
+      20013,
+      20014,
+      20015
+    ],
+    "max_episode_steps": 1000,
+    "wall_time_seconds": 5.351,
+    "summary": {
+      "iqm": 1376.9976672648045,
+      "iqm_ci_low": 1089.5352916862842,
+      "iqm_ci_high": 1780.3101673937836,
+      "mean": 1299.5622909158121,
+      "mean_ci_low": 946.1211496247328,
+      "mean_ci_high": 1783.1540461517814,
+      "median": 1320.023431298497,
+      "median_ci_low": 1134.813240450902,
+      "median_ci_high": 1786.0389709823887,
+      "std": 516.765690469784,
+      "min_return": -43.818687341879155,
+      "max_return": 1850.8735372473107,
+      "num_copies": 3,
+      "episodes_per_copy": 16,
+      "total_episodes": 48
+    },
+    "copies": [
+      {
+        "copy_name": "copy_0",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "45aeec333bc4346a5b6d1146d1ec0d99cc8cbc8e5f08c95786fcbab1d2a1881b",
+          "agent_1": "db4467f4c833e8b1d7a85e836c09f900e44988102d080642257175416d7d5a0b"
+        },
+        "bench_p95_ms": 0.0132,
+        "max_observed_step_ms": 0.228,
+        "episode_returns": [
+          1763.198152330963,
+          1795.7200382821657,
+          1825.8908293650989,
+          1816.0337940029237,
+          1751.3516381643815,
+          1813.2547072939308,
+          1736.2912313139632,
+          1772.7046291568686,
+          1786.2306718751483,
+          1850.8735372473107,
+          1774.3192854018855,
+          1756.4546712966758,
+          1752.0928132532918,
+          1786.0365443888095,
+          1794.1148926372855,
+          1791.3220045409798
+        ],
+        "episode_lengths": [
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000
+        ]
+      },
+      {
+        "copy_name": "copy_1",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "240c4b996cfd2dc4a2dc1c4257f2280ea154844c2a10b44049ed09aef4ef13fa",
+          "agent_1": "21c02c9153bdc08ef5459800c14b8d41eda3317133fb739b3c0a5a8554957822"
+        },
+        "bench_p95_ms": 0.0132,
+        "max_observed_step_ms": 0.1883,
+        "episode_returns": [
+          1168.4763719489792,
+          1535.9122608381444,
+          1097.3516113159915,
+          295.14911509378646,
+          1586.5656497392858,
+          -20.479365150388148,
+          -43.818687341879155,
+          1527.8731073672243,
+          1484.5649365618751,
+          1492.866028604937,
+          1565.1035095168525,
+          -21.83054800068622,
+          1555.0591184863624,
+          807.199386649682,
+          1464.4417578796435,
+          33.52828432172647
+        ],
+        "episode_lengths": [
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000
+        ]
+      },
+      {
+        "copy_name": "copy_2",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "73b227b0a830c553192655d960f6d17cc433993f147efc9fd23c3e7f8165d2d7",
+          "agent_1": "de8589580eea359f00ae1b9326851af6a77f943066a0c656cb06060ab2951765"
+        },
+        "bench_p95_ms": 0.0122,
+        "max_observed_step_ms": 0.1983,
+        "episode_returns": [
+          1132.6003328742725,
+          1143.41153550818,
+          1124.0394100694298,
+          1153.096351021943,
+          1122.8574192398562,
+          1171.4492649345966,
+          1120.0427949211498,
+          1145.7223337362198,
+          1175.6051047173503,
+          1154.8881728787549,
+          1146.5331545664267,
+          1151.1996685461058,
+          1149.9622480558614,
+          1134.813240450902,
+          1114.7071090873758,
+          1144.2098449673433
+        ],
+        "episode_lengths": [
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000
+        ]
+      }
+    ]
+  },
+  "training_curve": {
+    "verified": false,
+    "max_step": 150000,
+    "auc": 485.059,
+    "points": [
+      {
+        "step": 0,
+        "return_mean": -167.469,
+        "return_std": 87.96
+      },
+      {
+        "step": 25000,
+        "return_mean": -26.922,
+        "return_std": 7.683
+      },
+      {
+        "step": 50000,
+        "return_mean": 135.843,
+        "return_std": 121.901
+      },
+      {
+        "step": 75000,
+        "return_mean": 198.19,
+        "return_std": 57.22
+      },
+      {
+        "step": 100000,
+        "return_mean": 914.392,
+        "return_std": 172.806
+      },
+      {
+        "step": 125000,
+        "return_mean": 1144.431,
+        "return_std": 264.638
+      },
+      {
+        "step": 150000,
+        "return_mean": 1256.311,
+        "return_std": 428.939
+      }
+    ]
+  },
+  "video_relpath": "videos/halfcheetah-2x3_edfd122b.mp4",
+  "checkpoint_relpath": "checkpoints/halfcheetah-2x3_edfd122b.zip"
+}

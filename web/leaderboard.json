@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-12-12T16:13:21.270474+00:00",
+  "generated_at": "2026-12-12T17:00:47.273120+00:00",
   "tasks": {
     "halfcheetah-2x3": {
       "task_id": "halfcheetah-2x3",
@@ -1223,6 +1223,93 @@
         "rank": 8
       },
       {
+        "run_id": "halfcheetah-2x3_edfd122b",
+        "created_at": "2026-12-12T17:00:47.252854+00:00",
+        "task_id": "halfcheetah-2x3",
+        "method_name": "ISAC-150k",
+        "info_class": "DTDE",
+        "model_based": false,
+        "parameter_sharing": false,
+        "declared_training_steps": 150000,
+        "privileged_obs": "none",
+        "privileged_reward": "centralized",
+        "critic_type": "independent",
+        "communication": "none",
+        "regime": "off_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0003,
+          "hidden_dim": 256,
+          "batch_size": 256,
+          "buffer_size": 200000,
+          "tau": 0.005,
+          "gamma": 0.99,
+          "train_freq": 4,
+          "learning_starts": 5000
+        },
+        "track": "track1",
+        "code_link": "examples/train_masac.py",
+        "notes": "Independent Soft Actor-Critic (DTDE) baseline with per-agent local critics.",
+        "is_recurrent": false,
+        "env_spec_version": "gymnasium-robotics==1.4.2|mujoco==4.1.0|gymnasium==1.4.0",
+        "bench_p95_ms": 0.013,
+        "iqm": 1376.998,
+        "iqm_ci_low": 1089.535,
+        "iqm_ci_high": 1780.31,
+        "mean": 1299.562,
+        "median": 1320.023,
+        "std": 516.766,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/halfcheetah-2x3_edfd122b.mp4",
+        "checkpoint_url": "checkpoints/halfcheetah-2x3_edfd122b.zip",
+        "curve_auc": 485.059,
+        "training_curve": {
+          "verified": false,
+          "max_step": 150000,
+          "auc": 485.059,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": -167.469,
+              "return_std": 87.96
+            },
+            {
+              "step": 25000,
+              "return_mean": -26.922,
+              "return_std": 7.683
+            },
+            {
+              "step": 50000,
+              "return_mean": 135.843,
+              "return_std": 121.901
+            },
+            {
+              "step": 75000,
+              "return_mean": 198.19,
+              "return_std": 57.22
+            },
+            {
+              "step": 100000,
+              "return_mean": 914.392,
+              "return_std": 172.806
+            },
+            {
+              "step": 125000,
+              "return_mean": 1144.431,
+              "return_std": 264.638
+            },
+            {
+              "step": 150000,
+              "return_mean": 1256.311,
+              "return_std": 428.939
+            }
+          ]
+        },
+        "rank": 9
+      },
+      {
         "run_id": "halfcheetah-2x3_b39190d1",
         "created_at": "2026-12-07T14:30:42.167609+00:00",
         "task_id": "halfcheetah-2x3",
@@ -1329,7 +1416,7 @@
             }
           ]
         },
-        "rank": 9
+        "rank": 10
       },
       {
         "run_id": "halfcheetah-2x3_4bb5dd37",
@@ -1369,7 +1456,7 @@
         "checkpoint_url": "checkpoints/halfcheetah-2x3_4bb5dd37.zip",
         "curve_auc": null,
         "training_curve": null,
-        "rank": 10
+        "rank": 11
       }
     ],
     "halfcheetah-6x1": [
