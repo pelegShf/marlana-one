@@ -1,0 +1,279 @@
+{
+  "run_id": "lbf-8x8-2p-2f-coop_bf1cc824",
+  "created_at": "2026-12-12T13:50:11.297767+00:00",
+  "meta": {
+    "method_name": "MAPPO-Shared-4M",
+    "info_class": "CTDE",
+    "parameter_sharing": true,
+    "declared_training_steps": 4000000,
+    "privileged_obs": "global_state",
+    "privileged_reward": "centralized",
+    "critic_type": "centralized_asym_ac",
+    "communication": "none",
+    "regime": "on_policy",
+    "tuning_mode": "fixed_suite",
+    "hyperparams": {
+      "lr": 0.0005,
+      "hidden_dim": 256,
+      "gamma": 0.99,
+      "share_params": true,
+      "num_envs": 16,
+      "rollout_len": 64,
+      "ppo_epochs": 4,
+      "clip_eps": 0.2,
+      "entropy_start": 0.04
+    },
+    "code_link": "examples/train_discrete.py",
+    "training_logs_link": "",
+    "track": "track1",
+    "notes": "Vectorized discrete Categorical MAPPO with centralized critic."
+  },
+  "evaluation": {
+    "task_id": "lbf-8x8-2p-2f-coop",
+    "env_spec_version": "lbforaging==2.0.0",
+    "seeds": [
+      20000,
+      20001,
+      20002,
+      20003,
+      20004,
+      20005,
+      20006,
+      20007,
+      20008,
+      20009,
+      20010,
+      20011,
+      20012,
+      20013,
+      20014,
+      20015
+    ],
+    "max_episode_steps": 50,
+    "wall_time_seconds": 0.404,
+    "summary": {
+      "iqm": 1.0,
+      "iqm_ci_low": 1.0,
+      "iqm_ci_high": 1.0,
+      "mean": 0.9166666666666666,
+      "mean_ci_low": 0.8125,
+      "mean_ci_high": 1.0,
+      "median": 1.0,
+      "median_ci_low": 1.0,
+      "median_ci_high": 1.0,
+      "std": 0.2763853991962833,
+      "min_return": 0.0,
+      "max_return": 1.0,
+      "num_copies": 3,
+      "episodes_per_copy": 16,
+      "total_episodes": 48
+    },
+    "copies": [
+      {
+        "copy_name": "copy_0",
+        "is_shared": true,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "eab38f9221c5f3907fd672a0c839d4c28487bcb4eb80a46fcfd6ae88098645b5",
+          "agent_1": "eab38f9221c5f3907fd672a0c839d4c28487bcb4eb80a46fcfd6ae88098645b5"
+        },
+        "bench_p95_ms": 0.0183,
+        "max_observed_step_ms": 0.0627,
+        "episode_returns": [
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "episode_lengths": [
+          50,
+          9,
+          9,
+          9,
+          15,
+          7,
+          18,
+          13,
+          8,
+          10,
+          14,
+          12,
+          21,
+          8,
+          50,
+          6
+        ]
+      },
+      {
+        "copy_name": "copy_1",
+        "is_shared": true,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "34974cdfbd268e091b5969c00d0f35a859533d0327eb0150b248824e6c7fcc78",
+          "agent_1": "34974cdfbd268e091b5969c00d0f35a859533d0327eb0150b248824e6c7fcc78"
+        },
+        "bench_p95_ms": 0.0095,
+        "max_observed_step_ms": 0.0686,
+        "episode_returns": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "episode_lengths": [
+          11,
+          7,
+          8,
+          10,
+          17,
+          8,
+          12,
+          15,
+          8,
+          9,
+          12,
+          13,
+          17,
+          12,
+          14,
+          8
+        ]
+      },
+      {
+        "copy_name": "copy_2",
+        "is_shared": true,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "221bfccb88e0cdddf545942ab81f689c0df58d64d3a787699df7440316671b70",
+          "agent_1": "221bfccb88e0cdddf545942ab81f689c0df58d64d3a787699df7440316671b70"
+        },
+        "bench_p95_ms": 0.0092,
+        "max_observed_step_ms": 0.0558,
+        "episode_returns": [
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "episode_lengths": [
+          50,
+          7,
+          8,
+          10,
+          17,
+          9,
+          12,
+          17,
+          8,
+          12,
+          12,
+          50,
+          17,
+          12,
+          14,
+          8
+        ]
+      }
+    ]
+  },
+  "training_curve": {
+    "verified": false,
+    "max_step": 4000768,
+    "auc": 0.706,
+    "points": [
+      {
+        "step": 0,
+        "return_mean": 0.0,
+        "return_std": 0.0
+      },
+      {
+        "step": 400384,
+        "return_mean": 0.0,
+        "return_std": 0.0
+      },
+      {
+        "step": 800768,
+        "return_mean": 0.458,
+        "return_std": 0.328
+      },
+      {
+        "step": 1201152,
+        "return_mean": 0.667,
+        "return_std": 0.212
+      },
+      {
+        "step": 1601536,
+        "return_mean": 0.854,
+        "return_std": 0.029
+      },
+      {
+        "step": 2001920,
+        "return_mean": 0.917,
+        "return_std": 0.118
+      },
+      {
+        "step": 2402304,
+        "return_mean": 0.917,
+        "return_std": 0.059
+      },
+      {
+        "step": 2802688,
+        "return_mean": 0.896,
+        "return_std": 0.147
+      },
+      {
+        "step": 3203072,
+        "return_mean": 0.958,
+        "return_std": 0.059
+      },
+      {
+        "step": 3603456,
+        "return_mean": 0.917,
+        "return_std": 0.118
+      },
+      {
+        "step": 4000768,
+        "return_mean": 0.958,
+        "return_std": 0.059
+      }
+    ]
+  },
+  "video_relpath": "videos/lbf-8x8-2p-2f-coop_bf1cc824.mp4",
+  "checkpoint_relpath": "checkpoints/lbf-8x8-2p-2f-coop_bf1cc824.zip"
+}

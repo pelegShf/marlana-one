@@ -1,0 +1,279 @@
+{
+  "run_id": "lbf-8x8-2p-2f-coop_f0c461d7",
+  "created_at": "2026-12-12T14:30:32.588697+00:00",
+  "meta": {
+    "method_name": "MAPPO-4M",
+    "info_class": "CTDE",
+    "parameter_sharing": false,
+    "declared_training_steps": 4000000,
+    "privileged_obs": "global_state",
+    "privileged_reward": "centralized",
+    "critic_type": "centralized_asym_ac",
+    "communication": "none",
+    "regime": "on_policy",
+    "tuning_mode": "fixed_suite",
+    "hyperparams": {
+      "lr": 0.0005,
+      "hidden_dim": 256,
+      "gamma": 0.99,
+      "share_params": false,
+      "num_envs": 16,
+      "rollout_len": 64,
+      "ppo_epochs": 4,
+      "clip_eps": 0.2,
+      "entropy_start": 0.04
+    },
+    "code_link": "examples/train_discrete.py",
+    "training_logs_link": "",
+    "track": "track1",
+    "notes": "Vectorized discrete Categorical MAPPO with centralized critic."
+  },
+  "evaluation": {
+    "task_id": "lbf-8x8-2p-2f-coop",
+    "env_spec_version": "lbforaging==2.0.0",
+    "seeds": [
+      20000,
+      20001,
+      20002,
+      20003,
+      20004,
+      20005,
+      20006,
+      20007,
+      20008,
+      20009,
+      20010,
+      20011,
+      20012,
+      20013,
+      20014,
+      20015
+    ],
+    "max_episode_steps": 50,
+    "wall_time_seconds": 0.385,
+    "summary": {
+      "iqm": 1.0,
+      "iqm_ci_low": 1.0,
+      "iqm_ci_high": 1.0,
+      "mean": 0.9270833333333334,
+      "mean_ci_low": 0.8541666666666666,
+      "mean_ci_high": 0.9895833333333334,
+      "median": 1.0,
+      "median_ci_low": 1.0,
+      "median_ci_high": 1.0,
+      "std": 0.24978289183920416,
+      "min_return": 0.0,
+      "max_return": 1.0,
+      "num_copies": 3,
+      "episodes_per_copy": 16,
+      "total_episodes": 48
+    },
+    "copies": [
+      {
+        "copy_name": "copy_0",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "17ced3e1329436e3bfe2b88ff8c915f505782f672ae53dc8bc092b19df7123b9",
+          "agent_1": "184abbc5860fa1dec58d08a6305ea74d014d4715d6f23898b4c808246612b1f2"
+        },
+        "bench_p95_ms": 0.0085,
+        "max_observed_step_ms": 0.1705,
+        "episode_returns": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "episode_lengths": [
+          12,
+          13,
+          9,
+          9,
+          13,
+          7,
+          17,
+          15,
+          8,
+          10,
+          16,
+          10,
+          23,
+          50,
+          13,
+          10
+        ]
+      },
+      {
+        "copy_name": "copy_1",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "ba7bf1ddb1ec2f80ac58d069b5710372b3e771604e35088e36d6d0024514cd6e",
+          "agent_1": "68181d5dd37882f33ab14d4064bec742dc93a82412663c138ae949743fdd34bf"
+        },
+        "bench_p95_ms": 0.0076,
+        "max_observed_step_ms": 0.0122,
+        "episode_returns": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "episode_lengths": [
+          15,
+          7,
+          11,
+          10,
+          19,
+          9,
+          12,
+          15,
+          50,
+          13,
+          13,
+          13,
+          13,
+          12,
+          16,
+          8
+        ]
+      },
+      {
+        "copy_name": "copy_2",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "de4aad6eedb17e115072dd7c0c0edc44c2ff05aa0636d3d815b399a77b147e9d",
+          "agent_1": "3034fa0cebded99b38106abe1313f0545eec9c29464ff776e310bb4789bea9b7"
+        },
+        "bench_p95_ms": 0.0079,
+        "max_observed_step_ms": 0.0275,
+        "episode_returns": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          0.5,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "episode_lengths": [
+          13,
+          9,
+          8,
+          7,
+          15,
+          8,
+          16,
+          50,
+          8,
+          10,
+          16,
+          50,
+          17,
+          10,
+          11,
+          10
+        ]
+      }
+    ]
+  },
+  "training_curve": {
+    "verified": false,
+    "max_step": 4000768,
+    "auc": 0.572,
+    "points": [
+      {
+        "step": 0,
+        "return_mean": 0.0,
+        "return_std": 0.0
+      },
+      {
+        "step": 400384,
+        "return_mean": 0.0,
+        "return_std": 0.0
+      },
+      {
+        "step": 800768,
+        "return_mean": 0.042,
+        "return_std": 0.059
+      },
+      {
+        "step": 1201152,
+        "return_mean": 0.354,
+        "return_std": 0.369
+      },
+      {
+        "step": 1601536,
+        "return_mean": 0.562,
+        "return_std": 0.234
+      },
+      {
+        "step": 2001920,
+        "return_mean": 0.812,
+        "return_std": 0.051
+      },
+      {
+        "step": 2402304,
+        "return_mean": 0.896,
+        "return_std": 0.106
+      },
+      {
+        "step": 2802688,
+        "return_mean": 0.938,
+        "return_std": 0.051
+      },
+      {
+        "step": 3203072,
+        "return_mean": 0.812,
+        "return_std": 0.051
+      },
+      {
+        "step": 3603456,
+        "return_mean": 0.833,
+        "return_std": 0.059
+      },
+      {
+        "step": 4000768,
+        "return_mean": 0.938,
+        "return_std": 0.051
+      }
+    ]
+  },
+  "video_relpath": "videos/lbf-8x8-2p-2f-coop_f0c461d7.mp4",
+  "checkpoint_relpath": "checkpoints/lbf-8x8-2p-2f-coop_f0c461d7.zip"
+}
