@@ -1326,8 +1326,28 @@
 
   <footer class="container footer">
     <span>MARLana One — Reliable Benchmarks for MARL</span>
-    <span class="footer-sub">Pinned environments · Deterministic seeds · Reproducible runs</span>
+    <span class="footer-sub">
+      <a href="https://github.com/pelegShf/marlana-one" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">GitHub</a>
+      ·
+      <button id="citeToggleBtn" type="button" style="background:none;border:none;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;">Cite (BibTeX)</button>
+      · Pinned ONNX contract · Deterministic seeds
+    </span>
   </footer>
+  <div class="container" id="citeBox" style="display:none;margin-bottom:40px;">
+    <div style="border:1px solid var(--border);background:var(--surface);padding:16px 20px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <span style="font-size:12px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--muted);">BibTeX Citation</span>
+        <button class="btn-ghost" id="copyBibtexBtn" type="button" style="font-size:12px;padding:4px 10px;">Copy BibTeX</button>
+      </div>
+      <pre id="bibtexCode" style="margin:0;font-family:var(--mono);font-size:12px;line-height:1.5;overflow-x:auto;color:var(--ink);">@misc{shefi2026marlanaone,
+  title  = {MARLana One: Reproducible ONNX-Verified Benchmarks for Multi-Agent Reinforcement Learning},
+  author = {Shefi, Peleg},
+  year   = {2026},
+  url    = {https://pelegshf.github.io/marlana-one/},
+  note   = {GitHub repository: https://github.com/pelegShf/marlana-one}
+}</pre>
+    </div>
+  </div>
 
 <script>
 (function () {
@@ -2166,6 +2186,24 @@
           </td>
         </tr>`;
     }
+  }
+
+  const citeToggleBtn = document.getElementById('citeToggleBtn');
+  const citeBox = document.getElementById('citeBox');
+  const copyBibtexBtn = document.getElementById('copyBibtexBtn');
+  const bibtexCode = document.getElementById('bibtexCode');
+  if (citeToggleBtn && citeBox) {
+    citeToggleBtn.addEventListener('click', () => {
+      const show = citeBox.style.display === 'none';
+      citeBox.style.display = show ? 'block' : 'none';
+      if (show) citeBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  }
+  if (copyBibtexBtn && bibtexCode) {
+    copyBibtexBtn.addEventListener('click', () => {
+      navigator.clipboard?.writeText(bibtexCode.textContent).catch(() => {});
+      flashCopied(copyBibtexBtn, 'Copy BibTeX');
+    });
   }
 
   init();
