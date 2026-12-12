@@ -1615,26 +1615,12 @@
     `).join('');
 
     const visibleTasks = getFilteredTaskIds();
-    if (visibleTasks.length > 6) {
-      els.taskTabs.style.display = 'none';
-      els.taskSelect.style.display = 'inline-block';
-      els.taskSelect.innerHTML = visibleTasks.map((tid) => {
-        const count = (DATA.leaderboard[tid] || []).length;
-        return `<option value="${esc(tid)}" ${tid === ACTIVE_TASK ? 'selected' : ''}>${esc(tid)}${count > 0 ? ` (${count})` : ''}</option>`;
-      }).join('');
-    } else {
-      els.taskSelect.style.display = 'none';
-      els.taskTabs.style.display = 'flex';
-      els.taskTabs.innerHTML = visibleTasks.map((tid) => {
-        const count = (DATA.leaderboard[tid] || []).length;
-        const active = tid === ACTIVE_TASK;
-        return `
-          <button class="task-tab ${active ? 'active' : ''}" data-task="${esc(tid)}" role="tab" aria-selected="${active}" type="button">
-            ${esc(tid)}${count > 0 ? ` <span class="count">(${count})</span>` : ''}
-          </button>
-        `;
-      }).join('');
-    }
+    els.taskTabs.style.display = 'none';
+    els.taskSelect.style.display = 'inline-block';
+    els.taskSelect.innerHTML = visibleTasks.map((tid) => {
+      const count = (DATA.leaderboard[tid] || []).length;
+      return `<option value="${esc(tid)}" ${tid === ACTIVE_TASK ? 'selected' : ''}>${esc(tid)}${count > 0 ? ` (${count})` : ''}</option>`;
+    }).join('');
   }
 
   function renderProtoTag(field, val) {
