@@ -1,12 +1,12 @@
 {
-  "run_id": "lbf-8x8-3p-3f_6dbf18fd",
-  "created_at": "2026-12-12T03:57:36.129811+00:00",
+  "run_id": "lbf-8x8-3p-3f_192b960b",
+  "created_at": "2026-12-12T09:04:27.299918+00:00",
   "meta": {
-    "method_name": "VDN-200k",
+    "method_name": "QMIX-Shared-1M",
     "info_class": "CTDE",
-    "parameter_sharing": false,
-    "declared_training_steps": 200000,
-    "privileged_obs": "none",
+    "parameter_sharing": true,
+    "declared_training_steps": 1000000,
+    "privileged_obs": "global_state",
     "privileged_reward": "centralized",
     "critic_type": "value_mixing",
     "communication": "none",
@@ -16,15 +16,17 @@
       "lr": 0.0005,
       "hidden_dim": 128,
       "gamma": 0.99,
-      "batch_size": 128,
-      "buffer_size": 50000,
+      "share_params": true,
+      "n_step": 5,
+      "batch_size": 256,
+      "buffer_size": 100000,
       "tau": 0.005,
-      "train_freq": 2
+      "train_freq": 4
     },
     "code_link": "examples/train_discrete.py",
     "training_logs_link": "",
     "track": "track1",
-    "notes": "Additive Value-Decomposition Network (VDN) with per-agent Double-DQN."
+    "notes": "Monotonic QMIX value mixing with n-step Double-DQN."
   },
   "evaluation": {
     "task_id": "lbf-8x8-3p-3f",
@@ -48,18 +50,18 @@
       20015
     ],
     "max_episode_steps": 50,
-    "wall_time_seconds": 0.563,
+    "wall_time_seconds": 0.56,
     "summary": {
-      "iqm": 0.004629629629629629,
+      "iqm": 0.0,
       "iqm_ci_low": 0.0,
-      "iqm_ci_high": 0.05833333333333333,
-      "mean": 0.06784060846560847,
-      "mean_ci_low": 0.02677827380952382,
-      "mean_ci_high": 0.117797619047619,
+      "iqm_ci_high": 0.0,
+      "mean": 0.02847222222222222,
+      "mean_ci_low": 0.0,
+      "mean_ci_high": 0.06805555555555555,
       "median": 0.0,
       "median_ci_low": 0.0,
       "median_ci_high": 0.0,
-      "std": 0.12966984477532706,
+      "std": 0.09930069918195285,
       "min_return": 0.0,
       "max_return": 0.5,
       "num_copies": 3,
@@ -69,26 +71,26 @@
     "copies": [
       {
         "copy_name": "copy_0",
-        "is_shared": false,
+        "is_shared": true,
         "is_recurrent": false,
         "file_hashes": {
-          "agent_0": "c3361655025602b2ea0ab1f743eed930481f71557eafae076ef185f557e06447",
-          "agent_1": "b127fc59de652ef88bc1c5b710e383710a251b7b43c0a2c85bd1fbe938b396dd",
-          "agent_2": "cb6ea66d43703d9bea181aec8a64db05f6c5ae5ecf7d1fd1aca1493d27e08361"
+          "agent_0": "40ad513e8e15db625720375816ad86d18957d48cdf089ec197873d2aaefb9014",
+          "agent_1": "40ad513e8e15db625720375816ad86d18957d48cdf089ec197873d2aaefb9014",
+          "agent_2": "40ad513e8e15db625720375816ad86d18957d48cdf089ec197873d2aaefb9014"
         },
-        "bench_p95_ms": 0.0094,
-        "max_observed_step_ms": 0.1759,
+        "bench_p95_ms": 0.0085,
+        "max_observed_step_ms": 0.1386,
         "episode_returns": [
           0.0,
           0.0,
           0.0,
           0.0,
-          0.16666666666666666,
-          0.5,
           0.0,
           0.0,
           0.0,
-          0.2,
+          0.0,
+          0.0,
+          0.0,
           0.0,
           0.0,
           0.0,
@@ -117,28 +119,28 @@
       },
       {
         "copy_name": "copy_1",
-        "is_shared": false,
+        "is_shared": true,
         "is_recurrent": false,
         "file_hashes": {
-          "agent_0": "b651cd585015591cf599923b8b2019979925a7e509a63741a8d89cd23d370d37",
-          "agent_1": "c2f200e73fda552aef48c43f4252c0450e6da3a40ac8fb91446fcd6bd532e6bc",
-          "agent_2": "128d966ad3776c901b85f9c525fab08b57e6acbed14ff9e0815e397a3804821f"
+          "agent_0": "e073a50446ec27ef900bd9c082232bd4227b1e9ba8384e5b050a32640691aff6",
+          "agent_1": "e073a50446ec27ef900bd9c082232bd4227b1e9ba8384e5b050a32640691aff6",
+          "agent_2": "e073a50446ec27ef900bd9c082232bd4227b1e9ba8384e5b050a32640691aff6"
         },
-        "bench_p95_ms": 0.0065,
-        "max_observed_step_ms": 0.1669,
+        "bench_p95_ms": 0.0079,
+        "max_observed_step_ms": 0.1272,
         "episode_returns": [
           0.0,
           0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.3333333333333333,
+          0.0,
+          0.0,
+          0.0,
           0.2,
-          0.16666666666666666,
-          0.16666666666666666,
-          0.5,
           0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.4,
-          0.25,
+          0.3333333333333333,
           0.0,
           0.0,
           0.0,
@@ -165,25 +167,25 @@
       },
       {
         "copy_name": "copy_2",
-        "is_shared": false,
+        "is_shared": true,
         "is_recurrent": false,
         "file_hashes": {
-          "agent_0": "c9acb8f56f3c0b24f45b5dc38b455f19c2bf1c8bd7d17d95af7c588a959edb67",
-          "agent_1": "76b16a32d6b227fd0f1df990e54542a0868b3553781f3d72a7a603319f81cd47",
-          "agent_2": "a1c60e7ff813f23db4630279b01641908112745150bc1baa3161ac28dbe76a9e"
+          "agent_0": "4515fe1f6cf70f3fe39101700d73b105c69e28951176c8964e322f10993e33d4",
+          "agent_1": "4515fe1f6cf70f3fe39101700d73b105c69e28951176c8964e322f10993e33d4",
+          "agent_2": "4515fe1f6cf70f3fe39101700d73b105c69e28951176c8964e322f10993e33d4"
         },
-        "bench_p95_ms": 0.0064,
-        "max_observed_step_ms": 0.1717,
+        "bench_p95_ms": 0.0078,
+        "max_observed_step_ms": 0.0152,
         "episode_returns": [
           0.0,
           0.0,
           0.0,
           0.0,
           0.0,
-          0.16666666666666666,
-          0.14285714285714285,
-          0.1111111111111111,
-          0.2857142857142857,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
           0.0,
           0.0,
           0.0,
@@ -215,56 +217,66 @@
   },
   "training_curve": {
     "verified": false,
-    "max_step": 200000,
-    "auc": 0.016,
+    "max_step": 1000000,
+    "auc": 0.02,
     "points": [
       {
         "step": 0,
-        "return_mean": 0.0,
-        "return_std": 0.0
-      },
-      {
-        "step": 25000,
-        "return_mean": 0.031,
-        "return_std": 0.022
-      },
-      {
-        "step": 50000,
-        "return_mean": 0.02,
-        "return_std": 0.02
-      },
-      {
-        "step": 75000,
-        "return_mean": 0.005,
-        "return_std": 0.007
-      },
-      {
-        "step": 100000,
-        "return_mean": 0.005,
-        "return_std": 0.007
-      },
-      {
-        "step": 125000,
-        "return_mean": 0.0,
-        "return_std": 0.0
-      },
-      {
-        "step": 150000,
-        "return_mean": 0.016,
-        "return_std": 0.013
-      },
-      {
-        "step": 175000,
         "return_mean": 0.019,
         "return_std": 0.015
       },
       {
+        "step": 100000,
+        "return_mean": 0.029,
+        "return_std": 0.041
+      },
+      {
         "step": 200000,
-        "return_mean": 0.064,
+        "return_mean": 0.024,
+        "return_std": 0.021
+      },
+      {
+        "step": 300000,
+        "return_mean": 0.021,
+        "return_std": 0.015
+      },
+      {
+        "step": 400000,
+        "return_mean": 0.0,
+        "return_std": 0.0
+      },
+      {
+        "step": 500000,
+        "return_mean": 0.038,
         "return_std": 0.034
+      },
+      {
+        "step": 600000,
+        "return_mean": 0.042,
+        "return_std": 0.015
+      },
+      {
+        "step": 700000,
+        "return_mean": 0.019,
+        "return_std": 0.002
+      },
+      {
+        "step": 800000,
+        "return_mean": 0.0,
+        "return_std": 0.0
+      },
+      {
+        "step": 900000,
+        "return_mean": 0.0,
+        "return_std": 0.0
+      },
+      {
+        "step": 1000000,
+        "return_mean": 0.033,
+        "return_std": 0.013
       }
     ]
   },
-  "video_relpath": "videos/lbf-8x8-3p-3f_6dbf18fd.mp4",
-  "checkpoint_relpath": "checkpoints/lbf-8x8-3p-3f_6dbf18fd.zip"
+  "video_relpath": "videos/lbf-8x8-3p-3f_192b960b.mp4",
+  "checkpoint_relpath": "checkpoints/lbf-8x8-3p-3f_192b960b.zip"
 }
