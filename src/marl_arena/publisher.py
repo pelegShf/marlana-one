@@ -30,7 +30,8 @@ def build_leaderboard_payload(store: LocalRunStore) -> dict[str, Any]:
             "created_at": run.created_at,
             "task_id": task_id,
             "method_name": run.meta.method_name,
-            "info_class": run.meta.info_class or "IL",
+            "info_class": "DTDE" if (run.meta.info_class or "DTDE") == "IL" else (run.meta.info_class or "DTDE"),
+            "model_based": bool(getattr(run.meta, "model_based", False)),
             "parameter_sharing": bool(
                 any(c.get("is_shared", False) for c in copies)
                 if copies

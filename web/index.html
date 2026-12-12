@@ -1582,8 +1582,8 @@
       els.familyFilterWrap.style.display = 'none';
     }
 
-    els.infoFilters.innerHTML = ['all', 'CTDE', 'IL'].map((cls) => `
-      <button class="chip ${cls === ACTIVE_INFO ? 'active' : ''}" data-info="${cls}" type="button">${cls === 'all' ? 'All' : cls}</button>
+    els.infoFilters.innerHTML = ['all', 'CTDE', 'DTDE'].map((cls) => `
+      <button class="chip ${cls === ACTIVE_INFO ? 'active' : ''}" data-info="${cls}" type="button" title="${cls === 'DTDE' ? 'Decentralized Training, Decentralized Execution (Independent Learning)' : cls === 'CTDE' ? 'Centralized Training, Decentralized Execution' : 'All paradigms'}">${cls === 'all' ? 'All' : cls}</button>
     `).join('');
 
     els.tuningFilters.innerHTML = [
@@ -1712,6 +1712,7 @@
     els.resultsBody.innerHTML = pageRows.map((r) => {
       const badges = [];
       if (r.is_recurrent) badges.push('RNN');
+      if (r.model_based) badges.push('Model-Based');
       if (r.track === 'track2') badges.push('Verified');
       const isSelected = r.run_id === SELECTED_RUN_ID;
       const isExpanded = r.run_id === EXPANDED_RUN_ID;

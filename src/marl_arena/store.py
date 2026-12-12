@@ -26,7 +26,8 @@ class SubmissionMeta(BaseModel):
     """Submission metadata; execution-time fields are auto-detected from ONNX."""
 
     method_name: str = Field(..., min_length=1, max_length=100)
-    info_class: Literal["IL", "CTDE"] | None = None
+    info_class: Literal["DTDE", "IL", "CTDE", "CTCE"] | None = None
+    model_based: bool = False
     parameter_sharing: bool | None = None
     declared_training_steps: int | None = Field(default=None, ge=0)
     # Orthogonal MARL protocol axes for spotting research openings (training-time optional)
@@ -113,7 +114,9 @@ class LocalRunStore:
             ):
                 updates["info_class"] = "CTDE"
             else:
-                updates["info_class"] = "IL"
+                updates["info_class"] = "DTDE"
+        elif meta.info_class == "IL":
+            updates["info_class"] = "DTDE"
 
         resolved_meta = meta.model_copy(update=updates)
 
