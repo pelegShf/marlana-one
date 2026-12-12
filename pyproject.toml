@@ -19,6 +19,7 @@ dependencies = [
     "imageio-ffmpeg>=0.8.2",
     "mpe2>=1.2.0",
     "vmas>=1.5.2",
+    "lbforaging>=2.0.0",
 ]
 
 [project.scripts]

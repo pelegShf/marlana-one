@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-12-11T22:12:51.386985+00:00",
+  "generated_at": "2026-12-12T04:16:15.522423+00:00",
   "tasks": {
     "halfcheetah-2x3": {
       "task_id": "halfcheetah-2x3",
@@ -295,6 +295,59 @@
       "supports_render": true,
       "metadata": {
         "scenario": "transport"
+      }
+    },
+    "lbf-8x8-2p-2f-coop": {
+      "task_id": "lbf-8x8-2p-2f-coop",
+      "family": "lbf",
+      "description": "Level-Based Foraging 8x8 (2 agents, 2 cooperative foods, discrete actions)",
+      "num_agents": 2,
+      "agents": [
+        "agent_0",
+        "agent_1"
+      ],
+      "obs_dims": [
+        12,
+        12
+      ],
+      "action_dims": [
+        6,
+        6
+      ],
+      "max_episode_steps": 50,
+      "global_state_dim": 24,
+      "is_homogeneous": true,
+      "supports_render": true,
+      "metadata": {
+        "gym_id": "Foraging-8x8-2p-2f-coop-v3"
+      }
+    },
+    "lbf-8x8-3p-3f": {
+      "task_id": "lbf-8x8-3p-3f",
+      "family": "lbf",
+      "description": "Level-Based Foraging 8x8 (3 agents, 3 foods, discrete cooperative grid)",
+      "num_agents": 3,
+      "agents": [
+        "agent_0",
+        "agent_1",
+        "agent_2"
+      ],
+      "obs_dims": [
+        18,
+        18,
+        18
+      ],
+      "action_dims": [
+        6,
+        6,
+        6
+      ],
+      "max_episode_steps": 50,
+      "global_state_dim": 54,
+      "is_homogeneous": true,
+      "supports_render": true,
+      "metadata": {
+        "gym_id": "Foraging-8x8-3p-3f-v3"
       }
     }
   },
@@ -3733,6 +3786,960 @@
           ]
         },
         "rank": 2
+      }
+    ],
+    "lbf-8x8-2p-2f-coop": [
+      {
+        "run_id": "lbf-8x8-2p-2f-coop_01d41e6d",
+        "created_at": "2026-12-12T03:59:45.509601+00:00",
+        "task_id": "lbf-8x8-2p-2f-coop",
+        "method_name": "MAPPO-200k",
+        "info_class": "CTDE",
+        "parameter_sharing": false,
+        "declared_training_steps": 200000,
+        "privileged_obs": "global_state",
+        "privileged_reward": "centralized",
+        "critic_type": "centralized_asym_ac",
+        "communication": "none",
+        "regime": "on_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0005,
+          "hidden_dim": 128,
+          "gamma": 0.99,
+          "rollout_steps": 1000,
+          "ppo_epochs": 4,
+          "clip_eps": 0.2,
+          "entropy_coef": 0.02
+        },
+        "track": "track1",
+        "code_link": "examples/train_discrete.py",
+        "notes": "Discrete Categorical MAPPO with centralized value critic.",
+        "is_recurrent": false,
+        "env_spec_version": "lbforaging==2.0.0",
+        "bench_p95_ms": 0.007,
+        "iqm": 0.0,
+        "iqm_ci_low": 0.0,
+        "iqm_ci_high": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/lbf-8x8-2p-2f-coop_01d41e6d.mp4",
+        "checkpoint_url": "checkpoints/lbf-8x8-2p-2f-coop_01d41e6d.zip",
+        "curve_auc": 0.0,
+        "training_curve": {
+          "verified": false,
+          "max_step": 200000,
+          "auc": 0.0,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 25000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 50000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 75000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 100000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 125000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 150000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 175000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 200000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            }
+          ]
+        },
+        "rank": 1
+      },
+      {
+        "run_id": "lbf-8x8-2p-2f-coop_0d72ca76",
+        "created_at": "2026-12-12T03:50:06.841097+00:00",
+        "task_id": "lbf-8x8-2p-2f-coop",
+        "method_name": "VDN-200k",
+        "info_class": "CTDE",
+        "parameter_sharing": false,
+        "declared_training_steps": 200000,
+        "privileged_obs": "none",
+        "privileged_reward": "centralized",
+        "critic_type": "value_mixing",
+        "communication": "none",
+        "regime": "off_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0005,
+          "hidden_dim": 128,
+          "gamma": 0.99,
+          "batch_size": 128,
+          "buffer_size": 50000,
+          "tau": 0.005,
+          "train_freq": 2
+        },
+        "track": "track1",
+        "code_link": "examples/train_discrete.py",
+        "notes": "Additive Value-Decomposition Network (VDN) with per-agent Double-DQN.",
+        "is_recurrent": false,
+        "env_spec_version": "lbforaging==2.0.0",
+        "bench_p95_ms": 0.007,
+        "iqm": 0.0,
+        "iqm_ci_low": 0.0,
+        "iqm_ci_high": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/lbf-8x8-2p-2f-coop_0d72ca76.mp4",
+        "checkpoint_url": "checkpoints/lbf-8x8-2p-2f-coop_0d72ca76.zip",
+        "curve_auc": 0.0,
+        "training_curve": {
+          "verified": false,
+          "max_step": 200000,
+          "auc": 0.0,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 25000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 50000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 75000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 100000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 125000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 150000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 175000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 200000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            }
+          ]
+        },
+        "rank": 2
+      },
+      {
+        "run_id": "lbf-8x8-2p-2f-coop_4143e1ed",
+        "created_at": "2026-12-12T04:02:57.840628+00:00",
+        "task_id": "lbf-8x8-2p-2f-coop",
+        "method_name": "IPPO-200k",
+        "info_class": "IL",
+        "parameter_sharing": false,
+        "declared_training_steps": 200000,
+        "privileged_obs": "none",
+        "privileged_reward": "centralized",
+        "critic_type": "independent",
+        "communication": "none",
+        "regime": "on_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0005,
+          "hidden_dim": 128,
+          "gamma": 0.99,
+          "rollout_steps": 1000,
+          "ppo_epochs": 4,
+          "clip_eps": 0.2,
+          "entropy_coef": 0.02
+        },
+        "track": "track1",
+        "code_link": "examples/train_discrete.py",
+        "notes": "Discrete Categorical Independent PPO baseline.",
+        "is_recurrent": false,
+        "env_spec_version": "lbforaging==2.0.0",
+        "bench_p95_ms": 0.007,
+        "iqm": 0.0,
+        "iqm_ci_low": 0.0,
+        "iqm_ci_high": 0.0,
+        "mean": 0.01,
+        "median": 0.0,
+        "std": 0.071,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/lbf-8x8-2p-2f-coop_4143e1ed.mp4",
+        "checkpoint_url": "checkpoints/lbf-8x8-2p-2f-coop_4143e1ed.zip",
+        "curve_auc": 0.0,
+        "training_curve": {
+          "verified": false,
+          "max_step": 200000,
+          "auc": 0.0,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 25000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 50000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 75000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 100000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 125000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 150000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 175000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 200000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            }
+          ]
+        },
+        "rank": 3
+      },
+      {
+        "run_id": "lbf-8x8-2p-2f-coop_9800ecce",
+        "created_at": "2026-12-12T03:43:21.763219+00:00",
+        "task_id": "lbf-8x8-2p-2f-coop",
+        "method_name": "QMIX-200k",
+        "info_class": "CTDE",
+        "parameter_sharing": false,
+        "declared_training_steps": 200000,
+        "privileged_obs": "global_state",
+        "privileged_reward": "centralized",
+        "critic_type": "value_mixing",
+        "communication": "none",
+        "regime": "off_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0005,
+          "hidden_dim": 128,
+          "gamma": 0.99,
+          "batch_size": 128,
+          "buffer_size": 50000,
+          "tau": 0.005,
+          "train_freq": 2
+        },
+        "track": "track1",
+        "code_link": "examples/train_discrete.py",
+        "notes": "Monotonic QMIX value mixing with per-agent Double-DQN.",
+        "is_recurrent": false,
+        "env_spec_version": "lbforaging==2.0.0",
+        "bench_p95_ms": 0.008,
+        "iqm": 0.0,
+        "iqm_ci_low": 0.0,
+        "iqm_ci_high": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/lbf-8x8-2p-2f-coop_9800ecce.mp4",
+        "checkpoint_url": "checkpoints/lbf-8x8-2p-2f-coop_9800ecce.zip",
+        "curve_auc": 0.0,
+        "training_curve": {
+          "verified": false,
+          "max_step": 200000,
+          "auc": 0.0,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 25000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 50000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 75000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 100000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 125000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 150000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 175000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 200000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            }
+          ]
+        },
+        "rank": 4
+      },
+      {
+        "run_id": "lbf-8x8-2p-2f-coop_a8870e40",
+        "created_at": "2026-12-12T03:56:49.055193+00:00",
+        "task_id": "lbf-8x8-2p-2f-coop",
+        "method_name": "IQL-200k",
+        "info_class": "IL",
+        "parameter_sharing": false,
+        "declared_training_steps": 200000,
+        "privileged_obs": "none",
+        "privileged_reward": "centralized",
+        "critic_type": "independent",
+        "communication": "none",
+        "regime": "off_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0005,
+          "hidden_dim": 128,
+          "gamma": 0.99,
+          "batch_size": 128,
+          "buffer_size": 50000,
+          "tau": 0.005,
+          "train_freq": 2
+        },
+        "track": "track1",
+        "code_link": "examples/train_discrete.py",
+        "notes": "Independent Double-DQN baseline.",
+        "is_recurrent": false,
+        "env_spec_version": "lbforaging==2.0.0",
+        "bench_p95_ms": 0.007,
+        "iqm": 0.0,
+        "iqm_ci_low": 0.0,
+        "iqm_ci_high": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/lbf-8x8-2p-2f-coop_a8870e40.mp4",
+        "checkpoint_url": "checkpoints/lbf-8x8-2p-2f-coop_a8870e40.zip",
+        "curve_auc": 0.003,
+        "training_curve": {
+          "verified": false,
+          "max_step": 200000,
+          "auc": 0.003,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 25000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 50000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 75000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 100000,
+              "return_mean": 0.021,
+              "return_std": 0.029
+            },
+            {
+              "step": 125000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 150000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 175000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 200000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            }
+          ]
+        },
+        "rank": 5
+      }
+    ],
+    "lbf-8x8-3p-3f": [
+      {
+        "run_id": "lbf-8x8-3p-3f_6dbf18fd",
+        "created_at": "2026-12-12T03:57:36.129811+00:00",
+        "task_id": "lbf-8x8-3p-3f",
+        "method_name": "VDN-200k",
+        "info_class": "CTDE",
+        "parameter_sharing": false,
+        "declared_training_steps": 200000,
+        "privileged_obs": "none",
+        "privileged_reward": "centralized",
+        "critic_type": "value_mixing",
+        "communication": "none",
+        "regime": "off_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0005,
+          "hidden_dim": 128,
+          "gamma": 0.99,
+          "batch_size": 128,
+          "buffer_size": 50000,
+          "tau": 0.005,
+          "train_freq": 2
+        },
+        "track": "track1",
+        "code_link": "examples/train_discrete.py",
+        "notes": "Additive Value-Decomposition Network (VDN) with per-agent Double-DQN.",
+        "is_recurrent": false,
+        "env_spec_version": "lbforaging==2.0.0",
+        "bench_p95_ms": 0.009,
+        "iqm": 0.005,
+        "iqm_ci_low": 0.0,
+        "iqm_ci_high": 0.058,
+        "mean": 0.068,
+        "median": 0.0,
+        "std": 0.13,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/lbf-8x8-3p-3f_6dbf18fd.mp4",
+        "checkpoint_url": "checkpoints/lbf-8x8-3p-3f_6dbf18fd.zip",
+        "curve_auc": 0.016,
+        "training_curve": {
+          "verified": false,
+          "max_step": 200000,
+          "auc": 0.016,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 25000,
+              "return_mean": 0.031,
+              "return_std": 0.022
+            },
+            {
+              "step": 50000,
+              "return_mean": 0.02,
+              "return_std": 0.02
+            },
+            {
+              "step": 75000,
+              "return_mean": 0.005,
+              "return_std": 0.007
+            },
+            {
+              "step": 100000,
+              "return_mean": 0.005,
+              "return_std": 0.007
+            },
+            {
+              "step": 125000,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 150000,
+              "return_mean": 0.016,
+              "return_std": 0.013
+            },
+            {
+              "step": 175000,
+              "return_mean": 0.019,
+              "return_std": 0.015
+            },
+            {
+              "step": 200000,
+              "return_mean": 0.064,
+              "return_std": 0.034
+            }
+          ]
+        },
+        "rank": 1
+      },
+      {
+        "run_id": "lbf-8x8-3p-3f_15e531ce",
+        "created_at": "2026-12-12T03:47:27.128329+00:00",
+        "task_id": "lbf-8x8-3p-3f",
+        "method_name": "QMIX-200k",
+        "info_class": "CTDE",
+        "parameter_sharing": false,
+        "declared_training_steps": 200000,
+        "privileged_obs": "global_state",
+        "privileged_reward": "centralized",
+        "critic_type": "value_mixing",
+        "communication": "none",
+        "regime": "off_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0005,
+          "hidden_dim": 128,
+          "gamma": 0.99,
+          "batch_size": 128,
+          "buffer_size": 50000,
+          "tau": 0.005,
+          "train_freq": 2
+        },
+        "track": "track1",
+        "code_link": "examples/train_discrete.py",
+        "notes": "Monotonic QMIX value mixing with per-agent Double-DQN.",
+        "is_recurrent": false,
+        "env_spec_version": "lbforaging==2.0.0",
+        "bench_p95_ms": 0.016,
+        "iqm": 0.0,
+        "iqm_ci_low": 0.0,
+        "iqm_ci_high": 0.0,
+        "mean": 0.027,
+        "median": 0.0,
+        "std": 0.078,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/lbf-8x8-3p-3f_15e531ce.mp4",
+        "checkpoint_url": "checkpoints/lbf-8x8-3p-3f_15e531ce.zip",
+        "curve_auc": 0.024,
+        "training_curve": {
+          "verified": false,
+          "max_step": 200000,
+          "auc": 0.024,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 25000,
+              "return_mean": 0.017,
+              "return_std": 0.015
+            },
+            {
+              "step": 50000,
+              "return_mean": 0.041,
+              "return_std": 0.033
+            },
+            {
+              "step": 75000,
+              "return_mean": 0.05,
+              "return_std": 0.03
+            },
+            {
+              "step": 100000,
+              "return_mean": 0.016,
+              "return_std": 0.0
+            },
+            {
+              "step": 125000,
+              "return_mean": 0.016,
+              "return_std": 0.0
+            },
+            {
+              "step": 150000,
+              "return_mean": 0.021,
+              "return_std": 0.019
+            },
+            {
+              "step": 175000,
+              "return_mean": 0.021,
+              "return_std": 0.019
+            },
+            {
+              "step": 200000,
+              "return_mean": 0.028,
+              "return_std": 0.014
+            }
+          ]
+        },
+        "rank": 2
+      },
+      {
+        "run_id": "lbf-8x8-3p-3f_4723ae2d",
+        "created_at": "2026-12-12T04:07:47.171755+00:00",
+        "task_id": "lbf-8x8-3p-3f",
+        "method_name": "IQL-200k",
+        "info_class": "IL",
+        "parameter_sharing": false,
+        "declared_training_steps": 200000,
+        "privileged_obs": "none",
+        "privileged_reward": "centralized",
+        "critic_type": "independent",
+        "communication": "none",
+        "regime": "off_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0005,
+          "hidden_dim": 128,
+          "gamma": 0.99,
+          "batch_size": 128,
+          "buffer_size": 50000,
+          "tau": 0.005,
+          "train_freq": 2
+        },
+        "track": "track1",
+        "code_link": "examples/train_discrete.py",
+        "notes": "Independent Double-DQN baseline.",
+        "is_recurrent": false,
+        "env_spec_version": "lbforaging==2.0.0",
+        "bench_p95_ms": 0.007,
+        "iqm": 0.0,
+        "iqm_ci_low": 0.0,
+        "iqm_ci_high": 0.006,
+        "mean": 0.043,
+        "median": 0.0,
+        "std": 0.115,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/lbf-8x8-3p-3f_4723ae2d.mp4",
+        "checkpoint_url": "checkpoints/lbf-8x8-3p-3f_4723ae2d.zip",
+        "curve_auc": 0.026,
+        "training_curve": {
+          "verified": false,
+          "max_step": 200000,
+          "auc": 0.026,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 25000,
+              "return_mean": 0.021,
+              "return_std": 0.0
+            },
+            {
+              "step": 50000,
+              "return_mean": 0.024,
+              "return_std": 0.009
+            },
+            {
+              "step": 75000,
+              "return_mean": 0.023,
+              "return_std": 0.019
+            },
+            {
+              "step": 100000,
+              "return_mean": 0.058,
+              "return_std": 0.039
+            },
+            {
+              "step": 125000,
+              "return_mean": 0.024,
+              "return_std": 0.009
+            },
+            {
+              "step": 150000,
+              "return_mean": 0.024,
+              "return_std": 0.004
+            },
+            {
+              "step": 175000,
+              "return_mean": 0.024,
+              "return_std": 0.005
+            },
+            {
+              "step": 200000,
+              "return_mean": 0.018,
+              "return_std": 0.016
+            }
+          ]
+        },
+        "rank": 3
+      },
+      {
+        "run_id": "lbf-8x8-3p-3f_6b362240",
+        "created_at": "2026-12-12T04:16:15.514389+00:00",
+        "task_id": "lbf-8x8-3p-3f",
+        "method_name": "IPPO-200k",
+        "info_class": "IL",
+        "parameter_sharing": false,
+        "declared_training_steps": 200000,
+        "privileged_obs": "none",
+        "privileged_reward": "centralized",
+        "critic_type": "independent",
+        "communication": "none",
+        "regime": "on_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0005,
+          "hidden_dim": 128,
+          "gamma": 0.99,
+          "rollout_steps": 1000,
+          "ppo_epochs": 4,
+          "clip_eps": 0.2,
+          "entropy_coef": 0.02
+        },
+        "track": "track1",
+        "code_link": "examples/train_discrete.py",
+        "notes": "Discrete Categorical Independent PPO baseline.",
+        "is_recurrent": false,
+        "env_spec_version": "lbforaging==2.0.0",
+        "bench_p95_ms": 0.007,
+        "iqm": 0.0,
+        "iqm_ci_low": 0.0,
+        "iqm_ci_high": 0.018,
+        "mean": 0.052,
+        "median": 0.0,
+        "std": 0.127,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/lbf-8x8-3p-3f_6b362240.mp4",
+        "checkpoint_url": "checkpoints/lbf-8x8-3p-3f_6b362240.zip",
+        "curve_auc": 0.066,
+        "training_curve": {
+          "verified": false,
+          "max_step": 200000,
+          "auc": 0.066,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 25000,
+              "return_mean": 0.055,
+              "return_std": 0.009
+            },
+            {
+              "step": 50000,
+              "return_mean": 0.091,
+              "return_std": 0.017
+            },
+            {
+              "step": 75000,
+              "return_mean": 0.075,
+              "return_std": 0.029
+            },
+            {
+              "step": 100000,
+              "return_mean": 0.082,
+              "return_std": 0.038
+            },
+            {
+              "step": 125000,
+              "return_mean": 0.041,
+              "return_std": 0.019
+            },
+            {
+              "step": 150000,
+              "return_mean": 0.079,
+              "return_std": 0.021
+            },
+            {
+              "step": 175000,
+              "return_mean": 0.075,
+              "return_std": 0.032
+            },
+            {
+              "step": 200000,
+              "return_mean": 0.059,
+              "return_std": 0.01
+            }
+          ]
+        },
+        "rank": 4
+      },
+      {
+        "run_id": "lbf-8x8-3p-3f_a567a2c6",
+        "created_at": "2026-12-12T04:11:46.488050+00:00",
+        "task_id": "lbf-8x8-3p-3f",
+        "method_name": "MAPPO-200k",
+        "info_class": "CTDE",
+        "parameter_sharing": false,
+        "declared_training_steps": 200000,
+        "privileged_obs": "global_state",
+        "privileged_reward": "centralized",
+        "critic_type": "centralized_asym_ac",
+        "communication": "none",
+        "regime": "on_policy",
+        "tuning_mode": "fixed_suite",
+        "hyperparams": {
+          "lr": 0.0005,
+          "hidden_dim": 128,
+          "gamma": 0.99,
+          "rollout_steps": 1000,
+          "ppo_epochs": 4,
+          "clip_eps": 0.2,
+          "entropy_coef": 0.02
+        },
+        "track": "track1",
+        "code_link": "examples/train_discrete.py",
+        "notes": "Discrete Categorical MAPPO with centralized value critic.",
+        "is_recurrent": false,
+        "env_spec_version": "lbforaging==2.0.0",
+        "bench_p95_ms": 0.007,
+        "iqm": 0.0,
+        "iqm_ci_low": 0.0,
+        "iqm_ci_high": 0.017,
+        "mean": 0.058,
+        "median": 0.0,
+        "std": 0.159,
+        "num_copies": 3,
+        "episodes_per_copy": 16,
+        "total_episodes": 48,
+        "video_url": "videos/lbf-8x8-3p-3f_a567a2c6.mp4",
+        "checkpoint_url": "checkpoints/lbf-8x8-3p-3f_a567a2c6.zip",
+        "curve_auc": 0.06,
+        "training_curve": {
+          "verified": false,
+          "max_step": 200000,
+          "auc": 0.06,
+          "points": [
+            {
+              "step": 0,
+              "return_mean": 0.0,
+              "return_std": 0.0
+            },
+            {
+              "step": 25000,
+              "return_mean": 0.041,
+              "return_std": 0.03
+            },
+            {
+              "step": 50000,
+              "return_mean": 0.071,
+              "return_std": 0.038
+            },
+            {
+              "step": 75000,
+              "return_mean": 0.066,
+              "return_std": 0.011
+            },
+            {
+              "step": 100000,
+              "return_mean": 0.081,
+              "return_std": 0.02
+            },
+            {
+              "step": 125000,
+              "return_mean": 0.074,
+              "return_std": 0.019
+            },
+            {
+              "step": 150000,
+              "return_mean": 0.064,
+              "return_std": 0.034
+            },
+            {
+              "step": 175000,
+              "return_mean": 0.052,
+              "return_std": 0.0
+            },
+            {
+              "step": 200000,
+              "return_mean": 0.055,
+              "return_std": 0.024
+            }
+          ]
+        },
+        "rank": 5
       }
     ]
   }

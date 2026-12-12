@@ -270,6 +270,22 @@ wheels = [
 ]
 
 [[package]]
+name = "lbforaging"
+version = "2.0.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "gymnasium" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "pyglet" },
+    { name = "six" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/5b/c4/d0645e14638d686118db9d62df9fa17e6f97e8645acff34c9b4c67d9f62c/lbforaging-2.0.0.tar.gz", hash = "sha256:4473b7938cafcaf72d0183d266c6e0fb278338672d8722577cc5269bd4670f23", size = 24758, upload-time = "2024-07-22T20:13:39.131Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ae/b2/184a7f7a50aee5901bb3976ef1e2efc7b28f5a259bacc48db93b7c3f38e2/lbforaging-2.0.0-py3-none-any.whl", hash = "sha256:35278b618993b0dcbb6be8ff22ddeb17840a7b4fa31d9c6582f85d967e7a3ad9", size = 23332, upload-time = "2024-07-22T20:13:37.757Z" },
+]
+
+[[package]]
 name = "markdown-it-py"
 version = "4.3.0"
 source = { registry = "https://pypi.org/simple" }
@@ -327,6 +343,7 @@ dependencies = [
     { name = "gymnasium" },
     { name = "gymnasium-robotics" },
     { name = "imageio-ffmpeg" },
+    { name = "lbforaging" },
     { name = "mpe2" },
     { name = "mujoco" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
@@ -353,6 +370,7 @@ requires-dist = [
     { name = "gymnasium", specifier = ">=1.0.0" },
     { name = "gymnasium-robotics", specifier = ">=1.3.1" },
     { name = "imageio-ffmpeg", specifier = ">=0.8.2" },
+    { name = "lbforaging", specifier = ">=2.0.0" },
     { name = "mpe2", specifier = ">=1.2.0" },
     { name = "mujoco", specifier = ">=3.2.0" },
     { name = "numpy", specifier = ">=1.26.0,<3.0.0" },

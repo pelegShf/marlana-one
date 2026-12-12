@@ -23,6 +23,8 @@ body:
         - mpe-simple-reference
         - vmas-balance
         - vmas-transport
+        - lbf-8x8-2p-2f-coop
+        - lbf-8x8-3p-3f
     validations:
       required: true
   - type: input

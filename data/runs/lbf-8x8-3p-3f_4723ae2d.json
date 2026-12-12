@@ -1,0 +1,270 @@
+{
+  "run_id": "lbf-8x8-3p-3f_4723ae2d",
+  "created_at": "2026-12-12T04:07:47.171755+00:00",
+  "meta": {
+    "method_name": "IQL-200k",
+    "info_class": "IL",
+    "parameter_sharing": false,
+    "declared_training_steps": 200000,
+    "privileged_obs": "none",
+    "privileged_reward": "centralized",
+    "critic_type": "independent",
+    "communication": "none",
+    "regime": "off_policy",
+    "tuning_mode": "fixed_suite",
+    "hyperparams": {
+      "lr": 0.0005,
+      "hidden_dim": 128,
+      "gamma": 0.99,
+      "batch_size": 128,
+      "buffer_size": 50000,
+      "tau": 0.005,
+      "train_freq": 2
+    },
+    "code_link": "examples/train_discrete.py",
+    "training_logs_link": "",
+    "track": "track1",
+    "notes": "Independent Double-DQN baseline."
+  },
+  "evaluation": {
+    "task_id": "lbf-8x8-3p-3f",
+    "env_spec_version": "lbforaging==2.0.0",
+    "seeds": [
+      20000,
+      20001,
+      20002,
+      20003,
+      20004,
+      20005,
+      20006,
+      20007,
+      20008,
+      20009,
+      20010,
+      20011,
+      20012,
+      20013,
+      20014,
+      20015
+    ],
+    "max_episode_steps": 50,
+    "wall_time_seconds": 0.549,
+    "summary": {
+      "iqm": 0.0,
+      "iqm_ci_low": 0.0,
+      "iqm_ci_high": 0.005952380952380952,
+      "mean": 0.043253968253968246,
+      "mean_ci_low": 0.006944444444444444,
+      "mean_ci_high": 0.08651537698412695,
+      "median": 0.0,
+      "median_ci_low": 0.0,
+      "median_ci_high": 0.0,
+      "std": 0.1146193597593585,
+      "min_return": 0.0,
+      "max_return": 0.5,
+      "num_copies": 3,
+      "episodes_per_copy": 16,
+      "total_episodes": 48
+    },
+    "copies": [
+      {
+        "copy_name": "copy_0",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "bb84059bfe8d520bf2de97f56108e56cd4bc54124b93d5348aa3d24e6c833181",
+          "agent_1": "0b64081d8a6b31fb7f740df9e1a2a4ad3af352958ceeb62f31ab16015e840fe6",
+          "agent_2": "a2f2c3f097f13a276c23288ff915af4ac14a3ba5a94f326ba2a737e1776e5fd1"
+        },
+        "bench_p95_ms": 0.007,
+        "max_observed_step_ms": 0.153,
+        "episode_returns": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.16666666666666666,
+          0.0,
+          0.0
+        ],
+        "episode_lengths": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "copy_name": "copy_1",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "6b8e5e0c629bdde1f27b41602f57917bbdacd83ac7d133233d14272fa26e9102",
+          "agent_1": "ab360a94fed560e5725a0b156b64949abd54145f27787fac6b2ff985daab1f9b",
+          "agent_2": "88e19881764edfa022a138f51b14179db81e41298587d59c5138f785486ddc47"
+        },
+        "bench_p95_ms": 0.0062,
+        "max_observed_step_ms": 0.1033,
+        "episode_returns": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.3333333333333333,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.4,
+          0.0,
+          0.0,
+          0.0,
+          0.14285714285714285,
+          0.0
+        ],
+        "episode_lengths": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "copy_name": "copy_2",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "f0c6dd879eeb63998c23f4cbfa84642e51f88689c6725ce1da3d0e0915ba0fae",
+          "agent_1": "5e8802f42f68bbdd82347050bce558e0cbcbf001a3ab734a239a788548774eae",
+          "agent_2": "52c2b503443a91eda261789582a2dde090ce484b7af9a3015871e7a436c207b9"
+        },
+        "bench_p95_ms": 0.0063,
+        "max_observed_step_ms": 0.1414,
+        "episode_returns": [
+          0.0,
+          0.0,
+          0.2,
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.3333333333333333,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "episode_lengths": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      }
+    ]
+  },
+  "training_curve": {
+    "verified": false,
+    "max_step": 200000,
+    "auc": 0.026,
+    "points": [
+      {
+        "step": 0,
+        "return_mean": 0.0,
+        "return_std": 0.0
+      },
+      {
+        "step": 25000,
+        "return_mean": 0.021,
+        "return_std": 0.0
+      },
+      {
+        "step": 50000,
+        "return_mean": 0.024,
+        "return_std": 0.009
+      },
+      {
+        "step": 75000,
+        "return_mean": 0.023,
+        "return_std": 0.019
+      },
+      {
+        "step": 100000,
+        "return_mean": 0.058,
+        "return_std": 0.039
+      },
+      {
+        "step": 125000,
+        "return_mean": 0.024,
+        "return_std": 0.009
+      },
+      {
+        "step": 150000,
+        "return_mean": 0.024,
+        "return_std": 0.004
+      },
+      {
+        "step": 175000,
+        "return_mean": 0.024,
+        "return_std": 0.005
+      },
+      {
+        "step": 200000,
+        "return_mean": 0.018,
+        "return_std": 0.016
+      }
+    ]
+  },
+  "video_relpath": "videos/lbf-8x8-3p-3f_4723ae2d.mp4",
+  "checkpoint_relpath": "checkpoints/lbf-8x8-3p-3f_4723ae2d.zip"
+}

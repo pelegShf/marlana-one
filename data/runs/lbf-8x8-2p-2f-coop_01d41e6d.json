@@ -1,0 +1,267 @@
+{
+  "run_id": "lbf-8x8-2p-2f-coop_01d41e6d",
+  "created_at": "2026-12-12T03:59:45.509601+00:00",
+  "meta": {
+    "method_name": "MAPPO-200k",
+    "info_class": "CTDE",
+    "parameter_sharing": false,
+    "declared_training_steps": 200000,
+    "privileged_obs": "global_state",
+    "privileged_reward": "centralized",
+    "critic_type": "centralized_asym_ac",
+    "communication": "none",
+    "regime": "on_policy",
+    "tuning_mode": "fixed_suite",
+    "hyperparams": {
+      "lr": 0.0005,
+      "hidden_dim": 128,
+      "gamma": 0.99,
+      "rollout_steps": 1000,
+      "ppo_epochs": 4,
+      "clip_eps": 0.2,
+      "entropy_coef": 0.02
+    },
+    "code_link": "examples/train_discrete.py",
+    "training_logs_link": "",
+    "track": "track1",
+    "notes": "Discrete Categorical MAPPO with centralized value critic."
+  },
+  "evaluation": {
+    "task_id": "lbf-8x8-2p-2f-coop",
+    "env_spec_version": "lbforaging==2.0.0",
+    "seeds": [
+      20000,
+      20001,
+      20002,
+      20003,
+      20004,
+      20005,
+      20006,
+      20007,
+      20008,
+      20009,
+      20010,
+      20011,
+      20012,
+      20013,
+      20014,
+      20015
+    ],
+    "max_episode_steps": 50,
+    "wall_time_seconds": 0.476,
+    "summary": {
+      "iqm": 0.0,
+      "iqm_ci_low": 0.0,
+      "iqm_ci_high": 0.0,
+      "mean": 0.0,
+      "mean_ci_low": 0.0,
+      "mean_ci_high": 0.0,
+      "median": 0.0,
+      "median_ci_low": 0.0,
+      "median_ci_high": 0.0,
+      "std": 0.0,
+      "min_return": 0.0,
+      "max_return": 0.0,
+      "num_copies": 3,
+      "episodes_per_copy": 16,
+      "total_episodes": 48
+    },
+    "copies": [
+      {
+        "copy_name": "copy_0",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "56d6de0fc0c795da99404103b990bd7694dfd45bb78d6ec3e7e54a3580045978",
+          "agent_1": "96fc619df7fae3c218cf87bca06ae7548186aa30c8a8e75f909c89282ed3405c"
+        },
+        "bench_p95_ms": 0.007,
+        "max_observed_step_ms": 0.1887,
+        "episode_returns": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "episode_lengths": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "copy_name": "copy_1",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "02f08694b96d76307e9a05a54394f89fee3533452fab50790ebb496f6ae66358",
+          "agent_1": "4ae31798910651b8b64f29838c73f0c3cf0a0a5e7945a2c4103c0e5233dcb496"
+        },
+        "bench_p95_ms": 0.0064,
+        "max_observed_step_ms": 0.0672,
+        "episode_returns": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "episode_lengths": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "copy_name": "copy_2",
+        "is_shared": false,
+        "is_recurrent": false,
+        "file_hashes": {
+          "agent_0": "752c4024005c580e206f7d83164d3c8683fdf48303db9130b5c55f59ad6447ec",
+          "agent_1": "9282ad971a34f35911209e913805b3492e217f65e45897055a2d751e7cee6422"
+        },
+        "bench_p95_ms": 0.0064,
+        "max_observed_step_ms": 0.1931,
+        "episode_returns": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "episode_lengths": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      }
+    ]
+  },
+  "training_curve": {
+    "verified": false,
+    "max_step": 200000,
+    "auc": 0.0,
+    "points": [
+      {
+        "step": 0,
+        "return_mean": 0.0,
+        "return_std": 0.0
+      },
+      {
+        "step": 25000,
+        "return_mean": 0.0,
+        "return_std": 0.0
+      },
+      {
+        "step": 50000,
+        "return_mean": 0.0,
+        "return_std": 0.0
+      },
+      {
+        "step": 75000,
+        "return_mean": 0.0,
+        "return_std": 0.0
+      },
+      {
+        "step": 100000,
+        "return_mean": 0.0,
+        "return_std": 0.0
+      },
+      {
+        "step": 125000,
+        "return_mean": 0.0,
+        "return_std": 0.0
+      },
+      {
+        "step": 150000,
+        "return_mean": 0.0,
+        "return_std": 0.0
+      },
+      {
+        "step": 175000,
+        "return_mean": 0.0,
+        "return_std": 0.0
+      },
+      {
+        "step": 200000,
+        "return_mean": 0.0,
+        "return_std": 0.0
+      }
+    ]
+  },
+  "video_relpath": "videos/lbf-8x8-2p-2f-coop_01d41e6d.mp4",
+  "checkpoint_relpath": "checkpoints/lbf-8x8-2p-2f-coop_01d41e6d.zip"
+}

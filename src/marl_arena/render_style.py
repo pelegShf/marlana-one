@@ -391,3 +391,81 @@ class Instrument2DRenderer:
 
         frame = self._finish(img)
         return add_hud_overlay(frame, task_id=task_id, step=step, max_steps=max_steps, cum_return=cum_return)
+
+    def render_lbf(
+        self,
+        field: np.ndarray,
+        players: list[Any],
+        *,
+        last_actions: list[int] | None = None,
+        task_id: str,
+        step: int,
+        max_steps: int,
+        cum_return: float,
+    ) -> np.ndarray:
+        """Render Level-Based Foraging grid in the MARLana One warm-ivory instrument theme."""
+        img, draw = self._new_canvas()
+        rows, cols = field.shape
+
+        # Centered square tactical grid with generous margin for HUD
+        margin_top = 82
+        margin_bot = 36
+        grid_px = min(self.w2 - 120, self.h2 - margin_top - margin_bot)
+        cell = grid_px / max(rows, cols)
+        gx0 = (self.w2 - cell * cols) * 0.5
+        gy0 = margin_top + (self.h2 - margin_top - margin_bot - cell * rows) * 0.5
+        gx1 = gx0 + cell * cols
+        gy1 = gy0 + cell * rows
+
+        # Crisp paper grid surface
+        draw.rectangle([gx0, gy0, gx1, gy1], fill=(255, 254, 246), outline=INK, width=3)
+        for r in range(1, rows):
+            y = gy0 + r * cell
+            draw.line([(gx0, y), (gx1, y)], fill=GRID_MAJOR, width=2)
+        for c in range(1, cols):
+            x = gx0 + c * cell
+            draw.line([(x, gy0), (x, gy1)], fill=GRID_MAJOR, width=2)
+
+        def cell_center(r: int, c: int) -> tuple[float, float]:
+            return gx0 + (c + 0.5) * cell, gy0 + (r + 0.5) * cell
+
+        # Food targets (vermilion diamonds with level badge)
+        for r in range(rows):
+            for c in range(cols):
+                lvl = int(field[r, c])
+                if lvl <= 0:
+                    continue
+                cx, cy = cell_center(r, c)
+                rad = cell * 0.32
+                pts = [(cx, cy - rad), (cx + rad, cy), (cx, cy + rad), (cx - rad, cy)]
+                draw.polygon(pts, fill=GOAL_COLOR, outline=INK)
+                draw.line(pts + [pts[0]], fill=INK, width=3)
+                draw.text((cx - 10, cy - 8), f"L{lvl}", fill=(255, 253, 240), font=self._font_sm)
+
+        # Agents with motion trails, level badges, and load-action ring
+        for i, p in enumerate(players):
+            color = AGENT_PALETTE[i % len(AGENT_PALETTE)]
+            pr, pc = int(p.position[0]), int(p.position[1])
+            px, py = cell_center(pr, pc)
+            trail = self._trails.setdefault(f"lbf_ag_{i}", deque(maxlen=14))
+            trail.append((px, py))
+            tpts = list(trail)
+            for j in range(1, len(tpts)):
+                alpha = j / len(tpts)
+                tc = tuple(int(BG_PAPER[k] + (color[k] - BG_PAPER[k]) * alpha * 0.6) for k in range(3))
+                draw.line([tpts[j - 1], tpts[j]], fill=tc, width=max(2, int(6 * alpha)))
+
+            rad = cell * 0.34
+            # Highlight ring when executing LOAD (action == 5)
+            if last_actions is not None and i < len(last_actions) and int(last_actions[i]) == 5:
+                draw.ellipse(
+                    [px - rad - 9, py - rad - 9, px + rad + 9, py + rad + 9],
+                    outline=GOAL_COLOR,
+                    width=4,
+                )
+            draw.ellipse([px - rad, py - rad, px + rad, py + rad], fill=color, outline=INK, width=3)
+            draw.text((px - 10, py - 14), f"A{i}", fill=(255, 253, 240), font=self._font_sm)
+            draw.text((px - 10, py + 1), f"L{int(p.level)}", fill=(255, 253, 240), font=self._font_sm)
+
+        frame = self._finish(img)
+        return add_hud_overlay(frame, task_id=task_id, step=step, max_steps=max_steps, cum_return=cum_return)

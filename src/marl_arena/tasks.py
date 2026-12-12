@@ -67,6 +67,7 @@ class TaskSpec:
     version_fn: Callable[[], str]
     action_low: float = -1.0
     action_high: float = 1.0
+    action_type: str = "continuous"
     supports_render: bool = True
     public_seeds: tuple[int, ...] = tuple(range(1000, 1016))
     eval_seeds: tuple[int, ...] = tuple(range(20000, 20032))
@@ -652,4 +653,159 @@ register_vmas_task(
     obs_dims={f"agent_{i}": 11 for i in range(4)},
     action_dims={f"agent_{i}": 2 for i in range(4)},
     max_episode_steps=100,
+)
+
+
+# ---------------------------------------------------------------------------
+# Level-Based Foraging (LBF) discrete cooperative family
+# ---------------------------------------------------------------------------
+
+
+def get_lbf_spec_version() -> str:
+    try:
+        return f"lbforaging=={pkg_version('lbforaging')}"
+    except Exception:
+        return "lbforaging==unknown"
+
+
+class LBFTaskEnv:
+    """ArenaEnv wrapper for Level-Based Foraging (discrete cooperative credit assignment).
+
+    ONNX policies output float32 action logits / Q-values of shape (1, 6);
+    step() selects argmax per agent (0:None, 1:N, 2:S, 3:W, 4:E, 5:Load).
+    """
+
+    def __init__(self, spec: TaskSpec, render: bool = False) -> None:
+        import gymnasium as gym
+        import lbforaging  # noqa: F401
+
+        self.spec = spec
+        self._render_enabled = render
+        self._gym_id: str = spec.metadata["gym_id"]
+        self._env = gym.make(self._gym_id)
+        self._step_count = 0
+        self._cum_return = 0.0
+        self._last_actions: list[int] | None = None
+        if render:
+            from marl_arena.render_style import Instrument2DRenderer
+
+            self._renderer: Any = Instrument2DRenderer()
+        else:
+            self._renderer = None
+
+    def _convert_obs(self, raw_obs: Any) -> tuple[dict[str, np.ndarray], np.ndarray]:
+        obs_dict = {
+            agent: np.asarray(raw_obs[idx], dtype=np.float32).reshape(-1)
+            for idx, agent in enumerate(self.spec.agents)
+        }
+        state = np.concatenate([obs_dict[a] for a in self.spec.agents], axis=0).astype(np.float32)
+        return obs_dict, state
+
+    def reset(self, seed: int) -> tuple[dict[str, np.ndarray], np.ndarray]:
+        self._step_count = 0
+        self._cum_return = 0.0
+        self._last_actions = None
+        if self._renderer is not None:
+            self._renderer.reset()
+        raw_obs, _ = self._env.reset(seed=int(seed))
+        return self._convert_obs(raw_obs)
+
+    def step(self, actions: dict[str, np.ndarray]) -> StepResult:
+        discrete_acts: list[int] = []
+        for agent in self.spec.agents:
+            arr = np.asarray(actions[agent], dtype=np.float32).reshape(-1)
+            if arr.size == 1:
+                a_idx = int(np.clip(np.round(arr[0]), 0, self.spec.action_dims[agent] - 1))
+            else:
+                a_idx = int(np.argmax(arr))
+            discrete_acts.append(a_idx)
+        self._last_actions = discrete_acts
+
+        raw_obs, rewards, terminated, truncated, info = self._env.step(tuple(discrete_acts))
+        self._step_count += 1
+        team_reward = float(sum(float(r) for r in rewards)) if isinstance(rewards, (list, tuple, np.ndarray)) else float(rewards)
+        self._cum_return += team_reward
+        done = bool(terminated or truncated or self._step_count >= self.spec.max_episode_steps)
+        obs_dict, state = self._convert_obs(raw_obs)
+        return StepResult(
+            obs=obs_dict,
+            global_state=state,
+            team_reward=team_reward,
+            terminated=bool(terminated),
+            truncated=bool(truncated or (done and not terminated)),
+            done=done,
+            info=dict(info) if isinstance(info, dict) else {},
+        )
+
+    def render(self) -> np.ndarray | None:
+        if not self._render_enabled or self._renderer is None:
+            return None
+        u = self._env.unwrapped
+        return self._renderer.render_lbf(
+            u.field,
+            u.players,
+            last_actions=self._last_actions,
+            task_id=self.spec.task_id,
+            step=self._step_count,
+            max_steps=self.spec.max_episode_steps,
+            cum_return=self._cum_return,
+        )
+
+    def close(self) -> None:
+        self._env.close()
+
+
+def _lbf_factory(spec: TaskSpec, render: bool) -> ArenaEnv:
+    return LBFTaskEnv(spec, render=render)
+
+
+def register_lbf_task(
+    *,
+    task_id: str,
+    gym_id: str,
+    description: str,
+    num_agents: int,
+    obs_dim: int,
+    max_episode_steps: int = 50,
+) -> TaskSpec:
+    agents = tuple(f"agent_{i}" for i in range(num_agents))
+    obs_dims = {a: obs_dim for a in agents}
+    action_dims = {a: 6 for a in agents}
+    return register_task(
+        TaskSpec(
+            task_id=task_id,
+            family="lbf",
+            description=description,
+            max_episode_steps=max_episode_steps,
+            agents=agents,
+            obs_dims=obs_dims,
+            action_dims=action_dims,
+            global_state_dim=num_agents * obs_dim,
+            factory=_lbf_factory,
+            version_fn=get_lbf_spec_version,
+            action_low=-100.0,
+            action_high=100.0,
+            action_type="discrete",
+            supports_render=True,
+            metadata={"gym_id": gym_id},
+        ),
+        overwrite=True,
+    )
+
+
+register_lbf_task(
+    task_id="lbf-8x8-2p-2f-coop",
+    gym_id="Foraging-8x8-2p-2f-coop-v3",
+    description="Level-Based Foraging 8x8 (2 agents, 2 cooperative foods, discrete actions)",
+    num_agents=2,
+    obs_dim=12,
+    max_episode_steps=50,
+)
+register_lbf_task(
+    task_id="lbf-8x8-3p-3f",
+    gym_id="Foraging-8x8-3p-3f-v3",
+    description="Level-Based Foraging 8x8 (3 agents, 3 foods, discrete cooperative grid)",
+    num_agents=3,
+    obs_dim=18,
+    max_episode_steps=50,
 )
